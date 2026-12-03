@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>淘宝首页 - 整体效果</title>
+    <link rel="stylesheet" href="font-2/iconfont.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- 学号：24002120518  姓名：张欣悦                                -->
+<!-- ============================================================ -->
+
+<main class="zhang_main">
+
+<!-- ==================== 首页：顶部导航 + 推送秒杀 + 瀑布流 ==================== -->
+<section class="zhang_page zhang_page_active" id="zhang_page_shouye">
+
+    <!-- 网页元素1：顶部导航区域 -->
+    <header class="zhang_header">
+        <nav class="zhang_nav">
+            <ul class="zhang_nav-list">
+                <li class="zhang_nav-item" data-name="关注">关注</li>
+                <li class="zhang_nav-item zhang_active" data-name="推荐">推荐</li>
+                <li class="zhang_nav-item" data-name="闪购">闪购</li>
+                <li class="zhang_nav-item zhang_nav-sub" data-name="外卖">外卖</li>
+                <li class="zhang_nav-item" data-name="国补">国补</li>
+                <li class="zhang_nav-item" data-name="1元礼">1元礼</li>
+                <li class="zhang_nav-item" data-name="飞猪">飞猪</li>
+                <li class="zhang_nav-item" data-name="穿搭">穿搭</li>
+            </ul>
+        </nav>
+
+        <div class="zhang_search-bar">
+            <i class="fa-solid fa-qrcode zhang_scan-icon"></i>
+            <input type="text" class="zhang_search-input" placeholder="轻熟小众不撞款上衣">
+            <i class="fa-solid fa-camera zhang_camera-icon"></i>
+            <button class="zhang_search-btn" id="searchBtn">搜索</button>
+        </div>
+    </header>
+
+    <!-- 网页元素2：商品推送秒杀区域 -->
+    <section class="zhang_promo">
+
+        <div class="zhang_func-icons">
+
+            <div class="zhang_func-item" data-name="天猫超市">
+                <span class="zhang_func-icon zhang_icon-tmall">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <em class="zhang_func-badge">加补</em>
+                </span>
+                <span class="zhang_func-label">天猫超市</span>
+            </div>
+
+            <div class="zhang_func-item" data-name="红包签到">
+                <span class="zhang_func-icon zhang_icon-red">
+                    <i class="fa-solid fa-yen-sign"></i>
+                </span>
+                <span class="zhang_func-label">红包签到</span>
+            </div>
+
+            <div class="zhang_func-item" data-name="领淘金币">
+                <span class="zhang_func-icon zhang_icon-coin">
+                    <i class="fa-solid fa-yen-sign"></i>
+                    <em class="zhang_func-badge zhang_badge-yellow">省钱</em>
+                </span>
+                <span class="zhang_func-label">领淘金币</span>
+            </div>
+
+            <div class="zhang_func-item" data-name="菜鸟驿站">
+                <span class="zhang_func-icon zhang_icon-station">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </span>
+                <span class="zhang_func-label">菜鸟驿站</span>
+            </div>
+
+            <div class="zhang_func-item" data-name="全部频道">
+                <span class="zhang_func-icon zhang_icon-all">
+                    <i class="fa-solid fa-table-cells"></i>
+                </span>
+                <span class="zhang_func-label">全部频道</span>
+            </div>
+
+        </div>
+
+        <div class="zhang_promo-row">
+
+            <div class="zhang_promo-col">
+                <div class="zhang_promo-title">
+                    <span class="zhang_title-main">百亿补贴</span>
+                    <span class="zhang_title-tag">国家补贴</span>
+                </div>
+                <div class="zhang_promo-goods">
+                    <div class="zhang_goods-item" data-name="百亿补贴 正品险">
+                        <img src="image/OIP-C.webp" alt="百亿补贴商品">
+                        <span class="zhang_goods-price">正品险</span>
+                    </div>
+                    <div class="zhang_goods-item" data-name="百亿补贴 补18元">
+                        <img src="image/OIP-C.webp" alt="百亿补贴商品">
+                        <span class="zhang_goods-price">补18元</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="zhang_promo-col">
+                <div class="zhang_promo-title">
+                    <span class="zhang_title-main">淘宝秒杀</span>
+                    <span class="zhang_countdown"><b>06</b><b>15</b><b>21</b></span>
+                </div>
+                <div class="zhang_promo-goods">
+                    <div class="zhang_goods-item" data-name="淘宝秒杀 ¥18">
+                        <img src="image/OIP-C.webp" alt="淘宝秒杀商品">
+                        <span class="zhang_goods-price">秒杀价¥18</span>
+                    </div>
+                    <div class="zhang_goods-item" data-name="淘宝秒杀 ¥20.6">
+                        <img src="image/OIP-C.webp" alt="淘宝秒杀商品">
+                        <span class="zhang_goods-price">秒杀价¥20.6</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="zhang_coupon" data-name="双12 鲜食加补券">
+            <i class="fa-solid fa-volume-high zhang_coupon-icon"></i>
+            <span class="zhang_coupon-title">双12</span>
+            <span class="zhang_coupon-text">您有鲜食加补券限时可领</span>
+            <span class="zhang_coupon-btn"><b>¥10</b> 立即领取</span>
+        </div>
+
+    </section>
+
+    <!-- 网页元素3：商品瀑布流区域 -->
+    <section class="zhang_waterfall">
+        <div class="zhang_waterfall-grid">
+
+            <div class="zhang_product-card" data-name="二次元卡通风格水杯">
+                <div class="zhang_product-img-wrap">
+                    <img class="zhang_product-img" src="image/OIP-C.webp" alt="二次元卡通风格水杯">
+                </div>
+                <div class="zhang_product-info">
+                    <p class="zhang_product-name">二次元卡通风格水杯仿2D胸</p>
+                    <div class="zhang_product-bottom">
+                        <span class="zhang_product-price">¥32.9</span>
+                        <span class="zhang_product-sales">全网热销2000+</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="zhang_product-card" data-name="慵懒风甜美粉色V领麻花针">
+                <div class="zhang_product-img-wrap">
+                    <img class="zhang_product-img" src="image/OIP-C.webp" alt="慵懒风甜美粉色V领麻花针">
+                </div>
+                <div class="zhang_product-info">
+                    <p class="zhang_product-name">慵懒风甜美粉色V领麻花针</p>
+                    <div class="zhang_hot-tag">
+                        <span class="zhang_hot-name"><i class="fa-solid fa-fire"></i>动态奶油风</span>
+                        <span class="zhang_hot-num">本月热度+19%</span>
+                    </div>
+                    <div class="zhang_product-bottom">
+                        <span class="zhang_product-price">¥53.9</span>
+                        <span class="zhang_product-sub">券后价</span>
+                        <span class="zhang_product-sales">已售50+</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="zhang_product-card" data-name="MINI WASHING MACHINE SET">
+                <div class="zhang_product-img-wrap">
+                    <img class="zhang_product-img" src="image/OIP-C.webp" alt="迷你洗衣机套装">
+                </div>
+                <div class="zhang_product-info">
+                    <p class="zhang_product-en">MINI WASHING MACHINE SET</p>
+                    <p class="zhang_product-name">丰富配件 自由搭配</p>
+                    <div class="zhang_product-bottom">
+                        <span class="zhang_product-price">¥89</span>
+                        <span class="zhang_product-sub">券后价</span>
+                        <span class="zhang_product-sales">已售300+</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="zhang_product-card" data-name="宿舍上铺床边收纳挂架">
+                <div class="zhang_product-img-wrap">
+                    <img class="zhang_product-img" src="image/OIP-C.webp" alt="宿舍床边收纳挂架">
+                </div>
+                <div class="zhang_product-info">
+                    <p class="zhang_product-name">宿舍上铺床边收纳挂架免打孔</p>
+                    <div class="zhang_hot-tag">
+                        <span class="zhang_hot-name"><i class="fa-solid fa-fire"></i>宿舍好物</span>
+                        <span class="zhang_hot-num">本周热度+26%</span>
+                    </div>
+                    <div class="zhang_product-bottom">
+                        <span class="zhang_product-price">¥19.9</span>
+                        <span class="zhang_product-sub">券后价</span>
+                        <span class="zhang_product-sales">已售1000+</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</section>
+
+<!-- ==================== 其他四个导航区域 ==================== -->
+<section class="zhang_page zhang_page_simple" id="zhang_page_bofang">
+    <h1 class="zhang_page_title">视频</h1>
+    <p class="zhang_page_text">这里是视频内容区域。</p>
+</section>
+
+<section class="zhang_page zhang_page_simple" id="zhang_page_xiaoxi">
+    <h1 class="zhang_page_title">消息</h1>
+    <p class="zhang_page_text">您有 11 条未读消息。</p>
+</section>
+
+<section class="zhang_page zhang_page_simple" id="zhang_page_gouwuche">
+    <h1 class="zhang_page_title">购物车</h1>
+    <p class="zhang_page_text">购物车是空的，快去逛逛吧！</p>
+</section>
+
+<section class="zhang_page zhang_page_simple" id="zhang_page_wode">
+    <h1 class="zhang_page_title">我的淘宝</h1>
+    <p class="zhang_page_text">这里是个人中心区域。</p>
+</section>
+
+</main>
+
+<!-- 点击提示区 -->
+<p class="zhang_tip" id="tip"></p>
+
+<!-- ==================== 网页元素4：底部导航栏 ==================== -->
+<nav class="zhang_bottom_nav">
+
+    <a class="zhang_nav_item zhang_nav_item_active" data-target="shouye" href="#zhang_page_shouye">
+        <span class="zhang_nav_tao">淘</span>
+    </a>
+
+    <a class="zhang_nav_item" data-target="bofang" href="#zhang_page_bofang">
+        <i class="iconfont icon-bofang zhang_nav_icon"></i>
+        <span class="zhang_nav_label">视频</span>
+    </a>
+
+    <a class="zhang_nav_item" data-target="xiaoxi" href="#zhang_page_xiaoxi">
+        <span class="zhang_badge">11</span>
+        <i class="iconfont icon-xiaoxi zhang_nav_icon"></i>
+        <span class="zhang_nav_label">消息</span>
+    </a>
+
+    <a class="zhang_nav_item" data-target="gouwuche" href="#zhang_page_gouwuche">
+        <i class="iconfont icon-gouwuche zhang_nav_icon"></i>
+        <span class="zhang_nav_label">购物车</span>
+    </a>
+
+    <a class="zhang_nav_item" data-target="wode" href="#zhang_page_wode">
+        <i class="iconfont icon-wode zhang_nav_icon"></i>
+        <span class="zhang_nav_label">我的淘宝</span>
+    </a>
+
+</nav>
+
+<script>
+// ---------- 顶部导航标签切换 ----------
+var navItems = document.querySelectorAll('.zhang_nav-item');
+navItems.forEach(function (item) {
+    item.addEventListener('click', function () {
+        navItems.forEach(function (n) { n.classList.remove('zhang_active'); });
+        item.classList.add('zhang_active');
+        showTip('已切换到：' + item.getAttribute('data-name'));
+    });
+});
+
+// ---------- 搜索按钮 ----------
+document.getElementById('searchBtn').addEventListener('click', function () {
+    var kw = document.querySelector('.zhang_search-input').value || '轻熟小众不撞款上衣';
+    showTip('正在搜索：' + kw);
+});
+
+// ---------- 功能图标 / 商品 / 券条 点击 ----------
+document.querySelectorAll('.zhang_func-item, .zhang_goods-item, .zhang_coupon, .zhang_product-card').forEach(function (item) {
+    item.addEventListener('click', function () {
+        showTip('你点击了：' + item.getAttribute('data-name'));
+    });
+});
+
+// ---------- 底部导航栏切换五个区域 ----------
+var items = document.querySelectorAll('.zhang_nav_item');
+var pages = document.querySelectorAll('.zhang_page');
+
+items.forEach(function (item) {
+    item.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        items.forEach(function (i) { i.classList.remove('zhang_nav_item_active'); });
+        item.classList.add('zhang_nav_item_active');
+
+        var target = item.getAttribute('data-target');
+        pages.forEach(function (p) { p.classList.remove('zhang_page_active'); });
+        var activePage = document.getElementById('zhang_page_' + target);
+        if (activePage) activePage.classList.add('zhang_page_active');
+
+        window.scrollTo(0, 0);
+    });
+});
+
+// ---------- 提示函数 ----------
+var tipTimer = null;
+function showTip(msg) {
+    var tip = document.getElementById('tip');
+    tip.textContent = msg;
+    tip.classList.add('zhang_tip-show');
+    clearTimeout(tipTimer);
+    tipTimer = setTimeout(function () {
+        tip.classList.remove('zhang_tip-show');
+    }, 2000);
+}
+</script>
+
+</body>
+</html>

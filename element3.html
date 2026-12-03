@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网页元素3 - 商品瀑布流区域</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="element3.css">
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- 学号：24002120518  姓名：张欣悦                                -->
+<!-- ============================================================ -->
+
+<!-- ==================== 网页元素3：商品瀑布流区域 ==================== -->
+<section class="zhang_waterfall">
+    <div class="zhang_waterfall-grid">
+
+        <!-- 商品卡片1 -->
+        <div class="zhang_product-card" data-name="二次元卡通风格水杯">
+            <div class="zhang_product-img-wrap">
+                <img class="zhang_product-img" src="image/OIP-C.webp" alt="二次元卡通风格水杯">
+            </div>
+            <div class="zhang_product-info">
+                <p class="zhang_product-name">二次元卡通风格水杯仿2D胸</p>
+                <div class="zhang_product-bottom">
+                    <span class="zhang_product-price">¥32.9</span>
+                    <span class="zhang_product-sales">全网热销2000+</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 商品卡片2 -->
+        <div class="zhang_product-card" data-name="慵懒风甜美粉色V领麻花针">
+            <div class="zhang_product-img-wrap">
+                <img class="zhang_product-img" src="image/OIP-C.webp" alt="慵懒风甜美粉色V领麻花针">
+            </div>
+            <div class="zhang_product-info">
+                <p class="zhang_product-name">慵懒风甜美粉色V领麻花针</p>
+                <div class="zhang_hot-tag">
+                    <span class="zhang_hot-name"><i class="fa-solid fa-fire"></i>动态奶油风</span>
+                    <span class="zhang_hot-num">本月热度+19%</span>
+                </div>
+                <div class="zhang_product-bottom">
+                    <span class="zhang_product-price">¥53.9</span>
+                    <span class="zhang_product-sub">券后价</span>
+                    <span class="zhang_product-sales">已售50+</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 商品卡片3 -->
+        <div class="zhang_product-card" data-name="MINI WASHING MACHINE SET">
+            <div class="zhang_product-img-wrap">
+                <img class="zhang_product-img" src="image/OIP-C.webp" alt="迷你洗衣机套装">
+            </div>
+            <div class="zhang_product-info">
+                <p class="zhang_product-en">MINI WASHING MACHINE SET</p>
+                <p class="zhang_product-name">丰富配件 自由搭配</p>
+                <div class="zhang_product-bottom">
+                    <span class="zhang_product-price">¥89</span>
+                    <span class="zhang_product-sub">券后价</span>
+                    <span class="zhang_product-sales">已售300+</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 商品卡片4 -->
+        <div class="zhang_product-card" data-name="宿舍上铺床边收纳挂架">
+            <div class="zhang_product-img-wrap">
+                <img class="zhang_product-img" src="image/OIP-C.webp" alt="宿舍床边收纳挂架">
+            </div>
+            <div class="zhang_product-info">
+                <p class="zhang_product-name">宿舍上铺床边收纳挂架免打孔</p>
+                <div class="zhang_hot-tag">
+                    <span class="zhang_hot-name"><i class="fa-solid fa-fire"></i>宿舍好物</span>
+                    <span class="zhang_hot-num">本周热度+26%</span>
+                </div>
+                <div class="zhang_product-bottom">
+                    <span class="zhang_product-price">¥19.9</span>
+                    <span class="zhang_product-sub">券后价</span>
+                    <span class="zhang_product-sales">已售1000+</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- 点击提示区 -->
+<p class="zhang_tip" id="tip"></p>
+
+<script>
+// 商品卡片点击提示
+var cards = document.querySelectorAll('.zhang_product-card');
+cards.forEach(function (card) {
+    card.addEventListener('click', function () {
+        showTip('你点击了：' + card.getAttribute('data-name'));
+    });
+});
+
+var tipTimer = null;
+function showTip(msg) {
+    var tip = document.getElementById('tip');
+    tip.textContent = msg;
+    tip.classList.add('zhang_tip-show');
+    clearTimeout(tipTimer);
+    tipTimer = setTimeout(function () {
+        tip.classList.remove('zhang_tip-show');
+    }, 2000);
+}
+</script>
+
+</body>
+</html>

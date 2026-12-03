@@ -1,0 +1,44 @@
+{
+  "id": "5244729",
+  "name": "xiadaohang",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "765262",
+      "name": "首页",
+      "font_class": "shouye",
+      "unicode": "e612",
+      "unicode_decimal": 58898
+    },
+    {
+      "icon_id": "2815702",
+      "name": "播放",
+      "font_class": "bofang",
+      "unicode": "e600",
+      "unicode_decimal": 58880
+    },
+    {
+      "icon_id": "3095146",
+      "name": "消息",
+      "font_class": "xiaoxi",
+      "unicode": "e641",
+      "unicode_decimal": 58945
+    },
+    {
+      "icon_id": "6279746",
+      "name": "我的",
+      "font_class": "wode",
+      "unicode": "e69b",
+      "unicode_decimal": 59035
+    },
+    {
+      "icon_id": "10715425",
+      "name": "购物车",
+      "font_class": "gouwuche",
+      "unicode": "e633",
+      "unicode_decimal": 58931
+    }
+  ]
+}
