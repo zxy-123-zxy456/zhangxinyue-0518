@@ -1,80 +1,75 @@
 <!DOCTYPE html>
 <!--
   姓名：【张欣悦】 | 学号：【24002120518】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
-  页面：栏目/列表页（二级）—— 分类 tab 筛选、关键字搜索、排序、商品卡片列表、分页
+  页面：栏目/列表页（二级）—— 顶部筛选、双12促销条、双列商品卡片、分页、底部导航
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#0a0a0c">
-  <title>淘宝商城 - 频道</title>
+  <meta name="theme-color" content="#ffffff">
+  <title>淘宝 - 频道列表</title>
   <link rel="stylesheet" href="fonts/zxy_iconfont.css">
-  <link rel="stylesheet" href="css/zxy_app.css">
+  <link rel="stylesheet" href="css/zxy_list.css">
 </head>
-<body class="zxy_app" data-zxy-page="list">
-  <!-- 页头 -->
-  <header class="zxy_topbar">
-    <a class="zxy_icon_btn" href="index.html" title="返回首页">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"></path></svg>
-    </a>
-    <form class="zxy_search_bar" id="zxy_list_search_form" action="search.html" method="get">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-      <input type="search" id="zxy_list_keyword" name="zxy_keyword" placeholder="搜索宝贝，如：毛衣 / 耳机" autocomplete="off">
-    </form>
-    <a class="zxy_icon_btn" href="cart.html" title="购物车">
-      <i class="zxy_navicon zxy_navicon-gouwuche"></i>
-      <em class="zxy_dot" data-zxy-cart-badge>0</em>
-    </a>
+<body class="zxy_ls_page" data-zxy-page="list">
+
+  <!-- 页头：筛选条 -->
+  <header class="zxy_ls_head">
+    <div class="zxy_ls_chips" id="zxy_ls_chips">
+      <button class="zxy_ls_chip" type="button" data-zxy-cat="8">速度 <i class="zxy_ls_caret"></i></button>
+      <button class="zxy_ls_chip" type="button" data-zxy-cat="1">品牌 <i class="zxy_ls_caret"></i></button>
+      <button class="zxy_ls_chip" type="button" data-zxy-cat="7">抗冲击 <i class="zxy_ls_caret"></i></button>
+      <button class="zxy_ls_chip" type="button" data-zxy-cat="3">推盖式 <i class="zxy_ls_caret"></i></button>
+      <button class="zxy_ls_chip" type="button" data-zxy-cat="2">迷你 <i class="zxy_ls_caret"></i></button>
+    </div>
+    <button class="zxy_ls_filter_btn" type="button" id="zxy_ls_filter" aria-label="筛选">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>
+    </button>
   </header>
 
-  <main>
-    <!-- 分类选项卡 -->
-    <nav class="zxy_cat_tabs" id="zxy_cat_tabs" aria-label="商品分类">
-      <button class="zxy_chip zxy_active" type="button" data-zxy-cat="">推荐</button>
-      <button class="zxy_chip" type="button" data-zxy-cat="1">手机数码</button>
-      <button class="zxy_chip" type="button" data-zxy-cat="2">电脑办公</button>
-      <button class="zxy_chip" type="button" data-zxy-cat="3">服饰鞋包</button>
-      <button class="zxy_chip" type="button" data-zxy-cat="4">图书文娱</button>
-      <button class="zxy_chip" type="button" data-zxy-cat="5">美妆个护</button>
-      <button class="zxy_chip" type="button" data-zxy-cat="6">食品生鲜</button>
-      <button class="zxy_chip" type="button" data-zxy-cat="7">家居家装</button>
-      <button class="zxy_chip" type="button" data-zxy-cat="8">运动户外</button>
-    </nav>
+  <!-- 双12 促销条 -->
+  <div class="zxy_ls_promo">
+    <span class="zxy_ls_promo_tag">双12</span>
+    <span class="zxy_ls_promo_text">今晚8点开卖,距开始</span>
+    <span class="zxy_ls_countdown" id="zxy_ls_countdown"><b>04</b><em>:</em><b>04</b><em>:</em><b>32</b></span>
+    <button class="zxy_ls_coupon" type="button" id="zxy_ls_coupon">领535元</button>
+  </div>
 
-    <!-- 排序 -->
-    <div class="zxy_filter_bar" id="zxy_filter_bar">
-      <button class="zxy_filter_item zxy_active" type="button" data-zxy-sort="sales">综合</button>
-      <button class="zxy_filter_item" type="button" data-zxy-sort="sales">销量</button>
-      <button class="zxy_filter_item" type="button" data-zxy-sort="price_asc">价格 ↑</button>
-      <button class="zxy_filter_item" type="button" data-zxy-sort="price_desc">价格 ↓</button>
-      <button class="zxy_filter_item" type="button" data-zxy-sort="new">新品</button>
-    </div>
-
-    <p class="zxy_list_meta" id="zxy_list_count">正在加载商品…</p>
-
-    <section class="zxy_grid" id="zxy_list_grid">
-      <div class="zxy_skeleton"></div>
-      <div class="zxy_skeleton"></div>
-      <div class="zxy_skeleton"></div>
-      <div class="zxy_skeleton"></div>
+  <!-- 主体：商品卡片瀑布流 + 分页 -->
+  <main class="zxy_ls_main">
+    <section class="zxy_ls_grid" id="zxy_list_grid">
+      <div class="zxy_ls_skeleton"></div>
+      <div class="zxy_ls_skeleton"></div>
+      <div class="zxy_ls_skeleton"></div>
+      <div class="zxy_ls_skeleton"></div>
     </section>
-
-    <div class="zxy_pager" id="zxy_list_pager"></div>
+    <p class="zxy_ls_meta" id="zxy_list_count">正在加载商品…</p>
+    <div class="zxy_ls_pager" id="zxy_list_pager"></div>
   </main>
 
   <!-- 页脚 -->
-  <footer class="zxy_footer">
+  <footer class="zxy_ls_footer">
     <div>
-      <a href="index.html">首页</a><a href="search.html">搜索</a><a href="cart.html">购物车</a><a href="profile.html">我的</a><a href="admin.html">后台管理</a>
+      <a href="/index.html">首页</a><a href="search.html">搜索</a><a href="cart.html">购物车</a><a href="profile.html">我的</a><a href="admin.html">后台管理</a>
     </div>
     <div>淘宝商城 · 分类数据由 /api/categories 与 /api/products 接口驱动</div>
-    <div class="zxy_footer_ids">姓名：__________　学号：__________</div>
+    <div class="zxy_ls_footer_ids">姓名：__________　学号：__________</div>
   </footer>
+
+  <!-- 悬浮操作按钮 -->
+  <div class="zxy_ls_float">
+    <button class="zxy_ls_float_btn" type="button" id="zxy_ls_contact" aria-label="客服">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 9 9 0 0 1-3.9-.9L4 20l1.2-3.6a8 8 0 0 1-1.2-4.4A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"></path></svg>
+    </button>
+    <button class="zxy_ls_float_btn" type="button" id="zxy_ls_top" aria-label="回到顶部">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V6M6 12l6-6 6 6"></path></svg>
+    </button>
+  </div>
 
   <!-- 底部导航 -->
   <nav class="zxy_tabbar">
-    <a class="zxy_tab" href="index.html" data-zxy-nav="index"><i class="zxy_navicon zxy_navicon-shouye"></i><span>首页</span></a>
+    <a class="zxy_tab" href="/index.html" data-zxy-nav="index"><i class="zxy_navicon zxy_navicon-shouye"></i><span>首页</span></a>
     <a class="zxy_tab zxy_active" href="list.html" data-zxy-nav="list"><i class="zxy_navicon zxy_navicon-bofang"></i><span>视频</span></a>
     <a class="zxy_tab" href="messages.html" data-zxy-nav="messages"><i class="zxy_navicon zxy_navicon-xiaoxi"></i><span>消息</span><em class="zxy_tab_badge" data-zxy-msg-badge>13</em></a>
     <a class="zxy_tab" href="cart.html" data-zxy-nav="cart"><i class="zxy_navicon zxy_navicon-gouwuche"></i><span>购物车</span><em class="zxy_tab_badge" data-zxy-cart-badge>0</em></a>

@@ -267,7 +267,7 @@
       } else if (zxy_data.zxy_user.zxy_role === 'admin') {
         location.replace('admin.html');
       } else {
-        location.replace('index.html');
+        location.replace('/index.html');
       }
     }, 600);
   }
@@ -316,7 +316,7 @@
         zxy_setAuth(zxy_data.zxy_token, zxy_data.zxy_user);
         zxy_toast('注册成功，正在进入商城…');
         setTimeout(function () {
-          location.replace('index.html');
+          location.replace('/index.html');
         }, 700);
       } catch (zxy_err) {
         zxy_toast(zxy_err.message, 'error');

@@ -1,11 +1,14 @@
 <!DOCTYPE html>
+<!--
+  姓名：【张欣悦】 | 学号：【24002120518】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+  页面：首页（一级）—— 顶部导航、搜索、功能入口、百亿补贴/秒杀、商品瀑布流、底部导航
+-->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>淘宝首页 - 整体效果</title>
     <link rel="stylesheet" href="font-2/iconfont.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
@@ -35,9 +38,9 @@
         </nav>
 
         <div class="zhang_search-bar">
-            <i class="fa-solid fa-qrcode zhang_scan-icon"></i>
+            <svg class="zhang_scan-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#333" stroke-width="1.8"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"></path><path d="M8 12h8"></path></svg>
             <input type="text" class="zhang_search-input" placeholder="轻熟小众不撞款上衣">
-            <i class="fa-solid fa-camera zhang_camera-icon"></i>
+            <svg class="zhang_camera-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#333" stroke-width="1.8"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"></path><circle cx="12" cy="13.5" r="3.2"></circle></svg>
             <button class="zhang_search-btn" id="searchBtn">搜索</button>
         </div>
     </header>
@@ -49,7 +52,7 @@
 
             <div class="zhang_func-item" data-name="天猫超市">
                 <span class="zhang_func-icon zhang_icon-tmall">
-                    <i class="fa-solid fa-bag-shopping"></i>
+                    <i class="zhang_svg_icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8"><path d="M5 8h14l-1 12H6z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg></i>
                     <em class="zhang_func-badge">加补</em>
                 </span>
                 <span class="zhang_func-label">天猫超市</span>
@@ -57,14 +60,14 @@
 
             <div class="zhang_func-item" data-name="红包签到">
                 <span class="zhang_func-icon zhang_icon-red">
-                    <i class="fa-solid fa-yen-sign"></i>
+                    <i class="zhang_svg_icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8"><path d="M7 5l5 7 5-7M12 12v7M8 15h8"></path></svg></i>
                 </span>
                 <span class="zhang_func-label">红包签到</span>
             </div>
 
             <div class="zhang_func-item" data-name="领淘金币">
                 <span class="zhang_func-icon zhang_icon-coin">
-                    <i class="fa-solid fa-yen-sign"></i>
+                    <i class="zhang_svg_icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8"><path d="M7 5l5 7 5-7M12 12v7M8 15h8"></path></svg></i>
                     <em class="zhang_func-badge zhang_badge-yellow">省钱</em>
                 </span>
                 <span class="zhang_func-label">领淘金币</span>
@@ -72,14 +75,14 @@
 
             <div class="zhang_func-item" data-name="菜鸟驿站">
                 <span class="zhang_func-icon zhang_icon-station">
-                    <i class="fa-solid fa-truck-fast"></i>
+                    <i class="zhang_svg_icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z"></path><circle cx="7" cy="17.5" r="1.6"></circle><circle cx="17" cy="17.5" r="1.6"></circle></svg></i>
                 </span>
                 <span class="zhang_func-label">菜鸟驿站</span>
             </div>
 
             <div class="zhang_func-item" data-name="全部频道">
                 <span class="zhang_func-icon zhang_icon-all">
-                    <i class="fa-solid fa-table-cells"></i>
+                    <i class="zhang_svg_icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"></path></svg></i>
                 </span>
                 <span class="zhang_func-label">全部频道</span>
             </div>
@@ -125,7 +128,7 @@
         </div>
 
         <div class="zhang_coupon" data-name="双12 鲜食加补券">
-            <i class="fa-solid fa-volume-high zhang_coupon-icon"></i>
+            <svg class="zhang_coupon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10v4h3l3 4V6l-3 4zM15 9a4 4 0 0 1 0 6M18 7a7 7 0 0 1 0 10"></path></svg>
             <span class="zhang_coupon-title">双12</span>
             <span class="zhang_coupon-text">您有鲜食加补券限时可领</span>
             <span class="zhang_coupon-btn"><b>¥10</b> 立即领取</span>
@@ -157,7 +160,7 @@
                 <div class="zhang_product-info">
                     <p class="zhang_product-name">慵懒风甜美粉色V领麻花针</p>
                     <div class="zhang_hot-tag">
-                        <span class="zhang_hot-name"><i class="fa-solid fa-fire"></i>动态奶油风</span>
+                        <span class="zhang_hot-name"><svg viewBox="0 0 24 24" width="12" height="12" fill="#ff5000" stroke="none"><path d="M12 2c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1 .3-1.8.8-2.4C9 9.5 9.6 10 10 10c0-2 1-3.4 2-8z"></path></svg>动态奶油风</span>
                         <span class="zhang_hot-num">本月热度+19%</span>
                     </div>
                     <div class="zhang_product-bottom">
@@ -190,7 +193,7 @@
                 <div class="zhang_product-info">
                     <p class="zhang_product-name">宿舍上铺床边收纳挂架免打孔</p>
                     <div class="zhang_hot-tag">
-                        <span class="zhang_hot-name"><i class="fa-solid fa-fire"></i>宿舍好物</span>
+                        <span class="zhang_hot-name"><svg viewBox="0 0 24 24" width="12" height="12" fill="#ff5000" stroke="none"><path d="M12 2c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1 .3-1.8.8-2.4C9 9.5 9.6 10 10 10c0-2 1-3.4 2-8z"></path></svg>宿舍好物</span>
                         <span class="zhang_hot-num">本周热度+26%</span>
                     </div>
                     <div class="zhang_product-bottom">
@@ -206,26 +209,23 @@
 
 </section>
 
-<!-- ==================== 其他四个导航区域 ==================== -->
-<section class="zhang_page zhang_page_simple" id="zhang_page_bofang">
-    <h1 class="zhang_page_title">视频</h1>
-    <p class="zhang_page_text">这里是视频内容区域。</p>
-</section>
+<!-- ==================== 二级页面入口：商品卡片点击后跳转 ==================== -->
 
-<section class="zhang_page zhang_page_simple" id="zhang_page_xiaoxi">
-    <h1 class="zhang_page_title">消息</h1>
-    <p class="zhang_page_text">您有 11 条未读消息。</p>
-</section>
-
-<section class="zhang_page zhang_page_simple" id="zhang_page_gouwuche">
-    <h1 class="zhang_page_title">购物车</h1>
-    <p class="zhang_page_text">购物车是空的，快去逛逛吧！</p>
-</section>
-
-<section class="zhang_page zhang_page_simple" id="zhang_page_wode">
-    <h1 class="zhang_page_title">我的淘宝</h1>
-    <p class="zhang_page_text">这里是个人中心区域。</p>
-</section>
+    <!-- 页脚 -->
+    <footer class="zhang_footer">
+        <div class="zhang_footer_links">
+            <a href="/list.html">分类频道</a>
+            <a href="/search.html">搜索</a>
+            <a href="/cart.html">购物车</a>
+            <a href="/messages.html">消息</a>
+            <a href="/profile.html">我的</a>
+            <a href="/login.html">登录</a>
+            <a href="/register.html">注册</a>
+            <a href="/admin.html">后台管理</a>
+        </div>
+        <div>淘宝商城首页 · 商品与频道数据由后端 /api 接口提供</div>
+        <div>姓名：__________　学号：__________</div>
+    </footer>
 
 </main>
 
@@ -235,27 +235,27 @@
 <!-- ==================== 网页元素4：底部导航栏 ==================== -->
 <nav class="zhang_bottom_nav">
 
-    <a class="zhang_nav_item zhang_nav_item_active" data-target="shouye" href="#zhang_page_shouye">
+    <a class="zhang_nav_item zhang_nav_item_active" data-target="shouye" href="index.html">
         <span class="zhang_nav_tao">淘</span>
     </a>
 
-    <a class="zhang_nav_item" data-target="bofang" href="#zhang_page_bofang">
+    <a class="zhang_nav_item" data-target="bofang" href="/list.html">
         <i class="iconfont icon-bofang zhang_nav_icon"></i>
         <span class="zhang_nav_label">视频</span>
     </a>
 
-    <a class="zhang_nav_item" data-target="xiaoxi" href="#zhang_page_xiaoxi">
+    <a class="zhang_nav_item" data-target="xiaoxi" href="/messages.html">
         <span class="zhang_badge">11</span>
         <i class="iconfont icon-xiaoxi zhang_nav_icon"></i>
         <span class="zhang_nav_label">消息</span>
     </a>
 
-    <a class="zhang_nav_item" data-target="gouwuche" href="#zhang_page_gouwuche">
+    <a class="zhang_nav_item" data-target="gouwuche" href="/cart.html">
         <i class="iconfont icon-gouwuche zhang_nav_icon"></i>
         <span class="zhang_nav_label">购物车</span>
     </a>
 
-    <a class="zhang_nav_item" data-target="wode" href="#zhang_page_wode">
+    <a class="zhang_nav_item" data-target="wode" href="/profile.html">
         <i class="iconfont icon-wode zhang_nav_icon"></i>
         <span class="zhang_nav_label">我的淘宝</span>
     </a>
@@ -263,46 +263,66 @@
 </nav>
 
 <script>
-// ---------- 顶部导航标签切换 ----------
+// ---------- 顶部导航标签切换 + 跳转二级列表页 ----------
 var navItems = document.querySelectorAll('.zhang_nav-item');
-navItems.forEach(function (item) {
+navItems.forEach(function (item, index) {
     item.addEventListener('click', function () {
         navItems.forEach(function (n) { n.classList.remove('zhang_active'); });
         item.classList.add('zhang_active');
-        showTip('已切换到：' + item.getAttribute('data-name'));
+        showTip('正在进入：' + item.getAttribute('data-name'));
+        setTimeout(function () {
+            location.href = '/list.html?zxy_categoryId=' + (index + 1);
+        }, 300);
     });
 });
 
-// ---------- 搜索按钮 ----------
+// ---------- 搜索按钮：跳转列表页并带上关键词 ----------
 document.getElementById('searchBtn').addEventListener('click', function () {
     var kw = document.querySelector('.zhang_search-input').value || '轻熟小众不撞款上衣';
     showTip('正在搜索：' + kw);
+    setTimeout(function () {
+        location.href = '/list.html?zxy_keyword=' + encodeURIComponent(kw);
+    }, 300);
 });
 
-// ---------- 功能图标 / 商品 / 券条 点击 ----------
-document.querySelectorAll('.zhang_func-item, .zhang_goods-item, .zhang_coupon, .zhang_product-card').forEach(function (item) {
+// ---------- 功能图标：进入对应分类列表页 ----------
+var zhangFuncCats = { '天猫超市': 6, '红包签到': 7, '领淘金币': 5, '菜鸟驿站': 8, '全部频道': '' };
+document.querySelectorAll('.zhang_func-item').forEach(function (item) {
     item.addEventListener('click', function () {
-        showTip('你点击了：' + item.getAttribute('data-name'));
+        var name = item.getAttribute('data-name');
+        showTip('进入频道：' + name);
+        var cat = zhangFuncCats[name];
+        setTimeout(function () {
+            location.href = '/list.html' + (cat ? '?zxy_categoryId=' + cat : '');
+        }, 300);
     });
 });
 
-// ---------- 底部导航栏切换五个区域 ----------
-var items = document.querySelectorAll('.zhang_nav_item');
-var pages = document.querySelectorAll('.zhang_page');
+// ---------- 促销商品 / 商品卡片：进入详情页 ----------
+document.querySelectorAll('.zhang_goods-item').forEach(function (item, index) {
+    item.addEventListener('click', function () {
+        showTip('查看商品：' + item.getAttribute('data-name'));
+        setTimeout(function () {
+            location.href = '/detail.html?zxy_id=' + (index % 4 + 1);
+        }, 300);
+    });
+});
 
-items.forEach(function (item) {
-    item.addEventListener('click', function (e) {
-        e.preventDefault();
+var zhangCards = document.querySelectorAll('.zhang_product-card');
+zhangCards.forEach(function (item, index) {
+    item.style.cursor = 'pointer';
+    item.addEventListener('click', function () {
+        showTip('查看商品：' + item.getAttribute('data-name'));
+        setTimeout(function () {
+            location.href = '/detail.html?zxy_id=' + (index + 1);
+        }, 300);
+    });
+});
 
-        items.forEach(function (i) { i.classList.remove('zhang_nav_item_active'); });
-        item.classList.add('zhang_nav_item_active');
-
-        var target = item.getAttribute('data-target');
-        pages.forEach(function (p) { p.classList.remove('zhang_page_active'); });
-        var activePage = document.getElementById('zhang_page_' + target);
-        if (activePage) activePage.classList.add('zhang_page_active');
-
-        window.scrollTo(0, 0);
+// ---------- 优惠券 ----------
+document.querySelectorAll('.zhang_coupon').forEach(function (item) {
+    item.addEventListener('click', function () {
+        showTip('已领取：' + item.getAttribute('data-name'));
     });
 });
 

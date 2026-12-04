@@ -1,139 +1,169 @@
 /**
  * 姓名：【张欣悦】 | 学号：【24002120518】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
- * 商品详情脚本：URL 传参取详情、滚动导航变色、媒体 tab、收藏、加购、立即购买、同类推荐
+ * 内容/详情页脚本：URL 传参取 id、详情渲染、媒体 tab 切换、收藏、加入购物车、相关推荐
  */
 (function () {
+  const zxy_id = zxy_getQuery('zxy_id') || '1';
+  const zxy_favKey = 'zxy_favorites';
   let zxy_product = null;
-  const zxy_nav = document.getElementById('zxy_dt_nav');
-  const ZXY_FAV_KEY = 'zxy_favorites';
 
-  function zxy_getFavs() {
+  const zxy_el = {
+    name: document.getElementById('zxy_dt_name'),
+    price: document.getElementById('zxy_dt_price'),
+    origin: document.getElementById('zxy_dt_origin'),
+    sales: document.getElementById('zxy_dt_sales'),
+    desc: document.getElementById('zxy_dt_desc'),
+    attrs: document.getElementById('zxy_dt_attrs'),
+    tags: document.getElementById('zxy_dt_tags'),
+    related: document.getElementById('zxy_dt_related'),
+    favText: document.getElementById('zxy_dt_fav_text'),
+    favBtn: document.getElementById('zxy_dt_fav')
+  };
+
+  /* ---------- 收藏 ---------- */
+  function zxy_getFavorites() {
     try {
-      const zxy_list = JSON.parse(localStorage.getItem(ZXY_FAV_KEY) || '[]');
+      const zxy_list = JSON.parse(localStorage.getItem(zxy_favKey) || '[]');
       return Array.isArray(zxy_list) ? zxy_list : [];
     } catch (zxy_err) {
+      console.error('[收藏解析失败]', zxy_err);
       return [];
     }
   }
 
-  function zxy_setFavs(zxy_list) {
-    localStorage.setItem(ZXY_FAV_KEY, JSON.stringify(zxy_list));
+  function zxy_isFaved() {
+    return zxy_getFavorites().some(function (zxy_item) {
+      return String(zxy_item) === String(zxy_id);
+    });
   }
 
   function zxy_renderFav() {
-    const zxy_btn = document.getElementById('zxy_dt_fav');
-    const zxy_count = document.getElementById('zxy_dt_fav_count');
-    if (!zxy_product || !zxy_btn) return;
-    const zxy_faved = zxy_getFavs().some(function (zxy_id) {
-      return String(zxy_id) === String(zxy_product.zxy_id);
-    });
-    zxy_btn.classList.toggle('zxy_faved', zxy_faved);
-    if (zxy_count) zxy_count.textContent = zxy_faved ? 12865 : 12864;
+    const zxy_faved = zxy_isFaved();
+    zxy_el.favBtn.classList.toggle('zxy_faved', zxy_faved);
+    zxy_el.favText.textContent = '收藏' + (12864 + (zxy_faved ? 1 : 0));
   }
 
-  async function zxy_loadDetail() {
-    const zxy_id = zxy_getQuery('zxy_id') || '3';
+  function zxy_toggleFav() {
+    const zxy_list = zxy_getFavorites();
+    const zxy_index = zxy_list.findIndex(function (zxy_item) {
+      return String(zxy_item) === String(zxy_id);
+    });
+    if (zxy_index >= 0) {
+      zxy_list.splice(zxy_index, 1);
+      zxy_toast('已取消收藏');
+    } else {
+      zxy_list.push(Number(zxy_id) || zxy_id);
+      zxy_toast('收藏成功，可在“我的”中查看');
+    }
+    localStorage.setItem(zxy_favKey, JSON.stringify(zxy_list));
+    zxy_renderFav();
+  }
+
+  /* ---------- 详情渲染 ---------- */
+  function zxy_renderProduct(zxy_data) {
+    const zxy_p = zxy_data.zxy_product;
+    zxy_product = zxy_p;
+    document.title = zxy_p.zxy_name + ' - 淘宝';
+    zxy_el.name.textContent = zxy_p.zxy_name;
+    zxy_el.price.textContent = zxy_formatPrice(zxy_p.zxy_price);
+    zxy_el.origin.textContent = '¥' + zxy_formatPrice(zxy_p.zxy_origin_price || zxy_p.zxy_price);
+    zxy_el.sales.textContent = Number(zxy_p.zxy_sales || 0) + '人已买';
+    zxy_el.desc.textContent = zxy_p.zxy_desc || '精选优质面料，版型宽松显瘦，秋冬内搭外穿都合适，支持7天无理由退换。';
+
+    zxy_el.attrs.innerHTML = [
+      '分类：' + (zxy_p.zxy_category_name || '精选好物'),
+      '库存：' + zxy_p.zxy_stock + ' 件',
+      '编号：ZXY-' + zxy_p.zxy_id,
+      '服务：7天无理由 · 极速退款'
+    ].map(function (zxy_text) {
+      return '<span>' + zxy_escapeHtml(zxy_text) + '</span>';
+    }).join('');
+
+    zxy_el.tags.innerHTML =
+      '<span class="zxy_dt_tag_purple">' + zxy_escapeHtml(zxy_p.zxy_category_name || '热卖') + ' 热度+13% ›</span>' +
+      '<span class="zxy_dt_tag_line">店铺一年回头客20万 ›</span>' +
+      '<span class="zxy_dt_tag_line">超' + (700 + Number(zxy_p.zxy_id) * 8) + '人加购</span>';
+
+    zxy_renderRelated(zxy_data.zxy_related || []);
+    zxy_renderFav();
+  }
+
+  function zxy_renderRelated(zxy_list) {
+    if (!zxy_list.length) {
+      zxy_el.related.innerHTML = '<p class="zxy_dt_desc">暂无相关推荐，去频道逛逛吧～</p>';
+      return;
+    }
+    zxy_el.related.innerHTML = zxy_list.map(function (zxy_p) {
+      return (
+        '<a class="zxy_dt_like_card" href="detail.html?zxy_id=' + zxy_p.zxy_id + '">' +
+          '<div class="zxy_dt_like_pic"><img src="' + zxy_escapeHtml(zxy_imageUrl(zxy_p)) + '" alt="' + zxy_escapeHtml(zxy_p.zxy_name) + '"></div>' +
+          '<p>' + zxy_escapeHtml(zxy_p.zxy_name) + '</p>' +
+          '<b>¥' + zxy_formatPrice(zxy_p.zxy_price) + '</b>' +
+        '</a>'
+      );
+    }).join('');
+  }
+
+  /* ---------- 加载接口数据 ---------- */
+  async function zxy_load() {
     try {
       const zxy_data = await zxy_request('/products/' + zxy_id);
-      zxy_product = zxy_data.zxy_product;
-      console.log('[详情]', zxy_product);
-
-      document.title = '淘宝商城 - ' + zxy_product.zxy_name;
-      document.getElementById('zxy_dt_name').textContent = zxy_product.zxy_name;
-      document.getElementById('zxy_dt_price').textContent = Number(zxy_product.zxy_price).toFixed(1);
-      document.getElementById('zxy_dt_origin').textContent = '¥' + Number(zxy_product.zxy_origin_price || zxy_product.zxy_price).toFixed(1);
-      document.getElementById('zxy_dt_sales').textContent = zxy_product.zxy_sales || 0;
-      document.getElementById('zxy_dt_desc').textContent = zxy_product.zxy_desc || '暂无商品描述';
-      document.getElementById('zxy_dt_image').src = zxy_imageUrl(zxy_product);
-
-      const zxy_related = zxy_data.zxy_related || [];
-      const zxy_grid = document.getElementById('zxy_dt_related_grid');
-      zxy_grid.innerHTML = zxy_related.length
-        ? zxy_related.map(zxy_productCardHtml).join('')
-        : '<p class="zxy_empty" style="grid-column:1 / -1;padding:20px 0;">暂无同类推荐</p>';
-
-      zxy_renderFav();
-      zxy_renderCartBadge();
+      zxy_renderProduct(zxy_data);
+      console.log('[详情] 商品ID=' + zxy_id + ' 名称=' + zxy_data.zxy_product.zxy_name);
     } catch (zxy_err) {
-      zxy_toast('商品详情加载失败：' + zxy_err.message, 'error');
-      document.getElementById('zxy_dt_related_grid').innerHTML =
-        '<p class="zxy_empty" style="grid-column:1 / -1;">加载失败，请确认后端服务已启动</p>';
+      console.error('[详情加载失败]', zxy_err);
+      zxy_el.name.textContent = '商品加载失败';
+      zxy_el.desc.textContent = zxy_err.message;
+      zxy_toast(zxy_err.message || '详情加载失败', 'error');
     }
   }
 
-  function zxy_initNav() {
-    window.addEventListener('scroll', function () {
-      if (!zxy_nav) return;
-      zxy_nav.classList.toggle('zxy_solid', window.scrollY > 180);
-    }, { passive: true });
-  }
-
-  function zxy_initMediaTabs() {
-    const zxy_box = document.getElementById('zxy_dt_media_tabs');
-    if (!zxy_box) return;
-    zxy_box.addEventListener('click', function (zxy_event) {
-      const zxy_btn = zxy_event.target.closest('[data-zxy-media]');
+  /* ---------- 页面交互 ---------- */
+  function zxy_initEvents() {
+    document.getElementById('zxy_dt_media_tabs').addEventListener('click', function (zxy_event) {
+      const zxy_btn = zxy_event.target.closest('button[data-zxy-media]');
       if (!zxy_btn) return;
-      Array.prototype.forEach.call(zxy_box.children, function (zxy_item) {
+      this.querySelectorAll('button').forEach(function (zxy_item) {
         zxy_item.classList.remove('zxy_active');
       });
       zxy_btn.classList.add('zxy_active');
-      zxy_toast('「' + zxy_btn.dataset.zxyMedia + '」内容为课程演示占位');
+      if (zxy_btn.dataset.zxyMedia !== '尺码') {
+        zxy_toast('正在切换：' + zxy_btn.dataset.zxyMedia);
+      } else {
+        zxy_toast('尺码表：S / M / L / XL 均有现货');
+      }
     });
-  }
 
-  function zxy_initActions() {
-    document.getElementById('zxy_dt_back').addEventListener('click', function () {
-      if (history.length > 1) history.back();
-      else location.href = 'index.html';
+    document.getElementById('zxy_dt_play').addEventListener('click', function () {
+      zxy_toast('宝贝讲解视频准备中…');
     });
-    document.getElementById('zxy_dt_search').addEventListener('click', function () {
-      location.href = 'search.html';
-    });
+
     document.getElementById('zxy_dt_share').addEventListener('click', function () {
       const zxy_url = location.href;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(zxy_url).then(function () {
-          zxy_toast('商品链接已复制');
+          zxy_toast('宝贝链接已复制');
         }).catch(function () {
-          zxy_toast('已生成分享链接（演示）');
+          zxy_toast('链接：' + zxy_url);
         });
       } else {
-        zxy_toast('已生成分享链接（演示）');
+        zxy_toast('链接：' + zxy_url);
       }
-    });
-    document.getElementById('zxy_dt_play').addEventListener('click', function () {
-      zxy_toast('正在播放商品讲解视频（演示）');
-    });
-    document.getElementById('zxy_dt_follow_shop').addEventListener('click', function (zxy_event) {
-      const zxy_btn = zxy_event.currentTarget;
-      const zxy_followed = zxy_btn.textContent.indexOf('已关注') >= 0;
-      zxy_btn.textContent = zxy_followed ? '+ 关注' : '已关注';
-      zxy_toast(zxy_followed ? '已取消关注店铺' : '关注店铺成功');
-    });
-    document.getElementById('zxy_dt_shop_btn').addEventListener('click', function () {
-      zxy_toast('店铺首页为课程演示入口');
-    });
-    document.getElementById('zxy_dt_service_btn').addEventListener('click', function () {
-      location.href = 'messages.html';
     });
 
-    document.getElementById('zxy_dt_fav').addEventListener('click', function () {
-      if (!zxy_product) return;
-      const zxy_list = zxy_getFavs();
-      const zxy_index = zxy_list.findIndex(function (zxy_id) {
-        return String(zxy_id) === String(zxy_product.zxy_id);
-      });
-      if (zxy_index >= 0) {
-        zxy_list.splice(zxy_index, 1);
-        zxy_toast('已取消收藏');
-      } else {
-        zxy_list.push(zxy_product.zxy_id);
-        zxy_toast('收藏成功');
-      }
-      zxy_setFavs(zxy_list);
-      zxy_renderFav();
+    document.getElementById('zxy_dt_more').addEventListener('click', function () {
+      zxy_toast('更多操作：分享 / 举报 / 不感兴趣');
     });
+
+    document.getElementById('zxy_dt_service').addEventListener('click', function () {
+      zxy_toast('客服小蜜：亲，有什么可以帮您？');
+    });
+
+    document.getElementById('zxy_dt_gift').addEventListener('click', function () {
+      zxy_toast('已为你选好送礼包装');
+    });
+
+    zxy_el.favBtn.addEventListener('click', zxy_toggleFav);
 
     document.getElementById('zxy_dt_add_cart').addEventListener('click', function () {
       if (!zxy_product) return;
@@ -148,11 +178,6 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
-    zxy_initShell();
-    zxy_initNav();
-    zxy_initMediaTabs();
-    zxy_initActions();
-    zxy_loadDetail();
-  });
+  zxy_initEvents();
+  zxy_load();
 })();
