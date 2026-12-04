@@ -15,12 +15,18 @@
 <body class="zxy_dt_page">
 
   <main class="zxy_dt_main">
-    <!-- 主图 / 视频区 -->
+    <!-- 主图 / 视频区（轮播图 + Canvas 粒子 + 媒体 tab） -->
     <section class="zxy_dt_media" id="zxy_dt_media">
-      <img class="zxy_dt_cover" id="zxy_dt_cover" src="images/OIP-C.webp" alt="商品主图">
+      <div class="zxy_dt_carousel" id="zxy_dt_carousel">
+        <img class="zxy_dt_slide zxy_active" src="images/OIP-C.webp" alt="商品主图 1">
+        <img class="zxy_dt_slide" src="images/OIP-C.webp" alt="商品主图 2">
+        <img class="zxy_dt_slide" src="images/OIP-C.webp" alt="商品主图 3">
+        <canvas class="zxy_dt_particles" id="zxy_dt_particles"></canvas>
+      </div>
       <button class="zxy_dt_play" type="button" id="zxy_dt_play" aria-label="播放宝贝讲解">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"></path></svg>
       </button>
+      <div class="zxy_dt_dots" id="zxy_dt_dots"></div>
 
       <!-- 悬浮导航 -->
       <div class="zxy_dt_nav">
@@ -44,6 +50,9 @@
           </button>
         </div>
       </div>
+
+      <!-- 媒体切换内容面板 -->
+      <div class="zxy_dt_media_panel" id="zxy_dt_media_panel" hidden></div>
 
       <!-- 媒体切换 -->
       <div class="zxy_dt_media_tabs" id="zxy_dt_media_tabs">
@@ -110,10 +119,14 @@
       <p class="zxy_dt_notice">温馨提示：本页面为《高级网页设计》课程作业演示数据，商品图片统一使用本地 images 目录素材，不依赖任何 CDN 链接。</p>
     </section>
 
-    <!-- 看了又看 -->
+    <!-- 看了又看（支持关键词过滤 + 搜索历史） -->
     <section class="zxy_dt_like">
-      <h2>看了又看</h2>
+      <div class="zxy_dt_like_head">
+        <h2>看了又看</h2>
+        <input class="zxy_dt_like_search" id="zxy_dt_like_search" type="search" placeholder="筛选推荐商品" autocomplete="off">
+      </div>
       <div class="zxy_dt_like_grid" id="zxy_dt_related"></div>
+      <p class="zxy_dt_like_empty" id="zxy_dt_like_empty" hidden>没有匹配的推荐商品</p>
     </section>
 
     <!-- 页脚 -->
@@ -142,6 +155,47 @@
     <div class="zxy_dt_bar_btns">
       <button class="zxy_dt_cart_btn" type="button" id="zxy_dt_add_cart">加入购物车</button>
       <button class="zxy_dt_buy_btn" type="button" id="zxy_dt_buy">领券购买</button>
+    </div>
+  </div>
+
+  <!-- 滚动监听：吸顶迷你导航 -->
+  <div class="zxy_dt_topbar" id="zxy_dt_topbar">
+    <a href="../index.html" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"></path></svg>
+    </a>
+    <p id="zxy_dt_topbar_title">宝贝详情</p>
+    <a href="cart.html" aria-label="购物车">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11h10.2l2-8H6"></path><circle cx="9" cy="19" r="1.4"></circle><circle cx="17" cy="19" r="1.4"></circle></svg>
+    </a>
+  </div>
+
+  <!-- 返回顶部 -->
+  <button class="zxy_dt_totop" type="button" id="zxy_dt_totop" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V6M6 12l6-6 6 6"></path></svg>
+  </button>
+
+  <!-- 规格选择弹层（表单校验） -->
+  <div class="zxy_dt_mask" id="zxy_dt_mask" hidden>
+    <div class="zxy_dt_sheet">
+      <h3>选择规格</h3>
+      <p class="zxy_dt_sheet_label">尺码</p>
+      <div class="zxy_dt_sizes" id="zxy_dt_sizes">
+        <button type="button" data-zxy-size="S">S</button>
+        <button type="button" data-zxy-size="M">M</button>
+        <button type="button" data-zxy-size="L">L</button>
+        <button type="button" data-zxy-size="XL">XL</button>
+      </div>
+      <p class="zxy_dt_sheet_label">数量</p>
+      <div class="zxy_dt_qty">
+        <button type="button" id="zxy_dt_qty_minus">−</button>
+        <input id="zxy_dt_qty" value="1" readonly>
+        <button type="button" id="zxy_dt_qty_plus">＋</button>
+      </div>
+      <p class="zxy_dt_form_err" id="zxy_dt_form_err"></p>
+      <div class="zxy_dt_sheet_btns">
+        <button type="button" class="zxy_dt_sheet_cancel" id="zxy_dt_spec_cancel">取消</button>
+        <button type="button" class="zxy_dt_sheet_ok" id="zxy_dt_spec_confirm">确认加入购物车</button>
+      </div>
     </div>
   </div>
 

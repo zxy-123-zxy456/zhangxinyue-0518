@@ -148,3 +148,7 @@ index是首页，页面：前台页面不少于 8 页（后台管理页单独计
 ---
 时间：2026-12-04 16:29 | 大模型：DeepSeek-V4.1-Flash
 提示词：检查阶段二是否都已完成
+
+---
+时间：2026-12-04 16:35 | 大模型：DeepSeek-V4.1-Flash
+提示词：这个表是要求，商品详情页中需要包含这些（表 3 JavaScript 效果与动画规划：①JS 轮播图 自动播放+点击指示点 ②JS tab 选项卡 点击标签切换 ③JS 搜索过滤 输入框 input + 回车 ④JS 滚动监听 导航吸顶、返回顶部 scroll 事件 ⑤JS 本地存储 localStorage 读写搜索历史、收藏 ⑥JS 表单校验 submit 事件 ⑦动画 transition 卡片悬停反馈 hover 0.3s ease ⑧动画 animation 轮播指示点呼吸 自动 1.5s infinite ⑨动画 canvas 页面背景粒子 requestAnimationFrame）
