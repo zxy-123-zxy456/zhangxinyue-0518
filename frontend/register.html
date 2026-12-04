@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+  姓名：【张欣悦】 | 学号：【24002120518】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+  页面：注册
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>淘宝商城 - 注册</title>
+  <link rel="stylesheet" href="fonts/zxy_iconfont.css">
+  <link rel="stylesheet" href="css/zxy_common.css">
+  <link rel="stylesheet" href="css/zxy_auth.css">
+</head>
+<body class="zxy_auth_page" data-zxy-page="register">
+  <canvas id="zxy_auth_canvas"></canvas>
+  <a class="zxy_auth_home" href="index.html">← 返回首页</a>
+
+  <div class="zxy_auth_card">
+    <div class="zxy_auth_brand"><i class="zxy_icon zxy_icon-bianji"></i> 淘宝商城</div>
+    <h1 class="zxy_auth_title">注册新账号</h1>
+    <p class="zxy_auth_sub">填写以下信息即可注册，注册成功后自动登录</p>
+    <p class="zxy_auth_error" id="zxy_auth_error"></p>
+    <form id="zxy_register_form" autocomplete="off">
+      <div class="zxy_form_item">
+        <label class="zxy_label" for="zxy_reg_username">用户名</label>
+        <input class="zxy_input" id="zxy_reg_username" type="text" placeholder="至少 3 位，登录时使用">
+      </div>
+      <div class="zxy_form_item">
+        <label class="zxy_label" for="zxy_reg_nickname">昵称</label>
+        <input class="zxy_input" id="zxy_reg_nickname" type="text" placeholder="选填，默认与用户名相同">
+      </div>
+      <div class="zxy_form_item">
+        <label class="zxy_label" for="zxy_reg_phone">手机号</label>
+        <input class="zxy_input" id="zxy_reg_phone" type="text" placeholder="选填">
+      </div>
+      <div class="zxy_form_item">
+        <label class="zxy_label" for="zxy_reg_password">密码</label>
+        <input class="zxy_input" id="zxy_reg_password" type="password" placeholder="至少 6 位">
+      </div>
+      <div class="zxy_form_item">
+        <label class="zxy_label" for="zxy_reg_password2">确认密码</label>
+        <input class="zxy_input" id="zxy_reg_password2" type="password" placeholder="请再次输入密码">
+      </div>
+      <button class="zxy_btn zxy_btn_primary zxy_btn_block" type="submit" id="zxy_register_submit">注 册</button>
+    </form>
+
+    <p class="zxy_auth_switch">已有账号？<a href="login.html">立即登录</a></p>
+  </div>
+
+  <script src="js/zxy_api.js"></script>
+  <script src="js/zxy_common.js"></script>
+  <script src="js/zxy_auth.js"></script>
+</body>
+</html>

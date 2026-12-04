@@ -1,0 +1,636 @@
+/*
+  姓名：【张欣悦】 | 学号：【24002120518】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+  商城页样式：商品列表/搜索、商品详情、购物车、个人中心
+*/
+
+/* ============ 筛选栏 ============ */
+.zxy_page_head {
+  margin-top: 20px;
+  background: var(--zxy-card);
+  border-radius: var(--zxy-radius);
+  padding: 18px 20px;
+}
+
+.zxy_page_title {
+  margin: 0 0 14px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.zxy_chip_row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.zxy_chip {
+  border: 1px solid #eee;
+  background: #fafafa;
+  color: #555;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.zxy_chip:hover {
+  border-color: var(--zxy-primary);
+  color: var(--zxy-primary);
+}
+
+.zxy_chip.zxy_chip_active {
+  background: linear-gradient(90deg, var(--zxy-primary), var(--zxy-secondary));
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(255, 80, 0, 0.25);
+}
+
+.zxy_toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.zxy_toolbar_left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.zxy_toolbar_count {
+  color: var(--zxy-muted);
+  font-size: 13px;
+}
+
+.zxy_inline_search {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  min-width: 220px;
+  max-width: 420px;
+}
+
+.zxy_inline_search .zxy_input {
+  flex: 1;
+}
+
+/* ============ 商品列表 ============ */
+.zxy_result_grid {
+  margin-top: 16px;
+}
+
+/* ============ 面包屑 ============ */
+.zxy_breadcrumb {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--zxy-muted);
+}
+
+.zxy_breadcrumb a {
+  color: #666;
+  transition: color 0.2s ease;
+}
+
+.zxy_breadcrumb a:hover {
+  color: var(--zxy-primary);
+}
+
+/* ============ 商品详情 ============ */
+.zxy_detail_wrap {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 440px 1fr;
+  gap: 24px;
+  background: var(--zxy-card);
+  border-radius: var(--zxy-radius);
+  padding: 24px;
+}
+
+.zxy_gallery {
+  border-radius: var(--zxy-radius);
+  overflow: hidden;
+  background: #fafafa;
+  aspect-ratio: 1 / 1;
+}
+
+.zxy_gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.zxy_gallery:hover img {
+  transform: scale(1.05);
+}
+
+.zxy_detail_info {
+  display: flex;
+  flex-direction: column;
+}
+
+.zxy_detail_name {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+
+.zxy_detail_sub {
+  color: var(--zxy-muted);
+  margin-bottom: 16px;
+}
+
+.zxy_detail_price_box {
+  background: linear-gradient(90deg, #fff5ef, #fffaf4);
+  border: 1px solid #ffe3d1;
+  border-radius: var(--zxy-radius);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+.zxy_detail_price {
+  color: var(--zxy-primary);
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.zxy_detail_price::before {
+  content: "¥";
+  font-size: 18px;
+  margin-right: 2px;
+}
+
+.zxy_detail_origin {
+  color: var(--zxy-muted);
+  text-decoration: line-through;
+  margin-left: 10px;
+}
+
+.zxy_detail_save {
+  margin-left: 10px;
+  background: var(--zxy-primary);
+  color: #fff;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+}
+
+.zxy_meta_list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 20px;
+  margin-bottom: 18px;
+  color: #666;
+  font-size: 13px;
+}
+
+.zxy_meta_list strong {
+  color: var(--zxy-text);
+}
+
+.zxy_quantity {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.zxy_quantity button {
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: #f7f7f7;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.2s ease;
+}
+
+.zxy_quantity button:hover {
+  background: #eee;
+}
+
+.zxy_quantity input {
+  width: 54px;
+  height: 34px;
+  border: none;
+  text-align: center;
+}
+
+.zxy_detail_actions {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.zxy_detail_actions .zxy_btn {
+  padding: 13px 30px;
+  font-size: 15px;
+}
+
+.zxy_detail_desc {
+  margin-top: 20px;
+  background: var(--zxy-card);
+  border-radius: var(--zxy-radius);
+  padding: 22px 24px;
+}
+
+.zxy_detail_desc h2 {
+  font-size: 17px;
+  margin: 0 0 12px;
+}
+
+.zxy_detail_desc p {
+  color: #666;
+  margin: 0 0 8px;
+}
+
+.zxy_related_grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+/* ============ 购物车 ============ */
+.zxy_cart_wrap {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 20px;
+  align-items: start;
+}
+
+.zxy_cart_panel {
+  background: var(--zxy-card);
+  border-radius: var(--zxy-radius);
+  padding: 18px 20px;
+}
+
+.zxy_cart_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--zxy-line);
+  margin-bottom: 6px;
+}
+
+.zxy_cart_item {
+  display: grid;
+  grid-template-columns: 24px 88px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.zxy_cart_item img {
+  width: 88px;
+  height: 88px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.zxy_cart_name {
+  font-size: 14px;
+  margin: 0 0 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.zxy_cart_item_price {
+  color: var(--zxy-primary);
+  font-weight: 700;
+}
+
+.zxy_cart_right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.zxy_cart_line_total {
+  color: var(--zxy-primary);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.zxy_checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--zxy-primary);
+  cursor: pointer;
+}
+
+.zxy_cart_summary {
+  background: var(--zxy-card);
+  border-radius: var(--zxy-radius);
+  padding: 20px;
+  position: sticky;
+  top: 84px;
+}
+
+.zxy_cart_summary h2 {
+  font-size: 17px;
+  margin: 0 0 16px;
+}
+
+.zxy_sum_row {
+  display: flex;
+  justify-content: space-between;
+  color: #666;
+  font-size: 13px;
+  padding: 6px 0;
+}
+
+.zxy_sum_total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px dashed #eee;
+  margin-top: 10px;
+  padding-top: 14px;
+}
+
+.zxy_sum_total .zxy_price {
+  font-size: 26px;
+}
+
+.zxy_cart_summary .zxy_btn {
+  margin-top: 16px;
+}
+
+/* ============ 个人中心 ============ */
+.zxy_user_banner {
+  margin-top: 20px;
+  background: linear-gradient(120deg, #ff5000, #ff9000);
+  border-radius: var(--zxy-radius);
+  padding: 24px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.zxy_avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.zxy_avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zxy_user_name {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.zxy_user_sub {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 13px;
+}
+
+.zxy_user_layout {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.zxy_user_side {
+  background: var(--zxy-card);
+  border-radius: var(--zxy-radius);
+  padding: 12px;
+}
+
+.zxy_user_tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.zxy_user_tab:hover {
+  background: #fff5ef;
+  color: var(--zxy-primary);
+}
+
+.zxy_user_tab.zxy_active {
+  background: linear-gradient(90deg, #ff5000, #ff9000);
+  color: #fff;
+}
+
+.zxy_user_main {
+  background: var(--zxy-card);
+  border-radius: var(--zxy-radius);
+  padding: 20px;
+  min-height: 320px;
+}
+
+.zxy_order_card {
+  border: 1px solid #f0f0f0;
+  border-radius: var(--zxy-radius);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  transition: box-shadow 0.2s ease;
+}
+
+.zxy_order_card:hover {
+  box-shadow: var(--zxy-shadow);
+}
+
+.zxy_order_top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f5f5f5;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: #666;
+}
+
+.zxy_order_no {
+  font-family: "Consolas", monospace;
+}
+
+.zxy_order_state {
+  color: var(--zxy-primary);
+  font-weight: 700;
+}
+
+.zxy_order_state.zxy_state_cancel {
+  color: #999;
+}
+
+.zxy_order_state.zxy_state_done {
+  color: #22a05a;
+}
+
+.zxy_order_products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.zxy_order_product {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: #fafafa;
+  border-radius: 10px;
+  padding: 8px 12px 8px 8px;
+}
+
+.zxy_order_product img {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.zxy_order_product span {
+  font-size: 13px;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zxy_order_bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zxy_profile_actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* ============ 响应式 ============ */
+@media (max-width: 900px) {
+  .zxy_detail_wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .zxy_related_grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .zxy_cart_wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .zxy_cart_summary {
+    position: static;
+  }
+
+  .zxy_user_layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .zxy_page_head {
+    padding: 14px;
+  }
+
+  .zxy_page_title {
+    font-size: 17px;
+  }
+
+  .zxy_detail_wrap {
+    padding: 14px;
+    gap: 16px;
+  }
+
+  .zxy_detail_name {
+    font-size: 18px;
+  }
+
+  .zxy_detail_price {
+    font-size: 26px;
+  }
+
+  .zxy_meta_list {
+    grid-template-columns: 1fr;
+  }
+
+  .zxy_detail_actions .zxy_btn {
+    flex: 1;
+    padding: 12px 10px;
+    font-size: 14px;
+  }
+
+  .zxy_cart_item {
+    grid-template-columns: 20px 64px 1fr;
+    gap: 10px;
+  }
+
+  .zxy_cart_item img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .zxy_cart_right {
+    grid-column: 2 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .zxy_user_banner {
+    padding: 18px;
+  }
+
+  .zxy_avatar {
+    width: 52px;
+    height: 52px;
+    font-size: 20px;
+  }
+
+  .zxy_user_name {
+    font-size: 17px;
+  }
+
+  .zxy_user_main {
+    padding: 14px;
+  }
+}

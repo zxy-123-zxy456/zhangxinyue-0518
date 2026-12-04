@@ -1,0 +1,87 @@
+/*
+  姓名：【张欣悦】 | 学号：【24002120518】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+  首页样式：秒杀区、页面入口
+*/
+
+.zxy_flash_countdown {
+  font-family: "Consolas", monospace;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(90deg, var(--zxy-primary), var(--zxy-secondary));
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.zxy_flash_list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.zxy_flash_list .zxy_product_card {
+  position: relative;
+  animation: zxy_fade_up 0.5s ease both;
+}
+
+.zxy_flash_list .zxy_product_card:nth-child(2) { animation-delay: 0.06s; }
+.zxy_flash_list .zxy_product_card:nth-child(3) { animation-delay: 0.12s; }
+.zxy_flash_list .zxy_product_card:nth-child(4) { animation-delay: 0.18s; }
+
+@keyframes zxy_fade_up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.zxy_entry_list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.zxy_entry_item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--zxy-card);
+  border-radius: var(--zxy-radius);
+  padding: 14px 10px;
+  color: #555;
+  transition: all 0.2s ease;
+}
+
+.zxy_entry_item:hover {
+  color: var(--zxy-primary);
+  transform: translateY(-3px);
+  box-shadow: var(--zxy-shadow);
+}
+
+.zxy_entry_item .zxy_icon {
+  color: var(--zxy-primary);
+  font-size: 16px;
+}
+
+@media (max-width: 900px) {
+  .zxy_flash_list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .zxy_flash_list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .zxy_entry_list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

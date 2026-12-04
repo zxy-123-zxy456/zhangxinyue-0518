@@ -1,0 +1,68 @@
+/*
+  姓名：【张欣悦】 | 学号：【24002120518】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+  说明：两套 iconfont 字体合并使用，font-family 分别重命名为 zxy_icon（通用图标）与 zxy_navicon（底部导航图标）
+*/
+
+@font-face {
+  font-family: "zxy_icon";
+  src: url("./zxy_icon.woff2") format("woff2"),
+       url("./zxy_icon.woff") format("woff"),
+       url("./zxy_icon.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "zxy_navicon";
+  src: url("./zxy_navicon.woff2") format("woff2"),
+       url("./zxy_navicon.woff") format("woff"),
+       url("./zxy_navicon.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.zxy_icon,
+.zxy_navicon {
+  font-style: normal;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.zxy_icon {
+  font-family: "zxy_icon" !important;
+  font-size: 16px;
+}
+
+.zxy_navicon {
+  font-family: "zxy_navicon" !important;
+  font-size: 16px;
+}
+
+/* 通用图标（font/ 5242295） */
+.zxy_icon-shouye::before { content: "\e77e"; }
+.zxy_icon-shouji::before { content: "\e6b7"; }
+.zxy_icon-tushu::before { content: "\e614"; }
+.zxy_icon-aixin::before { content: "\eca1"; }
+.zxy_icon-ganlaji::before { content: "\e623"; }
+.zxy_icon-qitalaji::before { content: "\e624"; }
+.zxy_icon-aixin1::before { content: "\e8ab"; }
+.zxy_icon-bianji::before { content: "\e8ac"; }
+.zxy_icon-Dyanjing::before { content: "\e8ad"; }
+.zxy_icon-dianzan::before { content: "\e8ae"; }
+.zxy_icon-dingwei::before { content: "\e8af"; }
+.zxy_icon-dianyingpiao::before { content: "\e8b0"; }
+.zxy_icon-faxian::before { content: "\e8b1"; }
+.zxy_icon-jianshao::before { content: "\e8b2"; }
+.zxy_icon-kabao::before { content: "\e8b3"; }
+
+/* 底部导航图标（font-2/ 5244729） */
+.zxy_navicon-shouye::before { content: "\e612"; }
+.zxy_navicon-bofang::before { content: "\e600"; }
+.zxy_navicon-xiaoxi::before { content: "\e641"; }
+.zxy_navicon-wode::before { content: "\e69b"; }
+.zxy_navicon-gouwuche::before { content: "\e633"; }

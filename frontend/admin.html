@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<!--
+  姓名：【张欣悦】 | 学号：【24002120518】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+  页面：后台管理（仪表盘 Canvas 图表 + 商品/用户/订单 CRUD）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>淘宝商城 - 后台管理</title>
+  <link rel="stylesheet" href="fonts/zxy_iconfont.css">
+  <link rel="stylesheet" href="css/zxy_common.css">
+  <link rel="stylesheet" href="css/zxy_admin.css">
+</head>
+<body class="zxy_admin_body" data-zxy-page="admin">
+  <div class="zxy_admin_layout">
+    <aside class="zxy_admin_sidebar">
+      <div class="zxy_admin_brand"><i class="zxy_icon zxy_icon-shouye"></i> 淘宝后台</div>
+      <button class="zxy_admin_menu_item zxy_active" type="button" data-zxy-panel="dashboard">
+        <i class="zxy_icon zxy_icon-dianzan"></i> 仪表盘
+      </button>
+      <button class="zxy_admin_menu_item" type="button" data-zxy-panel="products">
+        <i class="zxy_icon zxy_icon-tushu"></i> 商品管理
+      </button>
+      <button class="zxy_admin_menu_item" type="button" data-zxy-panel="users">
+        <i class="zxy_navicon zxy_navicon-wode"></i> 用户管理
+      </button>
+      <button class="zxy_admin_menu_item" type="button" data-zxy-panel="orders">
+        <i class="zxy_icon zxy_icon-kabao"></i> 订单管理
+      </button>
+      <div class="zxy_admin_sidebar_bottom">
+        <a href="index.html">← 返回商城首页</a>
+        <a href="user.html">个人中心</a>
+      </div>
+    </aside>
+
+    <main class="zxy_admin_main">
+      <div class="zxy_admin_topbar">
+        <h1 class="zxy_admin_title" id="zxy_admin_title">数据仪表盘</h1>
+        <div class="zxy_admin_user">
+          <span id="zxy_admin_user_name">管理员</span>
+          <div class="zxy_admin_user_badge" id="zxy_admin_user_badge">管</div>
+          <button class="zxy_btn zxy_btn_sm" type="button" id="zxy_admin_logout">退出登录</button>
+        </div>
+      </div>
+
+      <section id="zxy_panel_dashboard">
+        <div class="zxy_stat_grid" id="zxy_stat_grid"></div>
+        <div class="zxy_chart_grid">
+          <div class="zxy_chart_card">
+            <h2>各分类销售额（元）</h2>
+            <canvas id="zxy_chart_category"></canvas>
+          </div>
+          <div class="zxy_chart_card">
+            <h2>订单状态分布</h2>
+            <canvas id="zxy_chart_status"></canvas>
+          </div>
+          <div class="zxy_chart_card zxy_chart_full">
+            <h2>月度订单金额趋势（元）</h2>
+            <canvas id="zxy_chart_monthly"></canvas>
+          </div>
+        </div>
+        <div class="zxy_panel" style="margin-top:16px">
+          <div class="zxy_panel_toolbar"><h2 style="margin:0;font-size:15px">销量 TOP5</h2></div>
+          <div class="zxy_table_scroll">
+            <table class="zxy_table">
+              <thead><tr><th>图片</th><th>商品名称</th><th>价格</th><th>销量</th></tr></thead>
+              <tbody id="zxy_top_products"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="zxy_panel_products" style="display:none">
+        <div class="zxy_panel">
+          <div class="zxy_panel_toolbar">
+            <div class="zxy_toolbar_left">
+              <input class="zxy_input zxy_admin_search" id="zxy_admin_product_keyword" placeholder="搜索商品名称">
+              <select class="zxy_select" id="zxy_admin_product_category" style="width:140px"></select>
+              <button class="zxy_btn zxy_btn_primary zxy_btn_sm" type="button" id="zxy_admin_product_search">搜索</button>
+            </div>
+            <button class="zxy_btn zxy_btn_primary zxy_btn_sm" type="button" id="zxy_admin_product_add">+ 新增商品</button>
+          </div>
+          <div class="zxy_table_scroll">
+            <table class="zxy_table">
+              <thead>
+                <tr><th>ID</th><th>图片</th><th>商品名称</th><th>分类</th><th>价格</th><th>库存</th><th>销量</th><th>状态</th><th>操作</th></tr>
+              </thead>
+              <tbody id="zxy_admin_product_rows"></tbody>
+            </table>
+          </div>
+          <div class="zxy_pager zxy_admin_pager" id="zxy_admin_product_pager"></div>
+        </div>
+      </section>
+
+      <section id="zxy_panel_users" style="display:none">
+        <div class="zxy_panel">
+          <div class="zxy_panel_toolbar">
+            <div class="zxy_toolbar_left">
+              <input class="zxy_input zxy_admin_search" id="zxy_admin_user_keyword" placeholder="搜索用户名 / 昵称 / 手机号">
+              <button class="zxy_btn zxy_btn_primary zxy_btn_sm" type="button" id="zxy_admin_user_search">搜索</button>
+            </div>
+          </div>
+          <div class="zxy_table_scroll">
+            <table class="zxy_table">
+              <thead>
+                <tr><th>ID</th><th>用户名</th><th>昵称</th><th>手机号</th><th>角色</th><th>状态</th><th>注册时间</th><th>操作</th></tr>
+              </thead>
+              <tbody id="zxy_admin_user_rows"></tbody>
+            </table>
+          </div>
+          <div class="zxy_pager zxy_admin_pager" id="zxy_admin_user_pager"></div>
+        </div>
+      </section>
+
+      <section id="zxy_panel_orders" style="display:none">
+        <div class="zxy_panel">
+          <div class="zxy_panel_toolbar">
+            <div class="zxy_toolbar_left">
+              <input class="zxy_input zxy_admin_search" id="zxy_admin_order_keyword" placeholder="搜索订单号 / 收货人 / 用户名">
+              <select class="zxy_select" id="zxy_admin_order_status" style="width:130px">
+                <option value="">全部状态</option>
+                <option value="pending">待付款</option>
+                <option value="paid">待发货</option>
+                <option value="shipped">待收货</option>
+                <option value="done">已完成</option>
+                <option value="cancel">已取消</option>
+              </select>
+              <button class="zxy_btn zxy_btn_primary zxy_btn_sm" type="button" id="zxy_admin_order_search">搜索</button>
+            </div>
+          </div>
+          <div class="zxy_table_scroll">
+            <table class="zxy_table">
+              <thead>
+                <tr><th>ID</th><th>订单号</th><th>用户</th><th>收货人</th><th>金额</th><th>状态</th><th>下单时间</th><th>操作</th></tr>
+              </thead>
+              <tbody id="zxy_admin_order_rows"></tbody>
+            </table>
+          </div>
+          <div class="zxy_pager zxy_admin_pager" id="zxy_admin_order_pager"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="zxy_modal_overlay" id="zxy_product_modal">
+    <div class="zxy_modal">
+      <div class="zxy_modal_head">
+        <h3 id="zxy_product_modal_title">新增商品</h3>
+        <button class="zxy_modal_close" type="button" id="zxy_product_modal_close">×</button>
+      </div>
+      <form id="zxy_product_form">
+        <input type="hidden" id="zxy_product_id">
+        <div class="zxy_modal_grid">
+          <div class="zxy_form_item zxy_full">
+            <label class="zxy_label" for="zxy_product_name">商品名称</label>
+            <input class="zxy_input" id="zxy_product_name" type="text" placeholder="请输入商品名称">
+          </div>
+          <div class="zxy_form_item">
+            <label class="zxy_label" for="zxy_product_price">价格</label>
+            <input class="zxy_input" id="zxy_product_price" type="number" step="0.01" min="0" placeholder="0.00">
+          </div>
+          <div class="zxy_form_item">
+            <label class="zxy_label" for="zxy_product_origin_price">原价</label>
+            <input class="zxy_input" id="zxy_product_origin_price" type="number" step="0.01" min="0" placeholder="0.00">
+          </div>
+          <div class="zxy_form_item">
+            <label class="zxy_label" for="zxy_product_stock">库存</label>
+            <input class="zxy_input" id="zxy_product_stock" type="number" min="0" placeholder="0">
+          </div>
+          <div class="zxy_form_item">
+            <label class="zxy_label" for="zxy_product_category">分类</label>
+            <select class="zxy_select" id="zxy_product_category"></select>
+          </div>
+          <div class="zxy_form_item">
+            <label class="zxy_label" for="zxy_product_status">状态</label>
+            <select class="zxy_select" id="zxy_product_status">
+              <option value="1">上架</option>
+              <option value="0">下架</option>
+            </select>
+          </div>
+          <div class="zxy_form_item">
+            <label class="zxy_label" for="zxy_product_image">图片路径</label>
+            <input class="zxy_input" id="zxy_product_image" type="text" value="images/OIP-C.webp">
+          </div>
+          <div class="zxy_form_item zxy_full">
+            <label class="zxy_label" for="zxy_product_desc">商品描述</label>
+            <textarea class="zxy_textarea" id="zxy_product_desc" placeholder="请输入商品描述"></textarea>
+          </div>
+        </div>
+        <div class="zxy_modal_footer">
+          <button class="zxy_btn" type="button" id="zxy_product_cancel">取消</button>
+          <button class="zxy_btn zxy_btn_primary" type="submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/zxy_api.js"></script>
+  <script src="js/zxy_common.js"></script>
+  <script src="js/zxy_admin.js"></script>
+</body>
+</html>

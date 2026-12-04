@@ -1,0 +1,161 @@
+/*
+  姓名：【张欣悦】 | 学号：【24002120518】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+  登录 / 注册页样式：Canvas 背景、表单卡片
+*/
+
+.zxy_auth_page {
+  min-height: 100vh;
+  margin: 0;
+  padding: 40px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1f1206 0%, #4a1d00 45%, #ff5000 100%);
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+#zxy_auth_canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.zxy_auth_home {
+  position: fixed;
+  left: 24px;
+  top: 24px;
+  z-index: 3;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.zxy_auth_home:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateX(-2px);
+}
+
+.zxy_auth_card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 22px;
+  padding: 34px 32px 26px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+  animation: zxy_auth_in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes zxy_auth_in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.zxy_auth_brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--zxy-primary);
+  background: #fff3ec;
+  border-radius: 999px;
+  padding: 4px 14px;
+  margin-bottom: 16px;
+}
+
+.zxy_auth_title {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 800;
+  color: #222;
+}
+
+.zxy_auth_sub {
+  margin: 0 0 22px;
+  color: var(--zxy-muted);
+  font-size: 13px;
+}
+
+.zxy_auth_hint {
+  margin-top: 18px;
+  background: #faf7f4;
+  border: 1px dashed #ffd9c4;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 12px;
+  color: #8a6a58;
+}
+
+.zxy_auth_hint p {
+  margin: 0 0 8px;
+  font-weight: 700;
+  color: #a1572e;
+}
+
+.zxy_auth_hint_row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.zxy_auth_hint_row .zxy_btn {
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+.zxy_auth_switch {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: #777;
+}
+
+.zxy_auth_switch a {
+  color: var(--zxy-primary);
+  font-weight: 700;
+}
+
+.zxy_auth_error {
+  color: #e63946;
+  font-size: 13px;
+  min-height: 20px;
+  margin: -6px 0 8px;
+}
+
+@media (max-width: 480px) {
+  .zxy_auth_page {
+    padding: 24px 14px;
+  }
+
+  .zxy_auth_card {
+    padding: 26px 20px 20px;
+    border-radius: 18px;
+  }
+
+  .zxy_auth_title {
+    font-size: 22px;
+  }
+
+  .zxy_auth_home {
+    left: 12px;
+    top: 12px;
+  }
+}
