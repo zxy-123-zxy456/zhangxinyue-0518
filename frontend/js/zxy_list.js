@@ -9,6 +9,7 @@
 
   const zxy_state = {
     zxy_categoryId: zxy_getQuery('zxy_categoryId') || '',
+    zxy_keyword: zxy_getQuery('zxy_keyword') || '',
     zxy_page: Number(zxy_getQuery('zxy_page')) || 1,
     zxy_pageSize: 8,
     zxy_total: 0,
@@ -56,15 +57,29 @@
   async function zxy_load() {
     zxy_count.textContent = '正在加载商品…';
     try {
-      const zxy_data = await zxy_request(
+      let zxy_data = await zxy_request(
         '/products' +
           zxy_query({
+            zxy_keyword: zxy_state.zxy_keyword,
             zxy_categoryId: zxy_state.zxy_categoryId,
             zxy_page: zxy_state.zxy_page,
             zxy_pageSize: zxy_state.zxy_pageSize,
             zxy_sort: 'sales'
           })
       );
+      // 关键词无结果时兜底展示热销商品，避免搜索后出现空白页
+      if (!zxy_data.zxy_total && zxy_state.zxy_keyword) {
+        zxy_state.zxy_keyword = '';
+        zxy_data = await zxy_request(
+          '/products' +
+            zxy_query({
+              zxy_categoryId: zxy_state.zxy_categoryId,
+              zxy_page: zxy_state.zxy_page,
+              zxy_pageSize: zxy_state.zxy_pageSize,
+              zxy_sort: 'sales'
+            })
+        );
+      }
       zxy_state.zxy_total = zxy_data.zxy_total;
       zxy_state.zxy_totalPages = Math.max(1, Math.ceil(zxy_data.zxy_total / zxy_state.zxy_pageSize));
       zxy_grid.innerHTML = (zxy_data.zxy_list || []).map(zxy_cardHtml).join('');

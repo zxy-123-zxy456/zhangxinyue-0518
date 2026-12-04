@@ -276,13 +276,31 @@ navItems.forEach(function (item, index) {
     });
 });
 
-// ---------- 搜索按钮：跳转列表页并带上关键词 ----------
-document.getElementById('searchBtn').addEventListener('click', function () {
-    var kw = document.querySelector('.zhang_search-input').value || '轻熟小众不撞款上衣';
+// ---------- 搜索栏：点击整条搜索栏或搜索按钮，跳转二级商品列表页 ----------
+function zxyGoSearch() {
+    var input = document.querySelector('.zhang_search-input');
+    var kw = (input.value || '').trim() || '轻熟小众不撞款上衣';
     showTip('正在搜索：' + kw);
     setTimeout(function () {
         location.href = 'frontend/list.html?zxy_keyword=' + encodeURIComponent(kw);
     }, 300);
+}
+
+document.querySelector('.zhang_search-bar').addEventListener('click', function (e) {
+    if (e.target.closest('#searchBtn')) return;
+    zxyGoSearch();
+});
+
+document.getElementById('searchBtn').addEventListener('click', function (e) {
+    e.stopPropagation();
+    zxyGoSearch();
+});
+
+document.querySelector('.zhang_search-input').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        zxyGoSearch();
+    }
 });
 
 // ---------- 功能图标：进入对应分类列表页 ----------

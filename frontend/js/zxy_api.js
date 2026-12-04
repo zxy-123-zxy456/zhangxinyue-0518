@@ -2,7 +2,7 @@
  * 姓名：【张欣悦】 | 学号：【24002120518】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
  * 前端接口层：统一 /api 请求、JWT 携带、错误日志、登录跳转
  */
-var ZXY_API_BASE = '/api';
+var ZXY_API_BASE = location.protocol === 'file:' ? 'http://localhost:8518/api' : '/api';
 
 function zxy_getToken() {
   return localStorage.getItem('zxy_token') || '';
