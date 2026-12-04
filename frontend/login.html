@@ -1,51 +1,102 @@
 <!DOCTYPE html>
 <!--
   姓名：【张欣悦】 | 学号：【24002120518】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
-  页面：登录
+  页面：登录页 —— 手机号 + 短信验证码（演示 123456）/ 账号密码两种方式、表单校验、登录态保持
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0b0b0e">
   <title>淘宝商城 - 登录</title>
   <link rel="stylesheet" href="fonts/zxy_iconfont.css">
-  <link rel="stylesheet" href="css/zxy_common.css">
   <link rel="stylesheet" href="css/zxy_auth.css">
 </head>
 <body class="zxy_auth_page" data-zxy-page="login">
   <canvas id="zxy_auth_canvas"></canvas>
-  <a class="zxy_auth_home" href="index.html">← 返回首页</a>
+  <div class="zxy_auth_glow"></div>
 
-  <div class="zxy_auth_card">
-    <div class="zxy_auth_brand"><i class="zxy_icon zxy_icon-shouye"></i> 淘宝商城</div>
-    <h1 class="zxy_auth_title">欢迎登录</h1>
-    <p class="zxy_auth_sub">登录后可加入购物车下单、查看订单，管理员可进入后台管理</p>
-    <p class="zxy_auth_error" id="zxy_auth_error"></p>
-    <form id="zxy_login_form" autocomplete="off">
-      <div class="zxy_form_item">
-        <label class="zxy_label" for="zxy_login_username">用户名</label>
-        <input class="zxy_input" id="zxy_login_username" type="text" placeholder="请输入用户名">
+  <!-- 页头 -->
+  <header class="zxy_auth_nav">
+    <a href="index.html" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"></path></svg>
+    </a>
+    <a class="zxy_nav_right" href="register.html">更多</a>
+  </header>
+
+  <main class="zxy_auth_main">
+    <!-- 淘公仔 -->
+    <svg class="zxy_auth_mascot" viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g>
+        <rect x="100" y="88" width="62" height="42" rx="8" fill="#d8d8de"></rect>
+        <path d="M100 102 h62" stroke="#b9b9c2" stroke-width="2"></path>
+        <circle cx="116" cy="133" r="7" fill="#3a3a42"></circle>
+        <circle cx="148" cy="133" r="7" fill="#3a3a42"></circle>
+        <rect x="108" y="66" width="16" height="24" rx="4" fill="#ffd166"></rect>
+        <circle cx="138" cy="72" r="10" fill="#ff7a00"></circle>
+        <path d="M94 92 h10" stroke="#ff7a1a" stroke-width="10" stroke-linecap="round"></path>
+      </g>
+      <path d="M52 64 l-6 -21 23 9 z" fill="#ff7a1a"></path>
+      <path d="M104 64 l6 -21 -23 9 z" fill="#ff7a1a"></path>
+      <ellipse cx="78" cy="100" rx="40" ry="44" fill="#ff7a1a"></ellipse>
+      <ellipse cx="78" cy="114" rx="27" ry="28" fill="#ffc08a" opacity="0.35"></ellipse>
+      <ellipse cx="66" cy="94" rx="4.5" ry="6" fill="#3a1a00"></ellipse>
+      <ellipse cx="92" cy="94" rx="4.5" ry="6" fill="#3a1a00"></ellipse>
+      <circle cx="67.5" cy="92" r="1.6" fill="#fff"></circle>
+      <circle cx="93.5" cy="92" r="1.6" fill="#fff"></circle>
+      <path d="M71 108 q8 8 16 0" stroke="#3a1a00" stroke-width="3" fill="none" stroke-linecap="round"></path>
+      <circle cx="57" cy="106" r="5" fill="#ff4d4d" opacity="0.45"></circle>
+      <circle cx="101" cy="106" r="5" fill="#ff4d4d" opacity="0.45"></circle>
+      <path d="M41 96 q-17 -6 -23 -23" stroke="#ff7a1a" stroke-width="10" fill="none" stroke-linecap="round"></path>
+      <circle cx="17" cy="70" r="7" fill="#ff7a1a"></circle>
+    </svg>
+
+    <form id="zxy_login_form" novalidate>
+      <!-- 手机号 -->
+      <div class="zxy_auth_phone">
+        <span class="zxy_auth_avatar"><img src="images/OIP-C.webp" alt="用户头像"></span>
+        <span class="zxy_phone_text" id="zxy_phone_text">138****0002</span>
+        <input class="zxy_phone_input" id="zxy_login_phone" type="tel" maxlength="11" inputmode="numeric" value="13800000002" style="display:none">
+        <button class="zxy_switch_btn" type="button" id="zxy_switch_phone">切换</button>
       </div>
-      <div class="zxy_form_item">
-        <label class="zxy_label" for="zxy_login_password">密码</label>
-        <input class="zxy_input" id="zxy_login_password" type="password" placeholder="请输入密码">
+
+      <!-- 密码（账号密码登录方式） -->
+      <div class="zxy_auth_field zxy_auth_extra" id="zxy_login_pwd_wrap">
+        <input type="password" id="zxy_login_password" placeholder="请输入登录密码（演示 123456）" autocomplete="current-password">
       </div>
-      <button class="zxy_btn zxy_btn_primary zxy_btn_block" type="submit" id="zxy_login_submit">登 录</button>
+
+      <!-- 短信验证码 -->
+      <div class="zxy_auth_field zxy_auth_extra" id="zxy_login_code_wrap">
+        <input id="zxy_login_code" type="tel" maxlength="6" inputmode="numeric" placeholder="请输入短信验证码（演示 123456）">
+        <button class="zxy_code_btn" type="button" id="zxy_login_resend">重新获取</button>
+      </div>
+
+      <button class="zxy_auth_btn" type="submit" id="zxy_login_submit">获取短信验证码</button>
+
+      <div class="zxy_auth_links">
+        <button type="button" id="zxy_login_pwd_mode">账号密码登录</button>
+        <a href="register.html">免费注册</a>
+      </div>
+
+      <div class="zxy_auth_agree">
+        <button type="button" class="zxy_agree_box zxy_checked" id="zxy_login_agree" aria-label="同意协议">✓</button>
+        <span>已阅读并同意 <a href="#">《淘宝平台服务协议》</a><a href="#">《淘宝平台隐私政策》</a><a href="#">《支付宝注册相关协议》</a></span>
+      </div>
+
+      <p class="zxy_auth_tip">演示账号：13800000002（张欣悦）· 管理员 13800000001 · 验证码 123456</p>
     </form>
+  </main>
 
-    <div class="zxy_auth_hint">
-      <p>课程演示账号</p>
-      <div class="zxy_auth_hint_row">
-        <span>管理员：admin / 123456</span>
-        <button type="button" class="zxy_btn zxy_btn_sm" data-zxy-fill="admin">一键填入</button>
-      </div>
-      <div class="zxy_auth_hint_row">
-        <span>普通用户：zhangxinyue / 123456</span>
-        <button type="button" class="zxy_btn zxy_btn_sm" data-zxy-fill="user">一键填入</button>
-      </div>
-    </div>
-
-    <p class="zxy_auth_switch">还没有账号？<a href="register.html">立即注册</a></p>
+  <!-- 页脚 -->
+  <div class="zxy_auth_bottom">
+    <a class="zxy_auth_pill" href="javascript:void(0);">
+      <svg viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="5" fill="#1677ff"></rect><text x="12" y="16.5" text-anchor="middle" font-size="11" fill="#ffffff">支</text></svg>
+      支付宝登录
+    </a>
+  </div>
+  <div class="zxy_auth_footer">
+    淘宝商城 · 高级网页设计课程作业<br>
+    姓名：__________　学号：__________
   </div>
 
   <script src="js/zxy_api.js"></script>

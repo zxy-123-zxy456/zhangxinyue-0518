@@ -1,15 +1,16 @@
-/*
-  姓名：【张欣悦】 | 学号：【24002120518】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
-  公共脚本：登录态展示、购物车本地存储、商品卡片渲染、提示条、通用交互
-*/
+/**
+ * 姓名：【张欣悦】 | 学号：【24002120518】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+ * 前端公共方法：Toast、转义、价格、商品卡片、购物车（localStorage）、角标
+ */
 
-/* ============ 基础工具 ============ */
-function zxy_formatPrice(zxy_num) {
-  return Number(zxy_num || 0).toFixed(2);
+/** 价格格式化 */
+function zxy_formatPrice(zxy_value) {
+  return Number(zxy_value || 0).toFixed(2);
 }
 
+/** HTML 转义，防止商品名称注入 */
 function zxy_escapeHtml(zxy_str) {
-  return String(zxy_str === undefined || zxy_str === null ? '' : zxy_str)
+  return String(zxy_str === null || zxy_str === undefined ? '' : zxy_str)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -17,36 +18,47 @@ function zxy_escapeHtml(zxy_str) {
     .replace(/'/g, '&#39;');
 }
 
-var zxy_toastTimer = null;
-function zxy_toast(zxy_msg, zxy_type) {
-  var zxy_el = document.getElementById('zxy_toast');
+/** 图片地址兜底：统一使用本地 images 目录素材 */
+function zxy_imageUrl(zxy_product) {
+  const zxy_img = (zxy_product && (zxy_product.zxy_image || zxy_product.zxy_cover)) || '';
+  if (!zxy_img) return 'images/OIP-C.webp';
+  if (/^https?:/.test(zxy_img) || zxy_img.charAt(0) === '/') return zxy_img;
+  if (zxy_img.indexOf('images/') === 0) return zxy_img;
+  return 'images/' + zxy_img;
+}
+
+/** 轻提示 */
+function zxy_toast(zxy_message, zxy_type) {
+  let zxy_el = document.getElementById('zxy_global_toast');
   if (!zxy_el) {
     zxy_el = document.createElement('div');
-    zxy_el.id = 'zxy_toast';
+    zxy_el.id = 'zxy_global_toast';
     zxy_el.className = 'zxy_toast';
     document.body.appendChild(zxy_el);
   }
-  zxy_el.textContent = zxy_msg;
-  zxy_el.className = 'zxy_toast zxy_show' + (zxy_type ? ' zxy_toast_' + zxy_type : '');
-  clearTimeout(zxy_toastTimer);
-  zxy_toastTimer = setTimeout(function () {
+  zxy_el.className = 'zxy_toast zxy_show' + (zxy_type === 'error' ? ' zxy_toast_error' : ' zxy_toast_success');
+  zxy_el.textContent = zxy_message;
+  clearTimeout(zxy_el.zxy_timer);
+  zxy_el.zxy_timer = setTimeout(function () {
     zxy_el.className = 'zxy_toast';
   }, 2200);
 }
 
-/* ============ 购物车（localStorage） ============ */
+/* ================= 购物车（本地存储） ================= */
+const ZXY_CART_KEY = 'zxy_cart';
+
 function zxy_getCart() {
   try {
-    var zxy_cart = JSON.parse(localStorage.getItem(ZXY_KEYS.zxy_cart) || '[]');
-    return Array.isArray(zxy_cart) ? zxy_cart : [];
+    const zxy_list = JSON.parse(localStorage.getItem(ZXY_CART_KEY) || '[]');
+    return Array.isArray(zxy_list) ? zxy_list : [];
   } catch (zxy_err) {
     console.error('[购物车解析失败]', zxy_err);
     return [];
   }
 }
 
-function zxy_saveCart(zxy_cart) {
-  localStorage.setItem(ZXY_KEYS.zxy_cart, JSON.stringify(zxy_cart));
+function zxy_saveCart(zxy_list) {
+  localStorage.setItem(ZXY_CART_KEY, JSON.stringify(zxy_list));
   zxy_renderCartBadge();
 }
 
@@ -56,147 +68,91 @@ function zxy_cartCount() {
   }, 0);
 }
 
-function zxy_addToCart(zxy_product, zxy_num) {
-  var zxy_qty = Number(zxy_num) || 1;
-  var zxy_cart = zxy_getCart();
-  var zxy_found = zxy_cart.find(function (zxy_item) {
-    return Number(zxy_item.zxy_product_id) === Number(zxy_product.zxy_product_id);
+/** 加入购物车 */
+function zxy_addCart(zxy_product, zxy_quantity) {
+  const zxy_qty = Math.max(1, Number(zxy_quantity || 1));
+  const zxy_list = zxy_getCart();
+  const zxy_found = zxy_list.find(function (zxy_item) {
+    return String(zxy_item.zxy_id) === String(zxy_product.zxy_id);
   });
   if (zxy_found) {
-    zxy_found.zxy_quantity = Math.min(zxy_found.zxy_quantity + zxy_qty, zxy_product.zxy_stock || 99);
+    zxy_found.zxy_quantity += zxy_qty;
+    zxy_found.zxy_checked = true;
   } else {
-    zxy_cart.push({
-      zxy_product_id: zxy_product.zxy_product_id,
+    zxy_list.push({
+      zxy_id: zxy_product.zxy_id,
       zxy_name: zxy_product.zxy_name,
-      zxy_price: Number(zxy_product.zxy_price),
-      zxy_image: zxy_product.zxy_image || 'images/OIP-C.webp',
-      zxy_stock: Number(zxy_product.zxy_stock || 99),
-      zxy_quantity: zxy_qty
+      zxy_price: Number(zxy_product.zxy_price || 0),
+      zxy_origin_price: Number(zxy_product.zxy_origin_price || zxy_product.zxy_price || 0),
+      zxy_image: zxy_imageUrl(zxy_product),
+      zxy_category_id: zxy_product.zxy_category_id || 0,
+      zxy_category_name: zxy_product.zxy_category_name || '精选好物',
+      zxy_quantity: zxy_qty,
+      zxy_checked: true
     });
   }
-  zxy_saveCart(zxy_cart);
-  zxy_toast('已加入购物车', 'success');
+  zxy_saveCart(zxy_list);
 }
 
+/** 更新购物车角标 */
 function zxy_renderCartBadge() {
-  var zxy_badge = document.getElementById('zxy_cart_badge');
-  if (zxy_badge) {
-    zxy_badge.textContent = zxy_cartCount();
-  }
-}
-
-/* ============ 登录态展示 ============ */
-function zxy_updateAuthNav() {
-  var zxy_user = zxy_getCurrentUser();
-  var zxy_authLink = document.getElementById('zxy_nav_auth');
-  if (!zxy_authLink) return;
-  if (zxy_user && zxy_getToken()) {
-    zxy_authLink.textContent = zxy_user.zxy_nickname || zxy_user.zxy_username || '我的';
-    zxy_authLink.href = 'user.html';
-    if (zxy_user.zxy_role === 'admin') {
-      zxy_authLink.textContent = (zxy_user.zxy_nickname || zxy_user.zxy_username) + '（管理员）';
+  const zxy_total = zxy_cartCount();
+  document.querySelectorAll('[data-zxy-cart-badge]').forEach(function (zxy_el) {
+    zxy_el.textContent = zxy_total;
+    if (zxy_total === 0) {
+      zxy_el.style.display = 'none';
+    } else {
+      zxy_el.style.display = '';
     }
-  } else {
-    zxy_authLink.textContent = '登录';
-    zxy_authLink.href = 'login.html';
-  }
+  });
 }
 
-/* ============ 商品卡片 ============ */
-function zxy_productCardHtml(zxy_p) {
-  var zxy_img = zxy_p.zxy_image || 'images/OIP-C.webp';
-  var zxy_origin = '';
-  if (Number(zxy_p.zxy_origin_price) > Number(zxy_p.zxy_price)) {
-    zxy_origin = '<span class="zxy_origin_price">¥' + zxy_formatPrice(zxy_p.zxy_origin_price) + '</span>';
-  }
-  var zxy_off = '';
-  if (Number(zxy_p.zxy_origin_price) > Number(zxy_p.zxy_price)) {
-    zxy_off = '<span class="zxy_product_badge">省 ¥' + (Number(zxy_p.zxy_origin_price) - Number(zxy_p.zxy_price)).toFixed(0) + '</span>';
-  }
+/** 消息未读角标（与消息页共享本地缓存） */
+function zxy_renderMsgBadge() {
+  const zxy_unread = localStorage.getItem('zxy_msg_unread');
+  const zxy_num = zxy_unread === null ? 13 : Number(zxy_unread);
+  document.querySelectorAll('[data-zxy-msg-badge]').forEach(function (zxy_el) {
+    zxy_el.textContent = zxy_num;
+    zxy_el.style.display = zxy_num > 0 ? '' : 'none';
+  });
+  document.querySelectorAll('#zxy_home_msg_dot').forEach(function (zxy_el) {
+    zxy_el.textContent = zxy_num;
+    zxy_el.style.display = zxy_num > 0 ? '' : 'none';
+  });
+}
+
+/** 商品双列卡片 */
+function zxy_productCardHtml(zxy_product) {
+  const zxy_price = Number(zxy_product.zxy_price || 0);
+  const zxy_origin = Number(zxy_product.zxy_origin_price || 0);
   return (
-    '<article class="zxy_product_card">' +
-    '<a class="zxy_product_thumb" href="detail.html?zxy_id=' + zxy_p.zxy_id + '">' +
-    '<img src="' + zxy_escapeHtml(zxy_img) + '" alt="' + zxy_escapeHtml(zxy_p.zxy_name) + '" loading="lazy">' +
-    zxy_off +
-    '</a>' +
-    '<div class="zxy_product_body">' +
-    '<a href="detail.html?zxy_id=' + zxy_p.zxy_id + '"><h3 class="zxy_product_name">' + zxy_escapeHtml(zxy_p.zxy_name) + '</h3></a>' +
-    '<div class="zxy_product_price_row"><span class="zxy_price">' + zxy_formatPrice(zxy_p.zxy_price) + '</span>' + zxy_origin + '</div>' +
-    '<div class="zxy_product_meta"><span>已售 ' + (zxy_p.zxy_sales || 0) + '</span><span>库存 ' + (zxy_p.zxy_stock || 0) + '</span></div>' +
-    '<div class="zxy_product_actions">' +
-    '<button class="zxy_btn zxy_btn_primary zxy_btn_sm zxy_add_cart" type="button"' +
-    ' data-zxy-id="' + zxy_p.zxy_id + '"' +
-    ' data-zxy-name="' + zxy_escapeHtml(zxy_p.zxy_name) + '"' +
-    ' data-zxy-price="' + zxy_p.zxy_price + '"' +
-    ' data-zxy-image="' + zxy_escapeHtml(zxy_img) + '"' +
-    ' data-zxy-stock="' + (zxy_p.zxy_stock || 99) + '">加入购物车</button>' +
-    '<a class="zxy_btn zxy_btn_ghost zxy_btn_sm" href="detail.html?zxy_id=' + zxy_p.zxy_id + '">详情</a>' +
-    '</div></div></article>'
+    '<a class="zxy_card" href="detail.html?zxy_id=' + zxy_product.zxy_id + '">' +
+    '<div class="zxy_card_thumb"><img src="' + zxy_imageUrl(zxy_product) + '" alt="' + zxy_escapeHtml(zxy_product.zxy_name) + '" loading="lazy">' +
+    '<span class="zxy_card_tag">立减</span></div>' +
+    '<div class="zxy_card_body">' +
+    '<h3 class="zxy_card_name">' + zxy_escapeHtml(zxy_product.zxy_name) + '</h3>' +
+    '<div class="zxy_card_tags"><span>包邮</span><span>7天无理由</span></div>' +
+    '<div class="zxy_card_price"><em>¥</em><strong>' + zxy_price.toFixed(1) + '</strong>' +
+    (zxy_origin > zxy_price ? '<del>¥' + zxy_origin.toFixed(0) + '</del>' : '') +
+    '<span class="zxy_card_sales">已售 ' + (zxy_product.zxy_sales || 0) + '+</span></div>' +
+    '</div></a>'
   );
 }
 
-/* ============ 订单状态 ============ */
+/** 订单状态文案 */
 function zxy_statusText(zxy_status) {
-  var zxy_map = {
-    pending: '待付款',
-    paid: '待发货',
-    shipped: '待收货',
-    done: '已完成',
-    cancel: '已取消'
+  const zxy_map = {
+    0: '待付款',
+    1: '待发货',
+    2: '待收货',
+    3: '已完成',
+    4: '已取消'
   };
-  return zxy_map[zxy_status] || zxy_status;
+  return zxy_map[zxy_status] || '未知状态';
 }
 
-/* ============ 页面通用初始化 ============ */
-function zxy_initShell(zxy_active) {
+/** 渲染全局角标 */
+function zxy_initShell() {
   zxy_renderCartBadge();
-  zxy_updateAuthNav();
-
-  // 桌面导航高亮
-  var zxy_links = document.querySelectorAll('.zxy_nav_link');
-  zxy_links.forEach(function (zxy_link) {
-    if (zxy_link.dataset.zxyNav === zxy_active) {
-      zxy_link.classList.add('zxy_active');
-    }
-  });
-
-  // 移动端底部导航高亮
-  var zxy_tabs = document.querySelectorAll('.zxy_tabbar a');
-  zxy_tabs.forEach(function (zxy_tab) {
-    if (zxy_tab.dataset.zxyNav === zxy_active) {
-      zxy_tab.classList.add('zxy_active');
-    }
-  });
-
-  // 顶部搜索
-  var zxy_searchForm = document.getElementById('zxy_header_search');
-  if (zxy_searchForm) {
-    zxy_searchForm.addEventListener('submit', function (zxy_e) {
-      zxy_e.preventDefault();
-      var zxy_input = document.getElementById('zxy_header_keyword');
-      var zxy_kw = zxy_input ? zxy_input.value.trim() : '';
-      location.href = 'search.html' + (zxy_kw ? '?zxy_keyword=' + encodeURIComponent(zxy_kw) : '');
-    });
-  }
-
-  // 商品卡片“加入购物车”事件委托
-  document.addEventListener('click', function (zxy_e) {
-    var zxy_btn = zxy_e.target.closest('.zxy_add_cart');
-    if (!zxy_btn) return;
-    zxy_e.preventDefault();
-    zxy_addToCart(
-      {
-        zxy_product_id: Number(zxy_btn.dataset.zxyId),
-        zxy_name: zxy_btn.dataset.zxyName,
-        zxy_price: Number(zxy_btn.dataset.zxyPrice),
-        zxy_image: zxy_btn.dataset.zxyImage,
-        zxy_stock: Number(zxy_btn.dataset.zxyStock)
-      },
-      1
-    );
-  });
+  zxy_renderMsgBadge();
 }
-
-document.addEventListener('DOMContentLoaded', function () {
-  console.log('页面已加载：' + location.pathname);
-});

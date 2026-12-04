@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!--
+  姓名：【张欣悦】 | 学号：【24002120518】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+  页面：消息页 —— /api/messages 消息列表、清除未读、AI 购物助手对话（大模型接口）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a0a0c">
+  <title>淘宝商城 - 消息</title>
+  <link rel="stylesheet" href="fonts/zxy_iconfont.css">
+  <link rel="stylesheet" href="css/zxy_app.css">
+</head>
+<body class="zxy_app" data-zxy-page="messages">
+  <!-- 页头 -->
+  <header class="zxy_topbar">
+    <h1 class="zxy_topbar_title">消息 <em>(<span id="zxy_msg_unread">0</span>)</em></h1>
+    <button class="zxy_icon_btn" type="button" id="zxy_msg_readall" style="font-size:12px;width:auto;gap:4px;display:inline-flex;align-items:center;">
+      <span style="width:13px;height:13px;border:1px solid #6f6f78;border-radius:3px;display:inline-block;"></span>清除未读
+    </button>
+    <button class="zxy_icon_btn" type="button" aria-label="搜索">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+    </button>
+    <button class="zxy_icon_btn" type="button" aria-label="通讯录">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.4"></circle><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.5h5M16 9.5h5M16 13.5h3"></path></svg>
+    </button>
+    <button class="zxy_icon_btn" type="button" aria-label="新建消息">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>
+    </button>
+  </header>
+
+  <main>
+    <div class="zxy_msg_list" id="zxy_msg_list">
+      <div class="zxy_loading">正在加载消息…</div>
+    </div>
+
+    <!-- AI 购物助手入口 -->
+    <div class="zxy_msg_note">
+      <i class="zxy_icon zxy_icon-faxian" style="color:#ff8a55"></i>
+      点击「AI购物助手」，让大模型帮你在全站挑好物
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="zxy_footer">
+    <div>
+      <a href="index.html">首页</a><a href="list.html">分类</a><a href="cart.html">购物车</a><a href="profile.html">我的</a>
+    </div>
+    <div>淘宝商城 · 消息列表来自 /api/messages · AI 对话来自 /api/ai/chat</div>
+    <div class="zxy_footer_ids">姓名：__________　学号：__________</div>
+  </footer>
+
+  <!-- AI 对话面板 -->
+  <div class="zxy_ai_mask" id="zxy_ai_mask"></div>
+  <section class="zxy_ai_panel" id="zxy_ai_panel" aria-label="AI购物助手">
+    <div class="zxy_ai_head">
+      <span class="zxy_ai_logo">AI</span>
+      <div>
+        <h3>AI 购物助手 · 淘淘</h3>
+        <p id="zxy_ai_source">已接入大模型导购能力</p>
+      </div>
+      <button type="button" id="zxy_ai_close" aria-label="关闭">×</button>
+    </div>
+    <div class="zxy_ai_body" id="zxy_ai_body">
+      <div class="zxy_ai_msg">
+        <span class="zxy_ai_avatar">AI</span>
+        <div class="zxy_ai_bubble">你好呀，我是淘淘～ 告诉我你的预算、使用场景或想找的宝贝，我来帮你挑。</div>
+      </div>
+    </div>
+    <div class="zxy_ai_quick">
+      <button type="button" data-zxy-ask="推荐一件秋冬穿的毛衣">秋冬毛衣推荐</button>
+      <button type="button" data-zxy-ask="500元以内有什么好耳机">500 元内耳机</button>
+      <button type="button" data-zxy-ask="送女朋友的礼物推荐">送女友礼物</button>
+      <button type="button" data-zxy-ask="有什么便宜又好吃的零食">便宜零食</button>
+    </div>
+    <form class="zxy_ai_input" id="zxy_ai_form">
+      <input type="text" id="zxy_ai_input" placeholder="问问淘淘，例如：适合跑步的鞋" autocomplete="off">
+      <button type="submit" id="zxy_ai_send">发送</button>
+    </form>
+  </section>
+
+  <!-- 底部导航 -->
+  <nav class="zxy_tabbar">
+    <a class="zxy_tab" href="index.html" data-zxy-nav="index"><i class="zxy_navicon zxy_navicon-shouye"></i><span>首页</span></a>
+    <a class="zxy_tab" href="list.html" data-zxy-nav="list"><i class="zxy_navicon zxy_navicon-bofang"></i><span>视频</span></a>
+    <a class="zxy_tab zxy_active" href="messages.html" data-zxy-nav="messages"><i class="zxy_navicon zxy_navicon-xiaoxi"></i><span>消息</span><em class="zxy_tab_badge" data-zxy-msg-badge>13</em></a>
+    <a class="zxy_tab" href="cart.html" data-zxy-nav="cart"><i class="zxy_navicon zxy_navicon-gouwuche"></i><span>购物车</span><em class="zxy_tab_badge" data-zxy-cart-badge>0</em></a>
+    <a class="zxy_tab" href="profile.html" data-zxy-nav="profile"><span class="zxy_tab_avatar"><i class="zxy_navicon zxy_navicon-wode"></i></span><span>我的淘宝</span></a>
+  </nav>
+
+  <script src="js/zxy_api.js"></script>
+  <script src="js/zxy_common.js"></script>
+  <script src="js/zxy_messages.js"></script>
+</body>
+</html>

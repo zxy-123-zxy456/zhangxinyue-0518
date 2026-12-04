@@ -283,3 +283,73 @@ zxy_page=1&zxy_pageSize=8&zxy_keyword=手机&zxy_categoryId=1&zxy_sort=sales
 { "code": 0, "msg": "订单已删除", "data": null }
 ```
 - 修改时间：2026-12-04
+
+---
+
+## 2026-12-04 新增：移动端页面配套接口
+
+### 24. 发送短信验证码
+
+- 接口路径 | 方法：`/api/auth/code` | `POST`
+- 请求参数示例：`{ "zxy_phone": "13800000002" }`
+- 响应示例：
+```json
+{ "code": 0, "msg": "验证码已发送（演示环境固定 123456）", "data": { "zxy_phone": "13800000002", "zxy_code": "123456", "zxy_expire": 60 } }
+```
+- 修改时间：2026-12-04
+
+### 25. 短信验证码登录
+
+- 接口路径 | 方法：`/api/auth/sms-login` | `POST`
+- 请求参数示例：`{ "zxy_phone": "13800000002", "zxy_code": "123456" }`
+- 响应示例：
+```json
+{ "code": 0, "msg": "登录成功", "data": { "zxy_token": "eyJhbGciOi...", "zxy_user": { "zxy_id": 2, "zxy_username": "zhangxinyue", "zxy_nickname": "张欣悦", "zxy_role": "user" } } }
+```
+- 修改时间：2026-12-04
+
+> 说明：`/api/auth/login` 已扩展支持手机号密码登录，请求体传 `{ "zxy_phone": "13800000002", "zxy_password": "123456" }` 即可；`/api/auth/register` 支持 `{ zxy_username(手机号), zxy_phone, zxy_code, zxy_nickname, zxy_password }`，密码经 bcrypt 加密入库。
+
+### 26. 消息列表
+
+- 接口路径 | 方法：`/api/messages` | `GET`
+- 请求参数示例：无
+- 响应示例：
+```json
+{ "code": 0, "msg": "操作成功", "data": { "zxy_unread": 13, "zxy_list": [ { "zxy_id": 1, "zxy_title": "交易物流", "zxy_desc": "暂无包裹动态更新", "zxy_icon": "交", "zxy_color": "orange", "zxy_time": "", "zxy_section": "top", "zxy_unread": 0 } ] } }
+```
+- 修改时间：2026-12-04
+
+### 27. 清除未读消息
+
+- 接口路径 | 方法：`/api/messages/read` | `POST`
+- 请求参数示例：无
+- 响应示例：
+```json
+{ "code": 0, "msg": "已清除未读", "data": { "zxy_unread": 0 } }
+```
+- 修改时间：2026-12-04
+
+### 28. AI 购物助手对话（大模型）
+
+- 接口路径 | 方法：`/api/ai/chat` | `POST`
+- 请求参数示例：`{ "zxy_message": "推荐一件秋冬穿的毛衣" }`
+- 响应示例：
+```json
+{ "code": 0, "msg": "操作成功", "data": { "zxy_reply": "根据你的需求，淘淘挑了几件高销量好物：……", "zxy_source": "local", "zxy_products": [ { "zxy_id": 3, "zxy_name": "韩系慵懒风麻花毛衣", "zxy_price": "71.90" } ] } }
+```
+- 修改时间：2026-12-04
+
+> 说明：在 `backend/.env` 配置 `LLM_API_KEY`、`LLM_BASE_URL`、`LLM_MODEL` 后，接口会真实调用 OpenAI 兼容的大模型接口（默认 DeepSeek），
+> 返回 `zxy_source = "llm"`；未配置密钥时自动降级为本地商品库智能推荐，返回 `zxy_source = "local"`。
+
+### 28-1. AI 购物助手对话（匹配策略优化）
+
+- 接口路径 | 方法：`/api/ai/chat` | `POST`（接口不变，仅优化本地兜底的商品匹配逻辑）
+- 匹配顺序：整句关键词匹配 → 语义别名匹配（如「毛衣/卫衣/外套」→ 服饰鞋包分类）→ 分词关键词匹配 → 热销商品兜底
+- 请求示例：`{ "zxy_message": "推荐一件秋冬穿的毛衣" }`
+- 响应示例：
+```json
+{ "code": 0, "msg": "操作成功", "data": { "zxy_reply": "暂时没有完全一致的款式，这几件同类好物也很合适：\n1. 纯棉宽松圆领短袖T恤，券后 ¥89.0，已售 2402+……", "zxy_products": [ { "zxy_id": 3, "zxy_name": "纯棉宽松圆领短袖T恤", "zxy_price": "89.00" } ], "zxy_source": "local" } }
+```
+- 修改时间：2026-12-04

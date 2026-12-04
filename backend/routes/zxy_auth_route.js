@@ -9,6 +9,8 @@ const { zxy_auth } = require('../middlewares/zxy_auth');
 const zxy_router = express.Router();
 
 zxy_router.post('/register', zxy_controller.zxy_register);
+zxy_router.post('/code', zxy_controller.zxy_sendCode);
+zxy_router.post('/sms-login', zxy_controller.zxy_smsLogin);
 zxy_router.post('/login', zxy_controller.zxy_login);
 zxy_router.get('/me', zxy_auth, zxy_controller.zxy_me);
 zxy_router.put('/profile', zxy_auth, zxy_controller.zxy_updateProfile);

@@ -148,3 +148,36 @@ INSERT INTO zxy_order_item (zxy_order_id, zxy_product_id, zxy_product_name, zxy_
 
 > 提示：用户表密码哈希由 `backend/scripts/zxy_init_db.js` 中的 `bcrypt.hash('123456', 10)` 动态生成，
 > 直接执行本文件时请将占位哈希替换为脚本输出值，或直接运行初始化脚本。
+
+---
+
+## 2026-12-04 新增：消息表 zxy_message（消息页数据来源）
+
+```sql
+CREATE TABLE IF NOT EXISTS zxy_message (
+  zxy_id INT PRIMARY KEY AUTO_INCREMENT,
+  zxy_title VARCHAR(50) NOT NULL COMMENT '消息标题',
+  zxy_desc VARCHAR(200) DEFAULT '' COMMENT '消息摘要',
+  zxy_icon VARCHAR(10) DEFAULT '' COMMENT '图标文字',
+  zxy_color VARCHAR(20) DEFAULT '' COMMENT '图标配色',
+  zxy_time VARCHAR(30) DEFAULT '' COMMENT '消息时间',
+  zxy_section VARCHAR(20) DEFAULT 'recent' COMMENT '分组 top/recent/older',
+  zxy_unread INT DEFAULT 0 COMMENT '未读数',
+  zxy_sort INT DEFAULT 0 COMMENT '排序',
+  zxy_created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='消息表';
+
+INSERT INTO zxy_message (zxy_id, zxy_title, zxy_desc, zxy_icon, zxy_color, zxy_time, zxy_section, zxy_unread, zxy_sort) VALUES
+(1, '交易物流', '暂无包裹动态更新', '交', 'orange', '', 'top', 0, 1),
+(2, '售后保障', '您购买的宝贝即将确认收货', '售', 'blue', '星期一', 'top', 0, 2),
+(3, 'AI购物助手', '更建议【香芋紫】卡槽+防滑托 60cm，床上追…', 'AI', 'gradient', '26/10/07', 'recent', 0, 3),
+(4, '服务提醒', '您有新的包裹送到菜鸟驿站，请及时取件～', '提', 'yellow', '10:36', 'recent', 7, 4),
+(5, '淘宝闪购消息通知', '骑士苗志刚：您的订单 5 分钟后送达楼下闪购…', '闪', 'red', '昨天', 'recent', 6, 5),
+(6, '赞评通知', '评价返 1 元超市卡，先到先得！', '赞', 'gold', '26/11/22', 'recent', 0, 6),
+(7, '珍德好食品企业店', '请确认收货地址', '珍', 'red', '26/11/21', 'recent', 0, 7),
+(8, '盐津铺子官方旗舰店', '商品使用说明', '盐', 'red', '26/11/15', 'older', 0, 8),
+(9, '芽芽', '今天是 TA 的生日，快来送上祝福', '芽', 'pink', '26/11/12', 'older', 0, 9),
+(10, '你近期关注的店铺', '上新提醒：店铺 12 款新品已上架', '店', 'orange', '26/11/07', 'older', 0, 10);
+```
+
+> 说明：该表共 10 条测试数据（满足不少于 8 条的要求），消息页的未读角标由 `zxy_unread` 汇总得出。

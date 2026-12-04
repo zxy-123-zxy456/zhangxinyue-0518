@@ -1,19 +1,16 @@
 /*
   姓名：【张欣悦】 | 学号：【24002120518】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
-  登录 / 注册页样式：Canvas 背景、表单卡片
+  登录 / 注册页样式（暗色淘宝账号页 + Canvas 粒子背景）
 */
-
-.zxy_auth_page {
+body.zxy_auth_page {
+  margin: 0 auto;
+  max-width: 430px;
   min-height: 100vh;
-  margin: 0;
-  padding: 40px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #1f1206 0%, #4a1d00 45%, #ff5000 100%);
   position: relative;
+  background: #0b0b0e;
+  color: #f5f5f7;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   overflow: hidden;
-  box-sizing: border-box;
 }
 
 #zxy_auth_canvas {
@@ -22,140 +19,313 @@
   width: 100%;
   height: 100%;
   z-index: 0;
+  opacity: 0.7;
 }
 
-.zxy_auth_home {
+.zxy_auth_glow {
   position: fixed;
-  left: 24px;
-  top: 24px;
-  z-index: 3;
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 14px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(6px);
-  transition: background 0.2s ease, transform 0.2s ease;
+  left: 50%;
+  top: -140px;
+  transform: translateX(-50%);
+  width: 460px;
+  height: 340px;
+  background: radial-gradient(closest-side, rgba(255, 90, 20, 0.22), rgba(255, 90, 20, 0));
+  z-index: 1;
+  pointer-events: none;
 }
 
-.zxy_auth_home:hover {
-  background: rgba(255, 255, 255, 0.24);
-  transform: translateX(-2px);
-}
-
-.zxy_auth_card {
+.zxy_auth_nav {
   position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 420px;
-  background: rgba(255, 255, 255, 0.98);
-  border-radius: 22px;
-  padding: 34px 32px 26px;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
-  animation: zxy_auth_in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes zxy_auth_in {
-  from {
-    opacity: 0;
-    transform: translateY(26px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.zxy_auth_brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 800;
-  font-size: 15px;
-  color: var(--zxy-primary);
-  background: #fff3ec;
-  border-radius: 999px;
-  padding: 4px 14px;
-  margin-bottom: 16px;
-}
-
-.zxy_auth_title {
-  margin: 0 0 6px;
-  font-size: 26px;
-  font-weight: 800;
-  color: #222;
-}
-
-.zxy_auth_sub {
-  margin: 0 0 22px;
-  color: var(--zxy-muted);
-  font-size: 13px;
-}
-
-.zxy_auth_hint {
-  margin-top: 18px;
-  background: #faf7f4;
-  border: 1px dashed #ffd9c4;
-  border-radius: 12px;
-  padding: 12px 14px;
-  font-size: 12px;
-  color: #8a6a58;
-}
-
-.zxy_auth_hint p {
-  margin: 0 0 8px;
-  font-weight: 700;
-  color: #a1572e;
-}
-
-.zxy_auth_hint_row {
+  z-index: 3;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 4px 0;
+  height: 50px;
+  padding: 0 12px;
 }
 
-.zxy_auth_hint_row .zxy_btn {
-  padding: 3px 10px;
+.zxy_auth_nav button,
+.zxy_auth_nav a {
+  border: 0;
+  background: none;
+  color: #f0f0f4;
+  font-size: 14px;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.zxy_auth_nav svg {
+  width: 21px;
+  height: 21px;
+}
+
+.zxy_auth_nav .zxy_nav_right {
+  margin-left: auto;
+  color: #e5e5ea;
+}
+
+.zxy_auth_main {
+  position: relative;
+  z-index: 3;
+  padding: 6px 34px 0;
+  min-height: calc(100vh - 50px);
+  display: flex;
+  flex-direction: column;
+}
+
+.zxy_auth_mascot {
+  align-self: center;
+  width: 168px;
+  height: 150px;
+  margin: 16px 0 8px;
+  animation: zxy_float 3.2s ease-in-out infinite;
+}
+
+@keyframes zxy_float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.zxy_auth_phone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  margin: 6px 0 22px;
+  min-height: 42px;
+}
+
+.zxy_auth_phone .zxy_auth_avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #2a2a30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #ffb066;
+  font-size: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.zxy_auth_phone .zxy_auth_avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zxy_auth_phone .zxy_phone_text {
+  font-size: 19px;
+  letter-spacing: 0.5px;
+  color: #fff;
+  font-weight: 500;
+}
+
+.zxy_auth_phone input.zxy_phone_input {
+  width: 168px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  outline: none;
+  color: #fff;
+  font-size: 19px;
+  text-align: center;
+  padding: 2px 0;
+  letter-spacing: 0.5px;
+}
+
+.zxy_auth_phone .zxy_switch_btn {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: none;
+  color: #e5e5ea;
+  font-size: 11px;
+}
+
+.zxy_auth_btn {
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #ff5a1f, #ff3d00);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  box-shadow: 0 6px 20px rgba(255, 80, 0, 0.28);
+  transition: filter 0.2s ease, transform 0.15s ease;
+}
+
+.zxy_auth_btn:hover {
+  filter: brightness(1.08);
+}
+
+.zxy_auth_btn:active {
+  transform: scale(0.985);
+}
+
+.zxy_auth_btn:disabled {
+  opacity: 0.6;
+}
+
+.zxy_auth_field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  margin-bottom: 12px;
+  padding: 0 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.zxy_auth_field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: none;
+  border: 0;
+  outline: none;
+  color: #f2f2f4;
+  font-size: 15px;
+}
+
+.zxy_auth_field input::placeholder {
+  color: #6f6f78;
+  font-size: 14px;
+}
+
+.zxy_auth_field .zxy_code_btn {
+  flex-shrink: 0;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 120, 40, 0.55);
+  background: rgba(255, 90, 20, 0.08);
+  color: #ff8a55;
+  font-size: 11px;
+}
+
+.zxy_auth_field .zxy_code_btn:disabled {
+  opacity: 0.45;
+}
+
+.zxy_auth_extra {
+  display: none;
+  animation: zxy_slide_down 0.35s ease;
+}
+
+.zxy_auth_extra.zxy_show {
+  display: block;
+}
+
+@keyframes zxy_slide_down {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.zxy_auth_agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 16px 2px 0;
+  font-size: 11px;
+  line-height: 1.65;
+  color: #b6b6bf;
+}
+
+.zxy_auth_agree .zxy_agree_box {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 1px solid #7b7b85;
+  background: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  font-size: 9px;
+}
+
+.zxy_auth_agree .zxy_agree_box.zxy_checked {
+  background: #ff4d1f;
+  border-color: #ff4d1f;
+  color: #fff;
+}
+
+.zxy_auth_agree a {
+  color: #ff8a55;
+  text-decoration: none;
+}
+
+.zxy_auth_links {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 14px;
+  font-size: 11px;
+  color: #8f8f99;
+}
+
+.zxy_auth_links button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  padding: 0;
+}
+
+.zxy_auth_links a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.zxy_auth_bottom {
+  margin-top: auto;
+  padding: 26px 0 calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.zxy_auth_pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 20px;
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #d8d8de;
   font-size: 12px;
 }
 
-.zxy_auth_switch {
-  margin: 18px 0 0;
+.zxy_auth_pill svg {
+  width: 15px;
+  height: 15px;
+}
+
+.zxy_auth_footer {
+  position: relative;
+  z-index: 3;
+  padding: 0 0 18px;
   text-align: center;
-  font-size: 13px;
-  color: #777;
+  color: #55555e;
+  font-size: 10px;
+  line-height: 1.8;
 }
 
-.zxy_auth_switch a {
-  color: var(--zxy-primary);
-  font-weight: 700;
-}
-
-.zxy_auth_error {
-  color: #e63946;
-  font-size: 13px;
-  min-height: 20px;
-  margin: -6px 0 8px;
-}
-
-@media (max-width: 480px) {
-  .zxy_auth_page {
-    padding: 24px 14px;
-  }
-
-  .zxy_auth_card {
-    padding: 26px 20px 20px;
-    border-radius: 18px;
-  }
-
-  .zxy_auth_title {
-    font-size: 22px;
-  }
-
-  .zxy_auth_home {
-    left: 12px;
-    top: 12px;
-  }
+.zxy_auth_tip {
+  margin: 8px 2px 0;
+  font-size: 10px;
+  color: #7a7a84;
+  text-align: center;
 }

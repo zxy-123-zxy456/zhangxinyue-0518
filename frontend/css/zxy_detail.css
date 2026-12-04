@@ -1,0 +1,537 @@
+/*
+  姓名：【张欣悦】 | 学号：【24002120518】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+  内容/详情页样式（浅色淘宝商品详情风格）
+*/
+body.zxy_detail_page {
+  margin: 0;
+  max-width: 430px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: #f2f2f4;
+  color: #111;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  padding-bottom: 64px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.zxy_detail_page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+body.zxy_detail_page img {
+  display: block;
+  max-width: 100%;
+}
+
+/* 顶部悬浮导航 */
+.zxy_dt_nav {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  z-index: 60;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0));
+}
+
+.zxy_dt_nav.zxy_solid {
+  background: rgba(255, 255, 255, 0.98);
+  color: #111;
+  border-bottom: 1px solid #eee;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.05);
+}
+
+.zxy_dt_nav .zxy_nav_btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(0, 0, 0, 0.28);
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.zxy_dt_nav.zxy_solid .zxy_nav_btn {
+  background: #f2f2f4;
+}
+
+.zxy_dt_nav svg {
+  width: 18px;
+  height: 18px;
+}
+
+.zxy_dt_nav .zxy_nav_cart {
+  position: relative;
+}
+
+.zxy_dt_nav .zxy_nav_cart em {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 8px;
+  background: #ff3d00;
+  color: #fff;
+  font-size: 9px;
+  line-height: 15px;
+  text-align: center;
+  font-style: normal;
+}
+
+.zxy_dt_nav .zxy_nav_spacer {
+  flex: 1;
+}
+
+/* 主图 */
+.zxy_dt_gallery {
+  position: relative;
+  height: 430px;
+  background: #e9e9ec;
+  overflow: hidden;
+}
+
+.zxy_dt_gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zxy_dt_play {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 20px;
+}
+
+.zxy_dt_play::after {
+  content: "";
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-left: 15px solid rgba(255, 255, 255, 0.95);
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+}
+
+.zxy_dt_media_tabs {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.zxy_dt_media_tabs button {
+  height: 28px;
+  padding: 0 13px;
+  border-radius: 14px;
+  border: 0;
+  background: rgba(0, 0, 0, 0.42);
+  color: #fff;
+  font-size: 11px;
+  backdrop-filter: blur(4px);
+}
+
+.zxy_dt_media_tabs button.zxy_active {
+  background: rgba(255, 255, 255, 0.96);
+  color: #111;
+  font-weight: 600;
+}
+
+.zxy_dt_tip {
+  position: absolute;
+  left: 0;
+  bottom: 48px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  color: #fff;
+  font-size: 12px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5));
+}
+
+.zxy_dt_tip span {
+  margin-left: auto;
+  opacity: 0.8;
+}
+
+/* 价格区 */
+.zxy_dt_price {
+  margin-top: -2px;
+  background: linear-gradient(160deg, #fff1ec, #ffffff 70%);
+  border-radius: 14px 14px 0 0;
+  padding: 13px 14px 6px;
+  position: relative;
+}
+
+.zxy_dt_price_head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.zxy_dt_price_head .zxy_cut {
+  align-self: center;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #ff2d20, #ff6a00);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.zxy_dt_price_head strong {
+  color: #ff3d00;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.zxy_dt_price_head strong b {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.zxy_dt_price_head del {
+  color: #999;
+  font-size: 11px;
+}
+
+.zxy_dt_price_head .zxy_sold {
+  margin-left: auto;
+  color: #999;
+  font-size: 11px;
+}
+
+.zxy_dt_cutbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #ff3d00, #ff7a00 55%, #ff9a3c);
+  color: #fff;
+  font-size: 11px;
+  overflow: hidden;
+}
+
+.zxy_dt_cutbar em {
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.22);
+  font-style: normal;
+  font-size: 10px;
+}
+
+.zxy_dt_cutbar span {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.zxy_dt_services {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid #f1f1f3;
+  font-size: 12px;
+  color: #555;
+}
+
+.zxy_dt_services .zxy_tag_orange {
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: #fff1ec;
+  color: #ff5a33;
+  font-size: 10px;
+}
+
+.zxy_dt_services span.zxy_arrow {
+  margin-left: auto;
+  color: #bbb;
+}
+
+.zxy_dt_title {
+  background: #fff;
+  padding: 12px 14px 10px;
+}
+
+.zxy_dt_title h1 {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: #111;
+  display: flex;
+  gap: 8px;
+}
+
+.zxy_dt_title h1 .zxy_gift {
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 2px 5px;
+  border: 1px solid #ffd2c2;
+  border-radius: 3px;
+  color: #ff5a33;
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.zxy_dt_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.zxy_dt_tags span {
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid #ffd9cb;
+  background: #fff7f3;
+  color: #ff5a33;
+  font-size: 10.5px;
+}
+
+.zxy_dt_vip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 14px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #2b2b2f, #3d3428);
+  color: #e8d3ae;
+  font-size: 11px;
+}
+
+.zxy_dt_vip b {
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: #f0d9a8;
+  color: #3a2a10;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.zxy_dt_vip span {
+  margin-left: auto;
+  color: #ffd9a0;
+}
+
+/* 店铺 */
+.zxy_dt_shop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 14px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.zxy_dt_shop .zxy_shop_logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ff9a3c, #ff5000);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.zxy_dt_shop h3 {
+  margin: 0 0 3px;
+  font-size: 13.5px;
+}
+
+.zxy_dt_shop p {
+  margin: 0;
+  font-size: 10.5px;
+  color: #999;
+}
+
+.zxy_dt_shop button {
+  margin-left: auto;
+  height: 27px;
+  padding: 0 12px;
+  border: 1px solid #ff5a33;
+  border-radius: 14px;
+  background: #fff;
+  color: #ff5a33;
+  font-size: 11px;
+}
+
+/* 详情内容 */
+.zxy_dt_panel {
+  background: #fff;
+  margin-top: 10px;
+  padding: 14px 14px 18px;
+}
+
+.zxy_dt_panel h2 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  text-align: center;
+  color: #333;
+}
+
+.zxy_dt_panel p {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #666;
+}
+
+.zxy_dt_panel img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.zxy_dt_related {
+  background: #fff;
+  margin-top: 10px;
+  padding: 14px 0 6px;
+}
+
+.zxy_dt_related h2 {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 14px;
+  color: #333;
+}
+
+.zxy_dt_related .zxy_grid {
+  padding: 0 10px;
+}
+
+.zxy_dt_related .zxy_card {
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
+}
+
+.zxy_dt_related .zxy_card_name {
+  color: #333;
+}
+
+.zxy_dt_related .zxy_card_sales {
+  color: #999;
+}
+
+/* 底部操作栏 */
+.zxy_dt_actions {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px calc(0px + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1px solid #eee;
+  z-index: 80;
+}
+
+.zxy_dt_actions .zxy_action_icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 42px;
+  font-size: 9px;
+  color: #666;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.zxy_dt_actions .zxy_action_icon i {
+  font-size: 19px;
+  color: #333;
+}
+
+.zxy_dt_actions .zxy_action_icon.zxy_faved i {
+  color: #ff3d00;
+}
+
+.zxy_dt_actions .zxy_action_icon b {
+  font-size: 8px;
+  font-weight: 400;
+  color: #999;
+}
+
+.zxy_dt_actions .zxy_btn_cart {
+  flex: 1;
+  height: 40px;
+  border: 0;
+  border-radius: 20px 4px 4px 20px;
+  background: linear-gradient(90deg, #ffcf00, #ffb300);
+  color: #5a3200;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.zxy_dt_actions .zxy_btn_buy {
+  flex: 1.15;
+  height: 40px;
+  border: 0;
+  border-radius: 4px 20px 20px 4px;
+  background: linear-gradient(90deg, #ff4d00, #ff8a00);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.zxy_dt_footer {
+  padding: 20px 16px 26px;
+  text-align: center;
+  color: #aaa;
+  font-size: 10.5px;
+  line-height: 1.9;
+}
+
+.zxy_dt_footer a {
+  color: #888;
+  margin: 0 5px;
+}

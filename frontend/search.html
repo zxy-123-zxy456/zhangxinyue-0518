@@ -1,84 +1,68 @@
 <!DOCTYPE html>
 <!--
   姓名：【张欣悦】 | 学号：【24002120518】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
-  页面：商品搜索
+  页面：搜索页（二级）—— 关键字搜索、搜索历史本地存储、筛选排序、分页
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>淘宝商城 - 商品搜索</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a0a0c">
+  <title>淘宝商城 - 搜索</title>
   <link rel="stylesheet" href="fonts/zxy_iconfont.css">
-  <link rel="stylesheet" href="css/zxy_common.css">
-  <link rel="stylesheet" href="css/zxy_shop.css">
+  <link rel="stylesheet" href="css/zxy_app.css">
 </head>
-<body data-zxy-page="search">
-  <header class="zxy_header">
-    <div class="zxy_header_inner">
-      <a class="zxy_logo" href="index.html">淘宝<span>商城</span></a>
-      <nav class="zxy_nav">
-        <a class="zxy_nav_link" href="index.html" data-zxy-nav="index">首页</a>
-        <a class="zxy_nav_link" href="list.html" data-zxy-nav="list">全部商品</a>
-        <a class="zxy_nav_link" href="search.html" data-zxy-nav="search">搜索</a>
-        <a class="zxy_nav_link" href="cart.html" data-zxy-nav="cart">购物车<em id="zxy_cart_badge">0</em></a>
-        <a class="zxy_nav_link" href="user.html" data-zxy-nav="user">我的</a>
-        <a class="zxy_nav_link" href="login.html" id="zxy_nav_auth">登录</a>
-      </nav>
-      <form class="zxy_header_search" id="zxy_header_search">
-        <input id="zxy_header_keyword" type="text" placeholder="搜索商品，如 手机">
-        <button type="submit" aria-label="搜索"><i class="zxy_icon zxy_icon-faxian"></i></button>
-      </form>
-    </div>
+<body class="zxy_app" data-zxy-page="search">
+  <!-- 页头 -->
+  <header class="zxy_topbar">
+    <a class="zxy_icon_btn" href="index.html" title="返回首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"></path></svg>
+    </a>
+    <form class="zxy_search_bar" id="zxy_list_search_form" action="search.html" method="get">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input type="search" id="zxy_list_keyword" name="zxy_keyword" placeholder="搜索宝贝，如：毛衣 / 耳机" autocomplete="off">
+    </form>
+    <a class="zxy_icon_btn" href="cart.html" title="购物车">
+      <i class="zxy_navicon zxy_navicon-gouwuche"></i>
+      <em class="zxy_dot" data-zxy-cart-badge>0</em>
+    </a>
   </header>
 
-  <main class="zxy_container">
-    <section class="zxy_page_head">
-      <h1 class="zxy_page_title" id="zxy_list_title">商品搜索</h1>
-      <div class="zxy_chip_row" id="zxy_category_chips"></div>
-      <div class="zxy_toolbar">
-        <div class="zxy_toolbar_left">
-          <form class="zxy_inline_search" id="zxy_list_search_form">
-            <input class="zxy_input" id="zxy_list_keyword" type="text" placeholder="输入商品关键字，如 耳机">
-            <button class="zxy_btn zxy_btn_primary" type="submit">搜索</button>
-          </form>
-          <span class="zxy_toolbar_count" id="zxy_list_count">共 0 件商品</span>
-        </div>
-        <div class="zxy_toolbar_left">
-          <label class="zxy_label" for="zxy_list_sort" style="margin:0">排序</label>
-          <select class="zxy_select" id="zxy_list_sort" style="width:150px">
-            <option value="sales">销量优先</option>
-            <option value="price_asc">价格从低到高</option>
-            <option value="price_desc">价格从高到低</option>
-            <option value="new">最新上架</option>
-          </select>
-        </div>
-      </div>
-    </section>
+  <main>
+    <div class="zxy_search_history" id="zxy_search_history"></div>
 
-    <section class="zxy_result_grid">
-      <div class="zxy_product_grid" id="zxy_list_grid"></div>
-      <div class="zxy_pager" id="zxy_list_pager"></div>
-    </section>
+    <!-- 排序 -->
+    <div class="zxy_filter_bar" id="zxy_filter_bar">
+      <button class="zxy_filter_item zxy_active" type="button" data-zxy-sort="sales">综合</button>
+      <button class="zxy_filter_item" type="button" data-zxy-sort="sales">销量</button>
+      <button class="zxy_filter_item" type="button" data-zxy-sort="price_asc">价格 ↑</button>
+      <button class="zxy_filter_item" type="button" data-zxy-sort="price_desc">价格 ↓</button>
+      <button class="zxy_filter_item" type="button" data-zxy-sort="new">新品</button>
+    </div>
+
+    <p class="zxy_list_meta" id="zxy_list_count">请输入关键字开始搜索</p>
+
+    <section class="zxy_grid" id="zxy_list_grid"></section>
+
+    <div class="zxy_pager" id="zxy_list_pager"></div>
   </main>
 
+  <!-- 页脚 -->
   <footer class="zxy_footer">
-    <div class="zxy_footer_links">
-      <a href="index.html">首页</a>
-      <a href="list.html">全部商品</a>
-      <a href="search.html">搜索</a>
-      <a href="cart.html">购物车</a>
-      <a href="user.html">个人中心</a>
-      <a href="admin.html">后台管理</a>
+    <div>
+      <a href="index.html">首页</a><a href="list.html">分类</a><a href="cart.html">购物车</a><a href="profile.html">我的</a>
     </div>
-    <p>淘宝商城 · 高级网页设计课程作业演示项目</p>
-    <p>学号：__________ 姓名：__________</p>
+    <div>淘宝商城 · 搜索结果由 /api/products?zxy_keyword= 接口驱动</div>
+    <div class="zxy_footer_ids">姓名：__________　学号：__________</div>
   </footer>
 
+  <!-- 底部导航 -->
   <nav class="zxy_tabbar">
-    <a href="index.html" data-zxy-nav="index"><i class="zxy_navicon zxy_navicon-shouye"></i><span>首页</span></a>
-    <a href="list.html" data-zxy-nav="list"><i class="zxy_icon zxy_icon-faxian"></i><span>分类</span></a>
-    <a href="cart.html" data-zxy-nav="cart"><i class="zxy_navicon zxy_navicon-gouwuche"></i><span>购物车</span></a>
-    <a href="user.html" data-zxy-nav="user"><i class="zxy_navicon zxy_navicon-wode"></i><span>我的</span></a>
+    <a class="zxy_tab zxy_active" href="index.html" data-zxy-nav="index"><i class="zxy_navicon zxy_navicon-shouye"></i><span>首页</span></a>
+    <a class="zxy_tab" href="list.html" data-zxy-nav="list"><i class="zxy_navicon zxy_navicon-bofang"></i><span>视频</span></a>
+    <a class="zxy_tab" href="messages.html" data-zxy-nav="messages"><i class="zxy_navicon zxy_navicon-xiaoxi"></i><span>消息</span><em class="zxy_tab_badge" data-zxy-msg-badge>13</em></a>
+    <a class="zxy_tab" href="cart.html" data-zxy-nav="cart"><i class="zxy_navicon zxy_navicon-gouwuche"></i><span>购物车</span><em class="zxy_tab_badge" data-zxy-cart-badge>0</em></a>
+    <a class="zxy_tab" href="profile.html" data-zxy-nav="profile"><span class="zxy_tab_avatar"><i class="zxy_navicon zxy_navicon-wode"></i></span><span>我的淘宝</span></a>
   </nav>
 
   <script src="js/zxy_api.js"></script>

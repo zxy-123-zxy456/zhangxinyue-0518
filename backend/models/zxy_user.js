@@ -9,6 +9,11 @@ async function zxy_findByUsername(zxy_username) {
   return zxy_rows[0] || null;
 }
 
+async function zxy_findByPhone(zxy_phone) {
+  const [zxy_rows] = await zxy_pool.query('SELECT * FROM zxy_user WHERE zxy_phone = ? LIMIT 1', [zxy_phone]);
+  return zxy_rows[0] || null;
+}
+
 async function zxy_findById(zxy_id) {
   const [zxy_rows] = await zxy_pool.query(
     'SELECT zxy_id, zxy_username, zxy_nickname, zxy_phone, zxy_avatar, zxy_role, zxy_status, zxy_created_at FROM zxy_user WHERE zxy_id = ?',
@@ -72,6 +77,7 @@ async function zxy_remove(zxy_id) {
 
 module.exports = {
   zxy_findByUsername,
+  zxy_findByPhone,
   zxy_findById,
   zxy_create,
   zxy_updateProfile,
