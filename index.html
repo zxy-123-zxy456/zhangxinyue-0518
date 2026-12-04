@@ -214,14 +214,14 @@
     <!-- 页脚 -->
     <footer class="zhang_footer">
         <div class="zhang_footer_links">
-            <a href="/list.html">分类频道</a>
-            <a href="/search.html">搜索</a>
-            <a href="/cart.html">购物车</a>
-            <a href="/messages.html">消息</a>
-            <a href="/profile.html">我的</a>
-            <a href="/login.html">登录</a>
-            <a href="/register.html">注册</a>
-            <a href="/admin.html">后台管理</a>
+            <a href="frontend/list.html">分类频道</a>
+            <a href="frontend/search.html">搜索</a>
+            <a href="frontend/cart.html">购物车</a>
+            <a href="frontend/messages.html">消息</a>
+            <a href="frontend/profile.html">我的</a>
+            <a href="frontend/login.html">登录</a>
+            <a href="frontend/register.html">注册</a>
+            <a href="frontend/admin.html">后台管理</a>
         </div>
         <div>淘宝商城首页 · 商品与频道数据由后端 /api 接口提供</div>
         <div>姓名：__________　学号：__________</div>
@@ -239,23 +239,23 @@
         <span class="zhang_nav_tao">淘</span>
     </a>
 
-    <a class="zhang_nav_item" data-target="bofang" href="/list.html">
+    <a class="zhang_nav_item" data-target="bofang" href="frontend/list.html">
         <i class="iconfont icon-bofang zhang_nav_icon"></i>
         <span class="zhang_nav_label">视频</span>
     </a>
 
-    <a class="zhang_nav_item" data-target="xiaoxi" href="/messages.html">
+    <a class="zhang_nav_item" data-target="xiaoxi" href="frontend/messages.html">
         <span class="zhang_badge">11</span>
         <i class="iconfont icon-xiaoxi zhang_nav_icon"></i>
         <span class="zhang_nav_label">消息</span>
     </a>
 
-    <a class="zhang_nav_item" data-target="gouwuche" href="/cart.html">
+    <a class="zhang_nav_item" data-target="gouwuche" href="frontend/cart.html">
         <i class="iconfont icon-gouwuche zhang_nav_icon"></i>
         <span class="zhang_nav_label">购物车</span>
     </a>
 
-    <a class="zhang_nav_item" data-target="wode" href="/profile.html">
+    <a class="zhang_nav_item" data-target="wode" href="frontend/profile.html">
         <i class="iconfont icon-wode zhang_nav_icon"></i>
         <span class="zhang_nav_label">我的淘宝</span>
     </a>
@@ -271,7 +271,7 @@ navItems.forEach(function (item, index) {
         item.classList.add('zhang_active');
         showTip('正在进入：' + item.getAttribute('data-name'));
         setTimeout(function () {
-            location.href = '/list.html?zxy_categoryId=' + (index + 1);
+            location.href = 'frontend/list.html?zxy_categoryId=' + (index + 1);
         }, 300);
     });
 });
@@ -281,7 +281,7 @@ document.getElementById('searchBtn').addEventListener('click', function () {
     var kw = document.querySelector('.zhang_search-input').value || '轻熟小众不撞款上衣';
     showTip('正在搜索：' + kw);
     setTimeout(function () {
-        location.href = '/list.html?zxy_keyword=' + encodeURIComponent(kw);
+        location.href = 'frontend/list.html?zxy_keyword=' + encodeURIComponent(kw);
     }, 300);
 });
 
@@ -293,7 +293,7 @@ document.querySelectorAll('.zhang_func-item').forEach(function (item) {
         showTip('进入频道：' + name);
         var cat = zhangFuncCats[name];
         setTimeout(function () {
-            location.href = '/list.html' + (cat ? '?zxy_categoryId=' + cat : '');
+            location.href = 'frontend/list.html' + (cat ? '?zxy_categoryId=' + cat : '');
         }, 300);
     });
 });
@@ -303,7 +303,7 @@ document.querySelectorAll('.zhang_goods-item').forEach(function (item, index) {
     item.addEventListener('click', function () {
         showTip('查看商品：' + item.getAttribute('data-name'));
         setTimeout(function () {
-            location.href = '/detail.html?zxy_id=' + (index % 4 + 1);
+            location.href = 'frontend/detail.html?zxy_id=' + (index % 4 + 1);
         }, 300);
     });
 });
@@ -314,7 +314,7 @@ zhangCards.forEach(function (item, index) {
     item.addEventListener('click', function () {
         showTip('查看商品：' + item.getAttribute('data-name'));
         setTimeout(function () {
-            location.href = '/detail.html?zxy_id=' + (index + 1);
+            location.href = 'frontend/detail.html?zxy_id=' + (index + 1);
         }, 300);
     });
 });

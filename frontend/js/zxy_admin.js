@@ -602,7 +602,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     if (zxy_me.zxy_role !== 'admin') {
       zxy_toast('无管理员权限', 'error');
       setTimeout(function () {
-        location.href = '/index.html';
+        location.href = '../index.html';
       }, 800);
       return;
     }
