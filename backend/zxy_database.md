@@ -4,6 +4,17 @@
 >
 > 说明：本文件按执行顺序记录全部建库、建表与测试数据 SQL，仅凭本文件即可在新机器上完整重建数据库。
 
+## 实体与关联关系
+
+| 实体 | 表名 | 主键 | 关联关系 |
+| --- | --- | --- | --- |
+| 分类 | zxy_category | zxy_id | 1 个分类对应 N 个商品（zxy_product.zxy_category_id） |
+| 用户 | zxy_user | zxy_id | 1 个用户对应 N 个订单（zxy_order.zxy_user_id） |
+| 商品 | zxy_product | zxy_id | 归属 1 个分类；被 N 条订单明细引用（zxy_order_item.zxy_product_id） |
+| 订单 | zxy_order | zxy_id | 归属 1 个用户；包含 N 条订单明细（zxy_order_item.zxy_order_id） |
+| 订单明细 | zxy_order_item | zxy_id | 关联 1 个订单与 1 个商品，保存下单时价格快照 |
+| 消息 | zxy_message | zxy_id | 独立实体，按 zxy_section 分组展示，zxy_unread 汇总未读数 |
+
 ---
 
 ## 2026-12-04 | 初始化数据库与五张业务表
@@ -92,17 +103,16 @@ INSERT INTO zxy_category (zxy_id, zxy_name, zxy_icon, zxy_sort) VALUES
 (7, '家居家装', 'zxy_icon-shouye', 7),
 (8, '运动户外', 'zxy_icon-dianyingpiao', 8);
 
--- 用户（8 条，密码均为 123456 的 bcrypt 哈希，由 scripts/zxy_init_db.js 生成）
--- 实际执行 SQL 时请将下方 8 个哈希替换为脚本生成值，或直接运行 node scripts/zxy_init_db.js
+-- 用户（8 条，密码均为 123456 的 bcrypt 哈希）
 INSERT INTO zxy_user (zxy_id, zxy_username, zxy_password, zxy_nickname, zxy_phone, zxy_role, zxy_status) VALUES
-(1, 'admin', '$2a$10$zxyInitHashPlaceholder00000000000000000000000000000000', '超级管理员', '13800000001', 'admin', 1),
-(2, 'zhangxinyue', '$2a$10$zxyInitHashPlaceholder00000000000000000000000000000000', '张欣悦', '13800000002', 'user', 1),
-(3, 'lisi', '$2a$10$zxyInitHashPlaceholder00000000000000000000000000000000', '李四', '13800000003', 'user', 1),
-(4, 'wangwu', '$2a$10$zxyInitHashPlaceholder00000000000000000000000000000000', '王五', '13800000004', 'user', 1),
-(5, 'zhaoliu', '$2a$10$zxyInitHashPlaceholder00000000000000000000000000000000', '赵六', '13800000005', 'user', 1),
-(6, 'sunqi', '$2a$10$zxyInitHashPlaceholder00000000000000000000000000000000', '孙七', '13800000006', 'user', 1),
-(7, 'zhouba', '$2a$10$zxyInitHashPlaceholder00000000000000000000000000000000', '周八', '13800000007', 'user', 1),
-(8, 'wujiu', '$2a$10$zxyInitHashPlaceholder00000000000000000000000000000000', '吴九', '13800000008', 'user', 1);
+(1, 'admin', '$2b$10$VPgHiV7FELw0Na4OLnk6EOCKBvyDPL8hggi288gmgsS7n3EAsUW2i', '超级管理员', '13800000001', 'admin', 1),
+(2, 'zhangxinyue', '$2b$10$VPgHiV7FELw0Na4OLnk6EOCKBvyDPL8hggi288gmgsS7n3EAsUW2i', '张欣悦', '13800000002', 'user', 1),
+(3, 'lisi', '$2b$10$VPgHiV7FELw0Na4OLnk6EOCKBvyDPL8hggi288gmgsS7n3EAsUW2i', '李四', '13800000003', 'user', 1),
+(4, 'wangwu', '$2b$10$VPgHiV7FELw0Na4OLnk6EOCKBvyDPL8hggi288gmgsS7n3EAsUW2i', '王五', '13800000004', 'user', 1),
+(5, 'zhaoliu', '$2b$10$VPgHiV7FELw0Na4OLnk6EOCKBvyDPL8hggi288gmgsS7n3EAsUW2i', '赵六', '13800000005', 'user', 1),
+(6, 'sunqi', '$2b$10$VPgHiV7FELw0Na4OLnk6EOCKBvyDPL8hggi288gmgsS7n3EAsUW2i', '孙七', '13800000006', 'user', 1),
+(7, 'zhouba', '$2b$10$VPgHiV7FELw0Na4OLnk6EOCKBvyDPL8hggi288gmgsS7n3EAsUW2i', '周八', '13800000007', 'user', 1),
+(8, 'wujiu', '$2b$10$VPgHiV7FELw0Na4OLnk6EOCKBvyDPL8hggi288gmgsS7n3EAsUW2i', '吴九', '13800000008', 'user', 1);
 
 -- 商品（12 条）
 INSERT INTO zxy_product (zxy_id, zxy_name, zxy_price, zxy_origin_price, zxy_stock, zxy_sales, zxy_category_id, zxy_image, zxy_desc, zxy_status) VALUES
@@ -146,8 +156,8 @@ INSERT INTO zxy_order_item (zxy_order_id, zxy_product_id, zxy_product_name, zxy_
 (9, 9, '智能降噪蓝牙耳机', 499.00, 1, 499.00);
 ```
 
-> 提示：用户表密码哈希由 `backend/scripts/zxy_init_db.js` 中的 `bcrypt.hash('123456', 10)` 动态生成，
-> 直接执行本文件时请将占位哈希替换为脚本输出值，或直接运行初始化脚本。
+> 提示：上方用户密码哈希为 `bcrypt.hashSync('123456', 10)` 的实际输出，可直接执行登录；
+> 如需重新生成，可运行 `node scripts/zxy_init_db.js` 重建整库。
 
 ---
 
