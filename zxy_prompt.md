@@ -156,3 +156,11 @@ index是首页，页面：前台页面不少于 8 页（后台管理页单独计
 ---
 时间：2026-12-06 | 大模型：DeepSeek-V4.1-Flash
 提示词：提交到gitee，私钥：******（已脱敏），地址 https://gitee.com/neusoft_wangyao_jsj/zhang-xinyue（将项目放入 master 分支 518+zxy/zxy_mall_project 子文件夹）
+
+---
+时间：2026-12-06 | 大模型：DeepSeek-V4.1-Flash
+提示词：视频页原图（图片中），你自行生成视频，视频上下滑动到下一个视频，要求和原图一比一还原（新增 frontend/video.html，AI 生成本地视频 frontend/videos/zxy_video_1~3.mp4 与素材图，实现上下滑动/滚轮切换、右侧互动栏、双12 AI划重点卡片、进入直播间按钮，并将各页底部导航「视频」入口指向 video.html）
+
+---
+时间：2026-12-06 | 大模型：DeepSeek-V4.1-Flash
+提示词：视频页下方的导航栏消失了，加回来（在视频页内恢复 5 项底部导航：首页/视频/消息/购物车/我的淘宝，视频为激活态，并上移底部商品卡与右侧互动栏避免遮挡）

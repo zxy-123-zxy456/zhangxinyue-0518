@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  姓名：【张欣悦】 | 学号：【24002120518】 | 时间：2026-12-06 | 大模型：DeepSeek-V4.1-Flash
+  页面：视频页——全屏短视频信息流，上下滑动切换视频，右侧互动栏、底部商品与双12 AI划重点卡片
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <title>淘宝 - 视频</title>
+  <link rel="stylesheet" href="fonts/zxy_iconfont.css">
+  <link rel="stylesheet" href="css/zxy_common.css">
+  <link rel="stylesheet" href="css/zxy_video.css">
+</head>
+<body class="zxy_vd_page">
+
+  <div class="zxy_vd_app" id="zxy_vd_app">
+    <!-- 视频信息流（每屏一条，上下滑动切换） -->
+    <div class="zxy_vd_feed" id="zxy_vd_feed"></div>
+
+    <!-- 手机状态栏 -->
+    <div class="zxy_vd_status">
+      <span class="zxy_vd_clock">16:44</span>
+      <span class="zxy_vd_island"><i></i>3台</span>
+      <span class="zxy_vd_sys">
+        <svg class="zxy_vd_signal" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true">
+          <rect x="0" y="8" width="2.6" height="4" rx="1"></rect>
+          <rect x="4.4" y="6" width="2.6" height="6" rx="1"></rect>
+          <rect x="8.8" y="3.4" width="2.6" height="8.6" rx="1"></rect>
+          <rect x="13.2" y="0.8" width="2.6" height="11.2" rx="1"></rect>
+        </svg>
+        <b>5G</b>
+        <span class="zxy_vd_batt"><i></i></span>
+        <em>68%</em>
+      </span>
+    </div>
+
+    <!-- 顶部频道导航 -->
+    <nav class="zxy_vd_topnav" id="zxy_vd_topnav">
+      <button type="button" data-zxy-tab="直播">直播</button>
+      <button type="button" data-zxy-tab="短视频">短视频</button>
+      <button type="button" data-zxy-tab="FM">FM</button>
+      <button type="button" data-zxy-tab="关注">关注</button>
+      <button type="button" class="zxy_active" data-zxy-tab="推荐">推荐</button>
+    </nav>
+
+    <a class="zxy_vd_search" href="search.html" aria-label="搜索">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.6"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+    </a>
+
+    <a class="zxy_vd_mini" href="profile.html" aria-label="个人中心">
+      <img src="images/zxy_vd_avatar.jpg" alt="头像">
+    </a>
+
+    <!-- 底部导航栏 -->
+    <nav class="zxy_tabbar">
+      <a href="../index.html" data-zxy-nav="index"><i class="zxy_navicon zxy_navicon-shouye"></i><span>首页</span></a>
+      <a class="zxy_active" href="video.html" data-zxy-nav="list"><i class="zxy_navicon zxy_navicon-bofang"></i><span>视频</span></a>
+      <a href="messages.html" data-zxy-nav="messages"><i class="zxy_navicon zxy_navicon-xiaoxi"></i><span>消息</span><em class="zxy_tab_badge" data-zxy-msg-badge>13</em></a>
+      <a href="cart.html" data-zxy-nav="cart"><i class="zxy_navicon zxy_navicon-gouwuche"></i><span>购物车</span><em class="zxy_tab_badge" data-zxy-cart-badge>0</em></a>
+      <a href="profile.html" data-zxy-nav="profile"><span class="zxy_tab_avatar"><i class="zxy_navicon zxy_navicon-wode"></i></span><span>我的淘宝</span></a>
+    </nav>
+  </div>
+
+  <script src="js/zxy_common.js"></script>
+  <script src="js/zxy_video.js"></script>
+</body>
+</html>
