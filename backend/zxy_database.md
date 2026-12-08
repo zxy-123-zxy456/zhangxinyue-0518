@@ -191,3 +191,16 @@ INSERT INTO zxy_message (zxy_id, zxy_title, zxy_desc, zxy_icon, zxy_color, zxy_t
 ```
 
 > 说明：该表共 10 条测试数据（满足不少于 8 条的要求），消息页的未读角标由 `zxy_unread` 汇总得出。
+
+---
+
+## 2026-12-08 新增：首页瀑布流 4 件商品（保证首页卡片与详情页一致）
+
+```sql
+INSERT INTO zxy_product (zxy_id, zxy_name, zxy_price, zxy_origin_price, zxy_stock, zxy_sales, zxy_category_id, zxy_image, zxy_desc, zxy_status) VALUES
+(13, '二次元卡通风格水杯仿2D胸', 32.90, 59.90, 500, 2000, 7, 'images/OIP-C.webp', '二次元卡通印花，仿 2D 胸像造型水杯，随杯赠送防烫杯套。', 1),
+(14, '慵懒风甜美粉色V领麻花针', 53.90, 99.00, 300, 50, 3, 'images/OIP-C.webp', '慵懒奶油风粉色 V 领麻花针织衫，软糯亲肤，本月热度持续上涨。', 1),
+(15, 'MINI WASHING MACHINE SET', 89.00, 159.00, 260, 300, 7, 'images/OIP-C.webp', '迷你洗衣机套装，丰富配件自由搭配，宿舍租房都能用。', 1),
+(16, '宿舍上铺床边收纳挂架免打孔', 19.90, 39.90, 600, 1000, 7, 'images/OIP-C.webp', '免打孔床边收纳挂架，上铺下铺通用，承重稳固不伤床架。', 1);
+```
+

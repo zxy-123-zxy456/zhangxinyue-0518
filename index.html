@@ -321,7 +321,7 @@ document.querySelectorAll('.zhang_goods-item').forEach(function (item, index) {
     item.addEventListener('click', function () {
         showTip('查看商品：' + item.getAttribute('data-name'));
         setTimeout(function () {
-            location.href = 'frontend/detail.html?zxy_id=' + (index % 4 + 1);
+            location.href = 'frontend/detail.html?zxy_id=' + (13 + index % 4);
         }, 300);
     });
 });
@@ -332,7 +332,7 @@ zhangCards.forEach(function (item, index) {
     item.addEventListener('click', function () {
         showTip('查看商品：' + item.getAttribute('data-name'));
         setTimeout(function () {
-            location.href = 'frontend/detail.html?zxy_id=' + (index + 1);
+            location.href = 'frontend/detail.html?zxy_id=' + (13 + index);
         }, 300);
     });
 });
