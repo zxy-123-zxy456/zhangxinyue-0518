@@ -124,6 +124,12 @@
     zxy_aiBody.scrollTop = zxy_aiBody.scrollHeight;
   }
 
+  function zxy_wait(zxy_ms) {
+    return new Promise(function (zxy_resolve) {
+      setTimeout(zxy_resolve, zxy_ms);
+    });
+  }
+
   async function zxy_ask(zxy_question) {
     const zxy_text = String(zxy_question || '').trim();
     if (!zxy_text) return;
@@ -134,11 +140,15 @@
     const zxy_typing = zxy_addBubble('ai', '淘淘正在挑选…');
     zxy_typing.classList.add('zxy_ai_typing');
 
+    const zxy_start = Date.now();
     try {
       const zxy_data = await zxy_request('/ai/chat', {
         zxy_method: 'POST',
         zxy_body: { zxy_message: zxy_text }
       });
+      // 模拟真人思考节奏：至少停留 1.6~2.6 秒再展示回复
+      const zxy_delay = 1600 + Math.random() * 1000;
+      await zxy_wait(Math.max(0, zxy_delay - (Date.now() - zxy_start)));
       zxy_aiBody.removeChild(zxy_typing);
       zxy_addBubble('ai', zxy_data.zxy_reply);
       zxy_addProducts(zxy_data.zxy_products);

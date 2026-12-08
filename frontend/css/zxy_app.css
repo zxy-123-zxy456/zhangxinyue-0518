@@ -1837,7 +1837,7 @@ body[data-zxy-page="cart"] .zxy_footer {
 .zxy_ai_mask {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.62);
+  background: rgba(0, 0, 0, 0.45);
   z-index: 150;
   opacity: 0;
   pointer-events: none;
@@ -1859,8 +1859,8 @@ body[data-zxy-page="cart"] .zxy_footer {
   height: 78vh;
   display: flex;
   flex-direction: column;
-  background: #141417;
-  border-radius: 18px 18px 0 0;
+  background: #0f0f11;
+  border-radius: 0;
   z-index: 160;
   transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
   overflow: hidden;
@@ -1873,58 +1873,66 @@ body[data-zxy-page="cart"] .zxy_footer {
 .zxy_ai_head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--zxy_line);
+  gap: 10px;
+  padding: 18px 18px 12px;
 }
 
 .zxy_ai_head .zxy_ai_logo {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: linear-gradient(145deg, #ff5f6d, #8f5bff 60%, #2fc6ff);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #b06bff, #ec6ad6);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   color: #fff;
 }
 
 .zxy_ai_head h3 {
   margin: 0;
-  font-size: 15px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #f5f5f7;
 }
 
 .zxy_ai_head p {
-  margin: 2px 0 0;
-  font-size: 10px;
-  color: #8c8c96;
+  margin: 5px 0 0;
+  font-size: 11px;
+  color: #8f8f96;
 }
 
 .zxy_ai_head button {
   margin-left: auto;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: none;
   border: 0;
-  color: #9a9aa3;
-  font-size: 20px;
+  color: #d8d8dc;
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 1;
 }
 
 .zxy_ai_body {
   flex: 1;
   overflow-y: auto;
-  padding: 14px 14px 4px;
+  padding: 10px 18px 4px;
 }
 
 .zxy_ai_msg {
   display: flex;
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: 10px;
+  margin-bottom: 18px;
 }
 
 .zxy_ai_msg .zxy_ai_avatar {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   flex-shrink: 0;
   display: flex;
@@ -1932,18 +1940,18 @@ body[data-zxy-page="cart"] .zxy_footer {
   justify-content: center;
   font-size: 10px;
   font-weight: 700;
-  background: linear-gradient(145deg, #ff5f6d, #8f5bff 60%, #2fc6ff);
+  background: linear-gradient(145deg, #b06bff, #ec6ad6);
   color: #fff;
 }
 
 .zxy_ai_msg .zxy_ai_bubble {
   max-width: 78%;
-  padding: 10px 12px;
-  border-radius: 12px 12px 12px 4px;
-  background: #232328;
-  font-size: 13px;
+  padding: 13px 15px;
+  border-radius: 18px 18px 18px 6px;
+  background: #333338;
+  font-size: 14px;
   line-height: 1.6;
-  color: #ececf1;
+  color: #f2f2f5;
   white-space: pre-line;
 }
 
@@ -1999,51 +2007,54 @@ body[data-zxy-page="cart"] .zxy_footer {
 
 .zxy_ai_quick {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   overflow-x: auto;
-  padding: 8px 14px;
-  border-top: 1px solid var(--zxy_line);
+  padding: 10px 16px 2px;
 }
 
 .zxy_ai_quick button {
   flex-shrink: 0;
-  height: 28px;
-  padding: 0 12px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 80, 0, 0.4);
-  background: rgba(255, 80, 0, 0.08);
-  color: #ff8a55;
-  font-size: 11px;
+  height: 34px;
+  padding: 0 15px;
+  border-radius: 17px;
+  border: 1px solid #7c4b2c;
+  background: transparent;
+  color: #d99a63;
+  font-size: 12.5px;
 }
 
 .zxy_ai_input {
   display: flex;
-  gap: 8px;
-  padding: 8px 12px calc(12px + env(safe-area-inset-bottom));
-  border-top: 1px solid var(--zxy_line);
+  gap: 10px;
+  align-items: center;
+  padding: 10px 16px calc(20px + env(safe-area-inset-bottom));
 }
 
 .zxy_ai_input input {
   flex: 1;
-  height: 38px;
-  padding: 0 14px;
-  border-radius: 19px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: #232328;
-  color: #f0f0f4;
-  font-size: 13px;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 23px;
+  border: 0;
+  background: #2b2b2f;
+  color: #f0f0f2;
+  font-size: 13.5px;
   outline: none;
+}
+
+.zxy_ai_input input::placeholder {
+  color: #8a8a90;
 }
 
 .zxy_ai_input button {
   flex-shrink: 0;
-  height: 38px;
-  padding: 0 18px;
+  height: 46px;
+  padding: 0 22px;
   border: 0;
-  border-radius: 19px;
-  background: linear-gradient(90deg, #ff3d00, #ff8a00);
+  border-radius: 14px;
+  background: #ff6a00;
   color: #fff;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
 }
 
