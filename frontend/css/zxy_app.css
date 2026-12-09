@@ -36,7 +36,7 @@ body {
 body.zxy_app {
   position: relative;
   width: 100%;
-  max-width: 430px;
+  max-width: 420px;
   margin: 0 auto;
   min-height: 100vh;
   background: var(--zxy_bg);
@@ -181,7 +181,7 @@ input {
   bottom: 0;
   transform: translateX(-50%);
   width: 100%;
-  max-width: 430px;
+  max-width: 420px;
   height: 60px;
   display: flex;
   align-items: center;
@@ -1598,7 +1598,7 @@ body[data-zxy-page="cart"] .zxy_footer {
   bottom: 60px;
   transform: translateX(-50%);
   width: 100%;
-  max-width: 430px;
+  max-width: 420px;
   height: 52px;
   display: flex;
   align-items: center;
@@ -1677,7 +1677,7 @@ body[data-zxy-page="cart"] .zxy_footer {
   bottom: 0;
   transform: translate(-50%, 100%);
   width: 100%;
-  max-width: 430px;
+  max-width: 420px;
   background: #1a1a1e;
   border-radius: 16px 16px 0 0;
   padding: 18px 16px calc(20px + env(safe-area-inset-bottom));
@@ -1855,7 +1855,7 @@ body[data-zxy-page="cart"] .zxy_footer {
   bottom: 0;
   transform: translate(-50%, 100%);
   width: 100%;
-  max-width: 430px;
+  max-width: 420px;
   height: 78vh;
   display: flex;
   flex-direction: column;
@@ -2088,4 +2088,578 @@ body[data-zxy-page="cart"] .zxy_footer {
   .zxy_banner_text h2 { font-size: 19px; }
   .zxy_grid { gap: 6px; padding: 0 8px; }
   .zxy_card_name { font-size: 12px; }
+}
+
+/* ================= AI 购物助手全屏页（一比一还原参考图） ================= */
+.zxy_ai_mask {
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.zxy_ai_panel {
+  left: 50%;
+  top: 0;
+  bottom: auto;
+  height: 100vh;
+  height: 100dvh;
+  transform: translate(-50%, 100%);
+  background: #141414;
+  z-index: 1050;
+}
+
+.zxy_ai_panel.zxy_show {
+  transform: translate(-50%, 0);
+}
+
+/* 状态栏 */
+.zxy_ai_status {
+  flex: none;
+  height: 44px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+}
+
+.zxy_ai_clock {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.zxy_ai_sys {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.zxy_ai_sys svg {
+  width: 16px;
+  height: 11px;
+}
+
+.zxy_ai_sys svg:last-child {
+  width: 24px;
+}
+
+/* 顶部栏 */
+.zxy_ai_topbar {
+  flex: none;
+  height: 46px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.zxy_ai_back {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.zxy_ai_back svg {
+  width: 22px;
+  height: 22px;
+}
+
+.zxy_ai_title {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+.zxy_ai_tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.zxy_ai_tools button {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #d8d8d8;
+  cursor: pointer;
+}
+
+.zxy_ai_tools svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* 可滚动内容区 */
+.zxy_ai_body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 0 14px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 头图区 */
+.zxy_ai_hero {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 18px 16px 16px;
+}
+
+.zxy_ai_hero_text {
+  padding-top: 10px;
+  min-width: 0;
+}
+
+.zxy_ai_hi {
+  margin: 0;
+  font-size: 15px;
+  color: #e9e9e9;
+}
+
+.zxy_ai_hero_text h2 {
+  margin: 5px 0 0;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+}
+
+.zxy_ai_sub {
+  margin: 9px 0 0;
+  font-size: 11px;
+  color: #8e8e8e;
+}
+
+.zxy_ai_hero_pic {
+  position: relative;
+  flex: none;
+  width: 150px;
+  height: 168px;
+  margin-right: -6px;
+}
+
+.zxy_ai_hero_pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 12px;
+  -webkit-mask-image: radial-gradient(ellipse 72% 66% at 52% 42%, #000 58%, transparent 88%);
+  mask-image: radial-gradient(ellipse 72% 66% at 52% 42%, #000 58%, transparent 88%);
+}
+
+.zxy_ai_heart {
+  position: absolute;
+  font-style: normal;
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(255, 106, 0, 0.55);
+}
+
+.zxy_ai_heart_a {
+  top: 2px;
+  left: -12px;
+  font-size: 15px;
+  color: #ff9a3d;
+  transform: rotate(-14deg);
+}
+
+.zxy_ai_heart_b {
+  top: 24px;
+  left: 4px;
+  font-size: 10px;
+  color: #ff5c8a;
+  transform: rotate(12deg);
+}
+
+.zxy_ai_spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffb27a;
+  opacity: 0.85;
+}
+
+.zxy_ai_spark_a {
+  top: 54px;
+  left: -18px;
+}
+
+.zxy_ai_spark_b {
+  top: 8px;
+  left: 26px;
+  width: 3px;
+  height: 3px;
+  background: #ff7aa8;
+}
+
+/* 话题卡片 */
+.zxy_ai_cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 0 16px;
+}
+
+.zxy_ai_card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: #242424;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.zxy_ai_card:active {
+  background: #2c2c2c;
+}
+
+.zxy_ai_cicon {
+  flex: none;
+  width: 27px;
+  height: 27px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.zxy_ai_cicon_orange {
+  background: linear-gradient(135deg, #ff9a3d, #ff5a1f);
+}
+
+.zxy_ai_cicon_green {
+  background: linear-gradient(135deg, #4fd97c, #21a862);
+}
+
+.zxy_ai_cicon_red {
+  background: linear-gradient(135deg, #ff6b6b, #e61e3c);
+}
+
+.zxy_ai_cicon_pink {
+  background: linear-gradient(135deg, #ff8fc0, #ff3d7f);
+}
+
+.zxy_ai_ctext {
+  min-width: 0;
+}
+
+.zxy_ai_ctext b {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f3f3f3;
+  line-height: 1.2;
+}
+
+.zxy_ai_ctext em {
+  display: block;
+  margin-top: 4px;
+  font-style: normal;
+  font-size: 9.5px;
+  line-height: 1.3;
+  color: #8f8f8f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 时间与历史对话 */
+.zxy_ai_time {
+  margin: 20px 0 14px;
+  text-align: center;
+  font-size: 10.5px;
+  color: #7d7d7d;
+}
+
+.zxy_ai_history {
+  padding: 0 16px;
+}
+
+.zxy_ai_his_user {
+  width: fit-content;
+  max-width: 78%;
+  margin-left: auto;
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: #4b3d2b;
+  color: #f2ece1;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.zxy_ai_his_card {
+  width: 66px;
+  margin: 10px 0 0 auto;
+  text-align: center;
+}
+
+.zxy_ai_his_card a {
+  position: relative;
+  display: block;
+  width: 66px;
+  height: 66px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.zxy_ai_his_card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zxy_ai_his_card b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1px 0;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.zxy_ai_his_card span {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+  color: #8a8a8a;
+  white-space: nowrap;
+}
+
+.zxy_ai_his_ai {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.zxy_ai_his_ai img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.zxy_ai_his_ai span {
+  font-size: 12px;
+  color: #dedede;
+}
+
+.zxy_ai_his_ai svg {
+  width: 13px;
+  height: 13px;
+  color: #8f8f8f;
+}
+
+/* 动态对话气泡 */
+.zxy_ai_body .zxy_ai_msg {
+  margin: 14px 16px 0;
+}
+
+.zxy_ai_body .zxy_ai_msg .zxy_ai_avatar {
+  width: 24px;
+  height: 24px;
+  font-size: 9px;
+  border-radius: 50%;
+}
+
+.zxy_ai_body .zxy_ai_msg .zxy_ai_bubble {
+  max-width: 76%;
+  padding: 10px 13px;
+  border-radius: 12px 12px 12px 4px;
+  background: #2e2e2e;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #f0f0f2;
+}
+
+.zxy_ai_body .zxy_ai_msg.zxy_ai_user {
+  justify-content: flex-end;
+}
+
+.zxy_ai_body .zxy_ai_msg.zxy_ai_user .zxy_ai_avatar {
+  display: none;
+}
+
+.zxy_ai_body .zxy_ai_msg.zxy_ai_user .zxy_ai_bubble {
+  border-radius: 10px;
+  background: #4b3d2b;
+  color: #f2ece1;
+}
+
+.zxy_ai_typing .zxy_ai_bubble {
+  opacity: 0.7;
+  animation: zxy_ai_pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes zxy_ai_pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.9; }
+}
+
+.zxy_ai_body .zxy_ai_products {
+  padding: 10px 16px 0 40px;
+}
+
+.zxy_ai_body .zxy_ai_product {
+  flex: 0 0 96px;
+  background: #242424;
+}
+
+.zxy_ai_body .zxy_ai_product img {
+  height: 80px;
+}
+
+/* 底部快捷问题 */
+.zxy_ai_quick {
+  flex: none;
+  gap: 8px;
+  padding: 12px 14px 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.zxy_ai_quick button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  height: 30px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 8px;
+  background: #232323;
+  color: #d6d6d6;
+  font-size: 11.5px;
+}
+
+.zxy_ai_quick button svg {
+  width: 13px;
+  height: 13px;
+  color: #b9b9b9;
+}
+
+/* 底部输入栏 */
+.zxy_ai_input {
+  flex: none;
+  gap: 10px;
+  padding: 8px 14px calc(16px + env(safe-area-inset-bottom));
+}
+
+.zxy_ai_field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 6px 0 12px;
+  border-radius: 22px;
+  background: #262626;
+}
+
+.zxy_ai_input .zxy_ai_voice {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #9b9b9b;
+  cursor: pointer;
+}
+
+.zxy_ai_voice svg {
+  width: 19px;
+  height: 19px;
+}
+
+.zxy_ai_input input {
+  flex: 1;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #f0f0f2;
+  font-size: 13px;
+  outline: none;
+}
+
+.zxy_ai_input input::placeholder {
+  color: #8a8a90;
+}
+
+.zxy_ai_input .zxy_ai_send {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #2c2c2c;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zxy_ai_input .zxy_ai_send svg {
+  width: 20px;
+  height: 20px;
+}
+
+.zxy_ai_input .zxy_ai_send .zxy_ai_arrow {
+  display: none;
+}
+
+.zxy_ai_input.zxy_has_text .zxy_ai_send {
+  background: #ff6a00;
+}
+
+.zxy_ai_input.zxy_has_text .zxy_ai_plus {
+  display: none;
+}
+
+.zxy_ai_input.zxy_has_text .zxy_ai_arrow {
+  display: block;
+}
+
+.zxy_ai_send:disabled {
+  opacity: 0.55;
+}
+
+.zxy_ai_source {
+  display: none;
+  margin: 0;
 }

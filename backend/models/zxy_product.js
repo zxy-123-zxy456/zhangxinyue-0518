@@ -77,7 +77,7 @@ async function zxy_create(zxy_data) {
       zxy_data.zxy_stock,
       zxy_data.zxy_sales || 0,
       zxy_data.zxy_category_id,
-      zxy_data.zxy_image || 'images/OIP-C.webp',
+      zxy_data.zxy_image || 'images/zxy_p1.jpg',
       zxy_data.zxy_desc || '',
       zxy_data.zxy_status === undefined ? 1 : zxy_data.zxy_status
     ]
@@ -95,7 +95,7 @@ async function zxy_update(zxy_id, zxy_data) {
       zxy_data.zxy_origin_price,
       zxy_data.zxy_stock,
       zxy_data.zxy_category_id,
-      zxy_data.zxy_image || 'images/OIP-C.webp',
+      zxy_data.zxy_image || 'images/zxy_p1.jpg',
       zxy_data.zxy_desc || '',
       zxy_data.zxy_status === undefined ? 1 : zxy_data.zxy_status,
       zxy_id

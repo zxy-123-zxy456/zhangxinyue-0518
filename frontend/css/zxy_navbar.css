@@ -1,0 +1,155 @@
+/**
+ * 姓名：【张欣悦】 | 学号：【24002120518】 | 时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+ * 全站统一底部导航：与首页 index.html 的 .zhang_bottom_nav 完全一致（420px、58px+4px、#111）
+ */
+body {
+  max-width: 420px;
+  margin: 0 auto;
+  padding-bottom: 62px;
+}
+
+.zxy_tabbar,
+.zxy_srch_tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 420px;
+  height: 58px;
+  padding-top: 4px;
+  background: #111111;
+  border-top: none;
+  backdrop-filter: none;
+  display: flex;
+  z-index: 999;
+}
+
+.zxy_tabbar > a,
+.zxy_tab,
+.zxy_srch_tabb {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  color: #c9c9c9;
+  text-decoration: none;
+  position: relative;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.zxy_tabbar > a:active,
+.zxy_tab:active,
+.zxy_srch_tabb:active {
+  transform: scale(0.94);
+}
+
+.zxy_tabbar > a .zxy_navicon,
+.zxy_tab .zxy_navicon,
+.zxy_srch_tabb .zxy_navicon {
+  font-size: 24px;
+  line-height: 1;
+  color: #c9c9c9;
+}
+
+.zxy_tabbar > a > span,
+.zxy_tab > span,
+.zxy_srch_tabb > span {
+  font-size: 10px;
+  line-height: 1;
+  color: #b8b8b8;
+}
+
+.zxy_tabbar > a.zxy_active .zxy_navicon,
+.zxy_tab.zxy_active .zxy_navicon,
+.zxy_srch_tabb.zxy_active .zxy_navicon,
+.zxy_tabbar > a.zxy_active > span,
+.zxy_tab.zxy_active > span,
+.zxy_srch_tabb.zxy_active > span {
+  color: #ffffff;
+}
+
+/* 首页使用与首页一致的渐变“淘”圆标，隐藏首页图标与文字 */
+.zxy_tabbar > a[data-zxy-nav="index"] .zxy_navicon,
+.zxy_srch_tabbar > a[data-zxy-nav="index"] .zxy_navicon {
+  display: none;
+}
+
+.zxy_tabbar > a[data-zxy-nav="index"] > span,
+.zxy_srch_tabbar > a[data-zxy-nav="index"] > span {
+  display: none;
+}
+
+.zxy_tabbar > a[data-zxy-nav="index"]::before,
+.zxy_srch_tabbar > a[data-zxy-nav="index"]::before {
+  content: "淘";
+  width: 40px;
+  height: 40px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff8a00 0%, #ff3d00 100%);
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(255, 80, 0, 0.45);
+}
+
+/* 角标与首页完全一致 */
+.zxy_tab_badge,
+.zxy_srch_tabbadge {
+  position: absolute;
+  top: 0;
+  right: 50%;
+  margin-right: -20px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #ff5000;
+  color: #ffffff;
+  font-size: 10px;
+  font-style: normal;
+  line-height: 16px;
+  text-align: center;
+  box-sizing: border-box;
+  border: 1px solid #111111;
+}
+
+/* “我的淘宝”与首页一致：直接使用图标，不画圆形头像底 */
+.zxy_tabbar .zxy_tab_avatar,
+.zxy_tabbar .zxy_srch_tabavatar,
+.zxy_tab .zxy_tab_avatar,
+.zxy_srch_tabb .zxy_srch_tabavatar {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zxy_tabbar .zxy_tab_avatar .zxy_navicon,
+.zxy_tabbar .zxy_srch_tabavatar .zxy_navicon,
+.zxy_tab .zxy_tab_avatar .zxy_navicon,
+.zxy_srch_tabb .zxy_srch_tabavatar .zxy_navicon {
+  font-size: 24px;
+  line-height: 1;
+  color: #c9c9c9;
+}
+
+.zxy_tab.zxy_active .zxy_tab_avatar .zxy_navicon,
+.zxy_srch_tabb.zxy_active .zxy_srch_tabavatar .zxy_navicon {
+  color: #ffffff;
+}

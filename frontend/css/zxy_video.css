@@ -23,7 +23,7 @@ body.zxy_vd_page {
   position: fixed;
   left: 50%;
   top: 50%;
-  width: 430px;
+  width: 420px;
   height: 844px;
   transform: translate(-50%, -50%);
   transform-origin: center center;
@@ -554,63 +554,6 @@ body.zxy_vd_page {
 .zxy_vd_live svg {
   width: 17px;
   height: 17px;
-}
-
-/* ================= 底部导航栏（视频页内嵌浅色导航） ================= */
-.zxy_vd_page .zxy_tabbar {
-  display: flex;
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 50;
-  padding: 5px 0 9px;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(10px);
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.12);
-}
-
-.zxy_vd_page .zxy_tabbar a {
-  position: relative;
-  color: #8b8b8b;
-}
-
-.zxy_vd_page .zxy_tabbar a.zxy_active {
-  color: #ff5000;
-}
-
-.zxy_vd_page .zxy_tab_avatar {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #ff3b1f;
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.zxy_vd_page .zxy_tab_avatar .zxy_navicon {
-  font-size: 15px;
-  color: #fff;
-}
-
-.zxy_vd_page .zxy_tab_badge {
-  position: absolute;
-  top: -1px;
-  left: 50%;
-  margin-left: 4px;
-  min-width: 15px;
-  height: 15px;
-  padding: 0 4px;
-  border-radius: 8px;
-  background: #ff2a1a;
-  color: #fff;
-  font-size: 9px;
-  font-style: normal;
-  line-height: 15px;
-  text-align: center;
 }
 
 /* ================= 小屏适配 ================= */

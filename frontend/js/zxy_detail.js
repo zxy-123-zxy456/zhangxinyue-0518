@@ -203,11 +203,12 @@
         '<div class="zxy_dt_video_fake"><b>▶</b><p class="zxy_dt_panel_title">宝贝讲解视频</p>' +
         '<p class="zxy_dt_panel_tip">正在播放：面料细节 / 版型展示 / 穿搭示范</p></div>';
     } else if (zxy_type === '图集') {
+      const zxy_img = zxy_product ? zxy_imageUrl(zxy_product) : 'images/zxy_p1.jpg';
       zxy_el.panel.innerHTML =
         '<p class="zxy_dt_panel_title">商品图集（4 张）</p>' +
         '<div class="zxy_dt_gallery">' +
-        '<img src="images/OIP-C.webp" alt="图集1"><img src="images/OIP-C.webp" alt="图集2">' +
-        '<img src="images/OIP-C.webp" alt="图集3"><img src="images/OIP-C.webp" alt="图集4">' +
+        '<img src="' + zxy_escapeHtml(zxy_img) + '" alt="图集1"><img src="' + zxy_escapeHtml(zxy_img) + '" alt="图集2">' +
+        '<img src="' + zxy_escapeHtml(zxy_img) + '" alt="图集3"><img src="' + zxy_escapeHtml(zxy_img) + '" alt="图集4">' +
         '</div>';
     } else if (zxy_type === '尺码') {
       zxy_el.panel.innerHTML =
@@ -235,6 +236,13 @@
     zxy_el.origin.textContent = '¥' + zxy_formatPrice(zxy_p.zxy_origin_price || zxy_p.zxy_price);
     zxy_el.sales.textContent = Number(zxy_p.zxy_sales || 0) + '人已买';
     zxy_el.desc.textContent = zxy_p.zxy_desc || '精选优质面料，版型宽松显瘦，秋冬内搭外穿都合适，支持7天无理由退换。';
+
+    const zxy_img = zxy_imageUrl(zxy_p);
+    [1, 2, 3].forEach(function (zxy_n) {
+      document.getElementById('zxy_dt_slide_' + zxy_n).src = zxy_img;
+    });
+    document.getElementById('zxy_dt_detail_1').src = zxy_img;
+    document.getElementById('zxy_dt_detail_2').src = zxy_img;
 
     zxy_el.attrs.innerHTML = [
       '分类：' + (zxy_p.zxy_category_name || '精选好物'),

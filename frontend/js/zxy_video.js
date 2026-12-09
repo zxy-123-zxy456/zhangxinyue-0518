@@ -159,8 +159,8 @@
 
   /* 手机屏幕比例适配：窗口高度不足时整体等比缩放，保持 1:1 版式 */
   function zxy_fitFrame() {
-    const zxy_width = Math.min(window.innerWidth, 430);
-    const zxy_scale = Math.min(1, window.innerHeight / 844);
+    const zxy_width = Math.min(window.innerWidth, 420);
+    const zxy_scale = Math.min(1, window.innerHeight / 844, window.innerWidth / zxy_width);
     zxy_app.style.width = zxy_width + 'px';
     zxy_app.style.height = '844px';
     zxy_app.style.transform = 'translate(-50%, -50%) scale(' + zxy_scale + ')';

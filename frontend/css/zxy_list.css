@@ -9,7 +9,7 @@ html { -webkit-text-size-adjust: 100%; }
 
 body.zxy_ls_page {
   margin: 0 auto;
-  max-width: 430px;
+  max-width: 420px;
   background: #f5f5f5;
   color: #222;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -374,7 +374,7 @@ body.zxy_ls_page {
 
 .zxy_ls_float_btn svg { width: 20px; height: 20px; }
 
-@media (max-width: 430px) {
+@media (max-width: 420px) {
   .zxy_ls_float { right: 12px; }
 }
 
@@ -385,7 +385,7 @@ body.zxy_ls_page {
   bottom: 0;
   transform: translateX(-50%);
   width: 100%;
-  max-width: 430px;
+  max-width: 420px;
   height: 58px;
   padding-bottom: env(safe-area-inset-bottom);
   display: flex;

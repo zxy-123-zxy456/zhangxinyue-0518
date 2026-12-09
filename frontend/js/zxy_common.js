@@ -21,7 +21,7 @@ function zxy_escapeHtml(zxy_str) {
 /** 图片地址兜底：统一使用本地 images 目录素材 */
 function zxy_imageUrl(zxy_product) {
   const zxy_img = (zxy_product && (zxy_product.zxy_image || zxy_product.zxy_cover)) || '';
-  if (!zxy_img) return 'images/OIP-C.webp';
+  if (!zxy_img) return 'images/zxy_p1.jpg';
   if (/^https?:/.test(zxy_img) || zxy_img.charAt(0) === '/') return zxy_img;
   if (zxy_img.indexOf('images/') === 0) return zxy_img;
   return 'images/' + zxy_img;

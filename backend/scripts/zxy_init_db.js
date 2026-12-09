@@ -137,8 +137,10 @@ async function zxy_main() {
     Array(8).fill(zxy_hash)
   );
 
-  // 商品
-  const zxy_img = 'images/OIP-C.webp';
+  // 商品（图片与商品一一对应）
+  const zxy_imgs = Array.from({ length: 12 }, function (zxy_v, zxy_i) {
+    return 'images/zxy_p' + (zxy_i + 1) + '.jpg';
+  });
   await zxy_conn.query(
     `INSERT INTO zxy_product (zxy_id, zxy_name, zxy_price, zxy_origin_price, zxy_stock, zxy_sales, zxy_category_id, zxy_image, zxy_desc, zxy_status) VALUES
      (1, '星海 X9 5G 智能手机 12+256G', 2999.00, 3599.00, 120, 860, 1, ?, '6.7英寸高刷屏，骁龙旗舰芯片，5000mAh 长续航。', 1),
@@ -153,7 +155,45 @@ async function zxy_main() {
      (10, '机械键盘 87 键 青轴', 259.00, 399.00, 150, 640, 2, ?, 'RGB 背光，热插拔轴体，游戏办公两相宜。', 1),
      (11, '轻便防泼水双肩背包', 159.00, 259.00, 400, 1300, 3, ?, '15.6 英寸电脑仓，USB 外接充电口。', 1),
      (12, '手持便携榨汁杯 350ml', 129.00, 199.00, 350, 880, 7, ?, '一键榨汁，Type-C 充电，随身携带。', 1)`,
-    Array(12).fill(zxy_img)
+    zxy_imgs
+  );
+
+  // 首页瀑布流商品（与首页卡片一一对应）
+  await zxy_conn.query(
+    `INSERT INTO zxy_product (zxy_id, zxy_name, zxy_price, zxy_origin_price, zxy_stock, zxy_sales, zxy_category_id, zxy_image, zxy_desc, zxy_status) VALUES
+     (13, '二次元卡通风格水杯仿2D胸', 32.90, 59.90, 500, 2000, 7, ?, '二次元卡通印花，仿 2D 胸像造型水杯，随杯赠送防烫杯套。', 1),
+     (14, '慵懒风甜美粉色V领麻花针', 53.90, 99.00, 300, 50, 3, ?, '慵懒奶油风粉色 V 领麻花针织衫，软糯亲肤，本月热度持续上涨。', 1),
+     (15, 'MINI WASHING MACHINE SET', 89.00, 159.00, 260, 300, 7, ?, '迷你洗衣机套装，丰富配件自由搭配，宿舍租房都能用。', 1),
+     (16, '宿舍上铺床边收纳挂架免打孔', 19.90, 39.90, 600, 1000, 7, ?, '免打孔床边收纳挂架，上铺下铺通用，承重稳固不伤床架。', 1)`,
+    ['images/zxy_p13.jpg', 'images/zxy_p14.jpg', 'images/zxy_p15.jpg', 'images/zxy_p16.jpg']
+  );
+
+  // 首页扩充商品（17~24）
+  await zxy_conn.query(
+    `INSERT INTO zxy_product (zxy_id, zxy_name, zxy_price, zxy_origin_price, zxy_stock, zxy_sales, zxy_category_id, zxy_image, zxy_desc, zxy_status) VALUES
+     (17, '无线磁吸充电宝 10000mAh', 129.00, 199.00, 400, 900, 1, ?, '磁吸无线快充，10000mAh 大容量，轻薄便携可上飞机。', 1),
+     (18, '情侣陶瓷马克杯 带盖勺', 39.90, 69.90, 350, 1600, 7, ?, '一对情侣马克杯，配木盖与陶瓷勺，送人自用都合适。', 1),
+     (19, '加绒加厚连帽卫衣 男女同款', 129.00, 199.00, 280, 2100, 3, ?, '加绒加厚面料，宽松落肩版型，秋冬保暖百搭。', 1),
+     (20, '白茶香薰蜡烛礼盒', 69.00, 99.00, 200, 700, 7, ?, '白茶香调，天然植物蜡，礼盒装含干花装饰。', 1),
+     (21, '智能运动手表 心率监测', 299.00, 499.00, 150, 480, 1, ?, '全天候心率与血氧监测，支持多种运动模式与消息提醒。', 1),
+     (22, '折叠收纳箱 布艺 3个装', 45.90, 79.90, 500, 1900, 7, ?, '可折叠布艺收纳箱，带盖防尘，衣柜床底都能放。', 1),
+     (23, '家用空气炸锅 4.5L', 239.00, 359.00, 180, 760, 7, ?, '4.5L 大容量，触控面板，少油健康炸物一锅搞定。', 1),
+     (24, '厚底增高老爹鞋 女款', 159.00, 259.00, 260, 1100, 3, ?, '厚底增高显腿长，软弹鞋底，复古百搭老爹鞋。', 1)`,
+    ['images/zxy_p17.jpg', 'images/zxy_p18.jpg', 'images/zxy_p19.jpg', 'images/zxy_p20.jpg',
+      'images/zxy_p21.jpg', 'images/zxy_p22.jpg', 'images/zxy_p23.jpg', 'images/zxy_p24.jpg']
+  );
+
+  // 蓝牙耳机搜索结果商品（25~30）
+  await zxy_conn.query(
+    `INSERT INTO zxy_product (zxy_id, zxy_name, zxy_price, zxy_origin_price, zxy_stock, zxy_sales, zxy_category_id, zxy_image, zxy_desc, zxy_status) VALUES
+     (25, '联想投资异能者蓝牙耳机 半入耳式新款', 49.00, 99.00, 500, 2000, 1, ?, '蓝牙4.0芯片，高清语音通话，澎湃沉浸式音质，支持专属APP调音。', 1),
+     (26, '全新Air8降噪版蓝牙耳机 ANC主动降噪', 46.62, 99.00, 400, 50000, 1, ?, 'ANC主动降噪，入耳式高保真立体声，全功能还原，顺丰包邮。', 1),
+     (27, '千元降噪Air4代 蓝牙耳机 入耳式', 45.33, 129.00, 300, 100000, 1, ?, '千元音质降噪，125dB 深度降噪，2026 新款全功能。', 1),
+     (28, '蓝牙耳机小米2025新款真无线入耳式游戏', 20.97, 59.00, 800, 300000, 1, ?, '低延迟游戏模式，超清通话，超长续航，舒适半入耳。', 1),
+     (29, '联想蓝牙耳机 ANC智能消噪 全景环绕', 43.91, 99.00, 450, 100000, 1, ?, '智能消噪，全景环绕声，舒适佩戴，超长续航。', 1),
+     (30, 'ThinkPlus W302t 顶配入耳式蓝牙耳机', 53.50, 129.00, 350, 50000, 1, ?, '顶配入耳式设计，澎湃音质，主动降噪，超长续航。', 1)`,
+    ['images/zxy_p25.jpg', 'images/zxy_p26.jpg', 'images/zxy_p27.jpg',
+      'images/zxy_p28.jpg', 'images/zxy_p29.jpg', 'images/zxy_p30.jpg']
   );
 
   // 订单

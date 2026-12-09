@@ -18,7 +18,7 @@
     document.getElementById('zxy_setting_account').textContent =
       '账号：' + (zxy_user.zxy_username || '-') + '　角色：' + (zxy_user.zxy_role === 'admin' ? '管理员' : '普通会员');
     const zxy_avatar = document.getElementById('zxy_profile_avatar');
-    zxy_avatar.innerHTML = '<img src="images/OIP-C.webp" alt="用户头像">';
+    zxy_avatar.innerHTML = '<img src="images/zxy_avatar.jpg" alt="用户头像">';
     if (zxy_user.zxy_role === 'admin') {
       document.getElementById('zxy_setting_admin').style.display = '';
     }

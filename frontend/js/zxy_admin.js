@@ -226,7 +226,7 @@ function zxy_renderStats(zxy_data) {
   document.getElementById('zxy_top_products').innerHTML = zxy_data.zxy_topProducts
     .map(function (zxy_p) {
       return (
-        '<tr><td><img class="zxy_table_img" src="' + zxy_escapeHtml(zxy_p.zxy_image || 'images/OIP-C.webp') + '" alt="商品"></td>' +
+        '<tr><td><img class="zxy_table_img" src="' + zxy_escapeHtml(zxy_p.zxy_image || 'images/zxy_p1.jpg') + '" alt="商品"></td>' +
         '<td class="zxy_table_name" title="' + zxy_escapeHtml(zxy_p.zxy_name) + '">' + zxy_escapeHtml(zxy_p.zxy_name) + '</td>' +
         '<td>¥' + zxy_formatPrice(zxy_p.zxy_price) + '</td><td>' + zxy_p.zxy_sales + '</td></tr>'
       );
@@ -284,7 +284,7 @@ async function zxy_loadProducts() {
         .map(function (zxy_p) {
           return (
             '<tr><td>' + zxy_p.zxy_id + '</td>' +
-            '<td><img class="zxy_table_img" src="' + zxy_escapeHtml(zxy_p.zxy_image || 'images/OIP-C.webp') + '" alt="商品"></td>' +
+            '<td><img class="zxy_table_img" src="' + zxy_escapeHtml(zxy_p.zxy_image || 'images/zxy_p1.jpg') + '" alt="商品"></td>' +
             '<td class="zxy_table_name" title="' + zxy_escapeHtml(zxy_p.zxy_name) + '">' + zxy_escapeHtml(zxy_p.zxy_name) + '</td>' +
             '<td>' + zxy_escapeHtml(zxy_p.zxy_category_name || '-') + '</td>' +
             '<td>¥' + zxy_formatPrice(zxy_p.zxy_price) + '</td>' +
@@ -326,7 +326,7 @@ function zxy_openProductModal(zxy_product) {
   document.getElementById('zxy_product_stock').value = zxy_product ? zxy_product.zxy_stock : '';
   document.getElementById('zxy_product_category').value = zxy_product ? zxy_product.zxy_category_id : zxy_categoriesCache[0] ? zxy_categoriesCache[0].zxy_id : '';
   document.getElementById('zxy_product_status').value = zxy_product ? String(zxy_product.zxy_status) : '1';
-  document.getElementById('zxy_product_image').value = zxy_product ? zxy_product.zxy_image || 'images/OIP-C.webp' : 'images/OIP-C.webp';
+  document.getElementById('zxy_product_image').value = zxy_product ? zxy_product.zxy_image || 'images/zxy_p1.jpg' : 'images/zxy_p1.jpg';
   document.getElementById('zxy_product_desc').value = zxy_product ? zxy_product.zxy_desc || '' : '';
 }
 
@@ -344,7 +344,7 @@ async function zxy_saveProduct(zxy_event) {
     zxy_stock: Number(document.getElementById('zxy_product_stock').value) || 0,
     zxy_category_id: Number(document.getElementById('zxy_product_category').value),
     zxy_status: Number(document.getElementById('zxy_product_status').value),
-    zxy_image: document.getElementById('zxy_product_image').value.trim() || 'images/OIP-C.webp',
+    zxy_image: document.getElementById('zxy_product_image').value.trim() || 'images/zxy_p1.jpg',
     zxy_desc: document.getElementById('zxy_product_desc').value.trim()
   };
   if (!zxy_body.zxy_name) return zxy_toast('请填写商品名称', 'error');

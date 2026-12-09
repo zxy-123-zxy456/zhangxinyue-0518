@@ -204,3 +204,61 @@ INSERT INTO zxy_product (zxy_id, zxy_name, zxy_price, zxy_origin_price, zxy_stoc
 (16, '宿舍上铺床边收纳挂架免打孔', 19.90, 39.90, 600, 1000, 7, 'images/OIP-C.webp', '免打孔床边收纳挂架，上铺下铺通用，承重稳固不伤床架。', 1);
 ```
 
+---
+
+## 2026-12-08 商品图片与商品内容一一对应
+
+> 全部商品改用与内容匹配的本地实拍图 `frontend/images/zxy_p1.jpg ~ zxy_p16.jpg`，替换原统一的占位图。
+
+```sql
+UPDATE zxy_product SET zxy_image = 'images/zxy_p1.jpg'  WHERE zxy_id = 1;
+UPDATE zxy_product SET zxy_image = 'images/zxy_p2.jpg'  WHERE zxy_id = 2;
+UPDATE zxy_product SET zxy_image = 'images/zxy_p3.jpg'  WHERE zxy_id = 3;
+UPDATE zxy_product SET zxy_image = 'images/zxy_p4.jpg'  WHERE zxy_id = 4;
+UPDATE zxy_product SET zxy_image = 'images/zxy_p5.jpg'  WHERE zxy_id = 5;
+UPDATE zxy_product SET zxy_image = 'images/zxy_p6.jpg'  WHERE zxy_id = 6;
+UPDATE zxy_product SET zxy_image = 'images/zxy_p7.jpg'  WHERE zxy_id = 7;
+UPDATE zxy_product SET zxy_image = 'images/zxy_p8.jpg'  WHERE zxy_id = 8;
+UPDATE zxy_product SET zxy_image = 'images/zxy_p9.jpg'  WHERE zxy_id = 9;
+UPDATE zxy_product SET zxy_image = 'images/zxy_p10.jpg' WHERE zxy_id = 10;
+UPDATE zxy_product SET zxy_image = 'images/zxy_p11.jpg' WHERE zxy_id = 11;
+UPDATE zxy_product SET zxy_image = 'images/zxy_p12.jpg' WHERE zxy_id = 12;
+UPDATE zxy_product SET zxy_image = 'images/zxy_p13.jpg' WHERE zxy_id = 13;
+UPDATE zxy_product SET zxy_image = 'images/zxy_p14.jpg' WHERE zxy_id = 14;
+UPDATE zxy_product SET zxy_image = 'images/zxy_p15.jpg' WHERE zxy_id = 15;
+UPDATE zxy_product SET zxy_image = 'images/zxy_p16.jpg' WHERE zxy_id = 16;
+```
+
+---
+
+## 2026-12-08 首页商品扩充（新增 8 件：17~24）
+
+```sql
+INSERT INTO zxy_product (zxy_id, zxy_name, zxy_price, zxy_origin_price, zxy_stock, zxy_sales, zxy_category_id, zxy_image, zxy_desc, zxy_status) VALUES
+(17, '无线磁吸充电宝 10000mAh', 129.00, 199.00, 400, 900, 1, 'images/zxy_p17.jpg', '磁吸无线快充，10000mAh 大容量，轻薄便携可上飞机。', 1),
+(18, '情侣陶瓷马克杯 带盖勺', 39.90, 69.90, 350, 1600, 7, 'images/zxy_p18.jpg', '一对情侣马克杯，配木盖与陶瓷勺，送人自用都合适。', 1),
+(19, '加绒加厚连帽卫衣 男女同款', 129.00, 199.00, 280, 2100, 3, 'images/zxy_p19.jpg', '加绒加厚面料，宽松落肩版型，秋冬保暖百搭。', 1),
+(20, '白茶香薰蜡烛礼盒', 69.00, 99.00, 200, 700, 7, 'images/zxy_p20.jpg', '白茶香调，天然植物蜡，礼盒装含干花装饰。', 1),
+(21, '智能运动手表 心率监测', 299.00, 499.00, 150, 480, 1, 'images/zxy_p21.jpg', '全天候心率与血氧监测，支持多种运动模式与消息提醒。', 1),
+(22, '折叠收纳箱 布艺 3个装', 45.90, 79.90, 500, 1900, 7, 'images/zxy_p22.jpg', '可折叠布艺收纳箱，带盖防尘，衣柜床底都能放。', 1),
+(23, '家用空气炸锅 4.5L', 239.00, 359.00, 180, 760, 7, 'images/zxy_p23.jpg', '4.5L 大容量，触控面板，少油健康炸物一锅搞定。', 1),
+(24, '厚底增高老爹鞋 女款', 159.00, 259.00, 260, 1100, 3, 'images/zxy_p24.jpg', '厚底增高显腿长，软弹鞋底，复古百搭老爹鞋。', 1);
+```
+
+---
+
+## 2026-12-09 新增：蓝牙耳机搜索结果商品（25~30）
+
+```sql
+INSERT INTO zxy_product (zxy_id, zxy_name, zxy_price, zxy_origin_price, zxy_stock, zxy_sales, zxy_category_id, zxy_image, zxy_desc, zxy_status) VALUES
+(25, '联想投资异能者蓝牙耳机 半入耳式新款', 49.00, 99.00, 500, 2000, 1, 'images/zxy_p25.jpg', '蓝牙4.0芯片，高清语音通话，澎湃沉浸式音质，支持专属APP调音。', 1),
+(26, '全新Air8降噪版蓝牙耳机 ANC主动降噪', 46.62, 99.00, 400, 50000, 1, 'images/zxy_p26.jpg', 'ANC主动降噪，入耳式高保真立体声，全功能还原，顺丰包邮。', 1),
+(27, '千元降噪Air4代 蓝牙耳机 入耳式', 45.33, 129.00, 300, 100000, 1, 'images/zxy_p27.jpg', '千元音质降噪，125dB 深度降噪，2026 新款全功能。', 1),
+(28, '蓝牙耳机小米2025新款真无线入耳式游戏', 20.97, 59.00, 800, 300000, 1, 'images/zxy_p28.jpg', '低延迟游戏模式，超清通话，超长续航，舒适半入耳。', 1),
+(29, '联想蓝牙耳机 ANC智能消噪 全景环绕', 43.91, 99.00, 450, 100000, 1, 'images/zxy_p29.jpg', '智能消噪，全景环绕声，舒适佩戴，超长续航。', 1),
+(30, 'ThinkPlus W302t 顶配入耳式蓝牙耳机', 53.50, 129.00, 350, 50000, 1, 'images/zxy_p30.jpg', '顶配入耳式设计，澎湃音质，主动降噪，超长续航。', 1);
+```
+
+
+
+

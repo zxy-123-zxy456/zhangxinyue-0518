@@ -82,7 +82,7 @@
     zxy_aiPanel.classList.add('zxy_show');
     document.body.style.overflow = 'hidden';
     setTimeout(function () {
-      zxy_aiBody.scrollTop = zxy_aiBody.scrollHeight;
+      zxy_aiBody.scrollTop = 0;
     }, 320);
   }
 
@@ -135,6 +135,7 @@
     if (!zxy_text) return;
     zxy_addBubble('user', zxy_text);
     zxy_aiInput.value = '';
+    zxy_aiForm.classList.remove('zxy_has_text');
     zxy_aiSend.disabled = true;
     zxy_aiInput.disabled = true;
     const zxy_typing = zxy_addBubble('ai', '淘淘正在挑选…');
@@ -174,6 +175,11 @@
     zxy_aiForm.addEventListener('submit', function (zxy_event) {
       zxy_event.preventDefault();
       zxy_ask(zxy_aiInput.value);
+    });
+
+    // 输入有内容时把“+”切换为橙色发送箭头
+    zxy_aiInput.addEventListener('input', function () {
+      zxy_aiForm.classList.toggle('zxy_has_text', zxy_aiInput.value.trim() !== '');
     });
 
     document.querySelectorAll('[data-zxy-ask]').forEach(function (zxy_btn) {
