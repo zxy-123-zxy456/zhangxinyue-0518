@@ -15,6 +15,15 @@
 </head>
 <body class="zxy_ls_page" data-zxy-page="list">
 
+  <!-- 关键词搜索栏：输入 + 回车（或点搜索）按关键词过滤列表 -->
+  <div class="zxy_ls_searchbar">
+    <label class="zxy_ls_searchbox" for="zxy_ls_search_input">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input id="zxy_ls_search_input" type="search" placeholder="搜索宝贝，如 蓝牙耳机" autocomplete="off">
+    </label>
+    <button class="zxy_ls_searchbtn" type="button" id="zxy_ls_search_btn">搜索</button>
+  </div>
+
   <!-- 页头：筛选条 -->
   <header class="zxy_ls_head">
     <div class="zxy_ls_chips" id="zxy_ls_chips">

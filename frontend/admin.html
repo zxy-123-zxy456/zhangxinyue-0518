@@ -22,6 +22,9 @@
       <button class="zxy_admin_menu_item" type="button" data-zxy-panel="products">
         <i class="zxy_icon zxy_icon-tushu"></i> 商品管理
       </button>
+      <button class="zxy_admin_menu_item" type="button" data-zxy-panel="categories">
+        <i class="zxy_icon zxy_icon-faxian"></i> 分类管理
+      </button>
       <button class="zxy_admin_menu_item" type="button" data-zxy-panel="users">
         <i class="zxy_navicon zxy_navicon-wode"></i> 用户管理
       </button>
@@ -93,6 +96,27 @@
         </div>
       </section>
 
+      <section id="zxy_panel_categories" style="display:none">
+        <div class="zxy_panel">
+          <div class="zxy_panel_toolbar">
+            <div class="zxy_toolbar_left">
+              <input class="zxy_input zxy_admin_search" id="zxy_admin_category_keyword" placeholder="搜索分类名称">
+              <button class="zxy_btn zxy_btn_primary zxy_btn_sm" type="button" id="zxy_admin_category_search">搜索</button>
+            </div>
+            <button class="zxy_btn zxy_btn_primary zxy_btn_sm" type="button" id="zxy_admin_category_add">+ 新增分类</button>
+          </div>
+          <div class="zxy_table_scroll">
+            <table class="zxy_table">
+              <thead>
+                <tr><th>ID</th><th>图标</th><th>分类名称</th><th>排序</th><th>商品数</th><th>操作</th></tr>
+              </thead>
+              <tbody id="zxy_admin_category_rows"></tbody>
+            </table>
+          </div>
+          <div class="zxy_pager zxy_admin_pager" id="zxy_admin_category_pager"></div>
+        </div>
+      </section>
+
       <section id="zxy_panel_users" style="display:none">
         <div class="zxy_panel">
           <div class="zxy_panel_toolbar">
@@ -100,6 +124,7 @@
               <input class="zxy_input zxy_admin_search" id="zxy_admin_user_keyword" placeholder="搜索用户名 / 昵称 / 手机号">
               <button class="zxy_btn zxy_btn_primary zxy_btn_sm" type="button" id="zxy_admin_user_search">搜索</button>
             </div>
+            <button class="zxy_btn zxy_btn_primary zxy_btn_sm" type="button" id="zxy_admin_user_add">+ 新增用户</button>
           </div>
           <div class="zxy_table_scroll">
             <table class="zxy_table">
@@ -190,6 +215,93 @@
         </div>
         <div class="zxy_modal_footer">
           <button class="zxy_btn" type="button" id="zxy_product_cancel">取消</button>
+          <button class="zxy_btn zxy_btn_primary" type="submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="zxy_modal_overlay" id="zxy_category_modal">
+    <div class="zxy_modal">
+      <div class="zxy_modal_head">
+        <h3 id="zxy_category_modal_title">新增分类</h3>
+        <button class="zxy_modal_close" type="button" id="zxy_category_modal_close">×</button>
+      </div>
+      <form id="zxy_category_form">
+        <input type="hidden" id="zxy_category_id">
+        <div class="zxy_modal_grid">
+          <div class="zxy_form_item zxy_full">
+            <label class="zxy_label" for="zxy_category_name">分类名称</label>
+            <input class="zxy_input" id="zxy_category_name" type="text" placeholder="如：手机数码">
+          </div>
+          <div class="zxy_form_item">
+            <label class="zxy_label" for="zxy_category_icon">图标</label>
+            <select class="zxy_select" id="zxy_category_icon">
+              <option value="zxy_icon-shouji">手机数码</option>
+              <option value="zxy_icon-tushu">图书文娱</option>
+              <option value="zxy_icon-kabao">服饰鞋包</option>
+              <option value="zxy_icon-aixin">美妆个护</option>
+              <option value="zxy_icon-dianzan">食品生鲜</option>
+              <option value="zxy_icon-shouye">家居家装</option>
+              <option value="zxy_icon-dianyingpiao">影音娱乐</option>
+              <option value="zxy_icon-gouwuche">购物车</option>
+            </select>
+          </div>
+          <div class="zxy_form_item">
+            <label class="zxy_label" for="zxy_category_sort">排序（越小越靠前）</label>
+            <input class="zxy_input" id="zxy_category_sort" type="number" min="0" placeholder="99">
+          </div>
+        </div>
+        <div class="zxy_modal_footer">
+          <button class="zxy_btn" type="button" id="zxy_category_cancel">取消</button>
+          <button class="zxy_btn zxy_btn_primary" type="submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="zxy_modal_overlay" id="zxy_user_modal">
+    <div class="zxy_modal">
+      <div class="zxy_modal_head">
+        <h3 id="zxy_user_modal_title">新增用户</h3>
+        <button class="zxy_modal_close" type="button" id="zxy_user_modal_close">×</button>
+      </div>
+      <form id="zxy_user_form">
+        <input type="hidden" id="zxy_user_id">
+        <div class="zxy_modal_grid">
+          <div class="zxy_form_item">
+            <label class="zxy_label" for="zxy_user_username">用户名</label>
+            <input class="zxy_input" id="zxy_user_username" type="text" placeholder="至少 3 位">
+          </div>
+          <div class="zxy_form_item">
+            <label class="zxy_label" for="zxy_user_nickname">昵称</label>
+            <input class="zxy_input" id="zxy_user_nickname" type="text" placeholder="选填">
+          </div>
+          <div class="zxy_form_item">
+            <label class="zxy_label" for="zxy_user_phone">手机号</label>
+            <input class="zxy_input" id="zxy_user_phone" type="tel" maxlength="11" placeholder="11 位手机号">
+          </div>
+          <div class="zxy_form_item">
+            <label class="zxy_label" for="zxy_user_password">密码</label>
+            <input class="zxy_input" id="zxy_user_password" type="password" placeholder="至少 6 位；编辑时留空不改">
+          </div>
+          <div class="zxy_form_item">
+            <label class="zxy_label" for="zxy_user_role">角色</label>
+            <select class="zxy_select" id="zxy_user_role">
+              <option value="user">普通用户</option>
+              <option value="admin">管理员</option>
+            </select>
+          </div>
+          <div class="zxy_form_item">
+            <label class="zxy_label" for="zxy_user_status">状态</label>
+            <select class="zxy_select" id="zxy_user_status">
+              <option value="1">正常</option>
+              <option value="0">禁用</option>
+            </select>
+          </div>
+        </div>
+        <div class="zxy_modal_footer">
+          <button class="zxy_btn" type="button" id="zxy_user_cancel">取消</button>
           <button class="zxy_btn zxy_btn_primary" type="submit">保存</button>
         </div>
       </form>

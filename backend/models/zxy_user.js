@@ -75,11 +75,36 @@ async function zxy_remove(zxy_id) {
   await zxy_pool.query('DELETE FROM zxy_user WHERE zxy_id = ?', [zxy_id]);
 }
 
+async function zxy_adminCreate(zxy_data) {
+  const [zxy_result] = await zxy_pool.query(
+    `INSERT INTO zxy_user (zxy_username, zxy_password, zxy_nickname, zxy_phone, zxy_role, zxy_status)
+     VALUES (?, ?, ?, ?, ?, ?)`,
+    [
+      zxy_data.zxy_username,
+      zxy_data.zxy_password,
+      zxy_data.zxy_nickname,
+      zxy_data.zxy_phone,
+      zxy_data.zxy_role,
+      zxy_data.zxy_status
+    ]
+  );
+  return zxy_result.insertId;
+}
+
+async function zxy_adminUpdate(zxy_id, zxy_data) {
+  await zxy_pool.query(
+    'UPDATE zxy_user SET zxy_nickname = ?, zxy_phone = ?, zxy_role = ?, zxy_status = ? WHERE zxy_id = ?',
+    [zxy_data.zxy_nickname, zxy_data.zxy_phone, zxy_data.zxy_role, zxy_data.zxy_status, zxy_id]
+  );
+}
+
 module.exports = {
   zxy_findByUsername,
   zxy_findByPhone,
   zxy_findById,
   zxy_create,
+  zxy_adminCreate,
+  zxy_adminUpdate,
   zxy_updateProfile,
   zxy_updatePassword,
   zxy_list,

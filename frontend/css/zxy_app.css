@@ -2503,7 +2503,7 @@ body[data-zxy-page="cart"] .zxy_footer {
 }
 
 .zxy_ai_body .zxy_ai_msg.zxy_ai_user {
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 
 .zxy_ai_body .zxy_ai_msg.zxy_ai_user .zxy_ai_avatar {
@@ -2528,6 +2528,27 @@ body[data-zxy-page="cart"] .zxy_footer {
 
 .zxy_ai_body .zxy_ai_products {
   padding: 10px 16px 0 40px;
+  scrollbar-width: none;
+}
+
+.zxy_ai_body .zxy_ai_products::-webkit-scrollbar {
+  display: none;
+}
+
+/* 仅最下面一组商品保留左右拖动条 */
+.zxy_ai_body .zxy_ai_products:last-of-type {
+  scrollbar-width: thin;
+  padding-bottom: 6px;
+}
+
+.zxy_ai_body .zxy_ai_products:last-of-type::-webkit-scrollbar {
+  display: block;
+  height: 3px;
+}
+
+.zxy_ai_body .zxy_ai_products:last-of-type::-webkit-scrollbar-thumb {
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .zxy_ai_body .zxy_ai_product {

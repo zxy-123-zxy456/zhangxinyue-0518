@@ -353,3 +353,52 @@ zxy_page=1&zxy_pageSize=8&zxy_keyword=手机&zxy_categoryId=1&zxy_sort=sales
 { "code": 0, "msg": "操作成功", "data": { "zxy_reply": "暂时没有完全一致的款式，这几件同类好物也很合适：\n1. 纯棉宽松圆领短袖T恤，券后 ¥89.0，已售 2402+……", "zxy_products": [ { "zxy_id": 3, "zxy_name": "纯棉宽松圆领短袖T恤", "zxy_price": "89.00" } ], "zxy_source": "local" } }
 ```
 - 修改时间：2026-12-04
+
+---
+
+## 后台分类管理（2026-12-09 新增，均需登录且管理员）
+
+### 分类列表
+- 接口路径：/api/admin/categories
+- HTTP 方法：GET
+- 请求参数：`?zxy_keyword=手机&zxy_page=1&zxy_pageSize=8`（均可选）
+- 响应示例：
+```json
+{ "code": 0, "msg": "success", "data": { "zxy_total": 8, "zxy_page": 1, "zxy_pageSize": 8, "zxy_list": [ { "zxy_id": 1, "zxy_name": "手机数码", "zxy_icon": "zxy_icon-shouji", "zxy_sort": 1, "zxy_product_count": 10 } ] } }
+```
+- 修改时间：2026-12-09
+
+### 新增分类
+- 接口路径：/api/admin/categories
+- HTTP 方法：POST
+- 请求参数：`{ "zxy_name": "测试分类", "zxy_icon": "zxy_icon-shouji", "zxy_sort": 50 }`
+- 响应示例：`{ "code": 0, "msg": "分类已新增", "data": { "zxy_id": 9 } }`
+- 修改时间：2026-12-09
+
+### 编辑分类
+- 接口路径：/api/admin/categories/:zxy_id
+- HTTP 方法：PUT
+- 请求参数：`{ "zxy_name": "测试分类改", "zxy_icon": "zxy_icon-tushu", "zxy_sort": 51 }`
+- 响应示例：`{ "code": 0, "msg": "分类已更新", "data": null }`
+- 修改时间：2026-12-09
+
+### 删除分类
+- 接口路径：/api/admin/categories/:zxy_id
+- HTTP 方法：DELETE
+- 请求参数：无
+- 响应示例：成功 `{ "code": 0, "msg": "分类已删除", "data": null }`；分类下有商品时 `{ "code": 1, "msg": "该分类下还有 10 件商品，请先调整商品分类", "data": null }`
+- 修改时间：2026-12-09
+
+### 新增用户
+- 接口路径：/api/admin/users
+- HTTP 方法：POST
+- 请求参数：`{ "zxy_username": "testuser01", "zxy_password": "123456", "zxy_nickname": "测试用户", "zxy_phone": "13900000001", "zxy_role": "user", "zxy_status": 1 }`
+- 响应示例：`{ "code": 0, "msg": "用户已新增", "data": { "zxy_id": 9 } }`
+- 修改时间：2026-12-09
+
+### 编辑用户
+- 接口路径：/api/admin/users/:zxy_id
+- HTTP 方法：PUT
+- 请求参数：`{ "zxy_nickname": "李四四", "zxy_phone": "13800000003", "zxy_password": "abc123456", "zxy_role": "user", "zxy_status": 1 }`（昵称/手机号/密码可只传其一；密码留空表示不修改；当前登录管理员不可被禁用或降级）
+- 响应示例：`{ "code": 0, "msg": "用户已更新", "data": null }`
+- 修改时间：2026-12-09

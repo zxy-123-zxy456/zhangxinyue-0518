@@ -8,8 +8,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>淘宝首页 - 整体效果</title>
-    <link rel="stylesheet" href="font-2/iconfont.css">
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="frontend/fonts/zxy_iconfont.css">
+    <link rel="stylesheet" href="frontend/css/index.css">
 </head>
 <body>
 
@@ -362,22 +362,22 @@
     </a>
 
     <a class="zhang_nav_item" data-target="bofang" href="frontend/video.html">
-        <i class="iconfont icon-bofang zhang_nav_icon"></i>
+        <i class="zxy_navicon zxy_navicon-bofang zhang_nav_icon"></i>
         <span class="zhang_nav_label">视频</span>
     </a>
 
     <a class="zhang_nav_item" data-target="xiaoxi" href="frontend/messages.html">
-        <i class="iconfont icon-xiaoxi zhang_nav_icon"></i>
+        <i class="zxy_navicon zxy_navicon-xiaoxi zhang_nav_icon"></i>
         <span class="zhang_nav_label">消息</span>
     </a>
 
     <a class="zhang_nav_item" data-target="gouwuche" href="frontend/cart.html">
-        <i class="iconfont icon-gouwuche zhang_nav_icon"></i>
+        <i class="zxy_navicon zxy_navicon-gouwuche zhang_nav_icon"></i>
         <span class="zhang_nav_label">购物车</span>
     </a>
 
     <a class="zhang_nav_item" data-target="wode" href="frontend/profile.html">
-        <i class="iconfont icon-wode zhang_nav_icon"></i>
+        <i class="zxy_navicon zxy_navicon-wode zhang_nav_icon"></i>
         <span class="zhang_nav_label">我的淘宝</span>
     </a>
 
@@ -424,15 +424,14 @@ document.querySelector('.zhang_search-input').addEventListener('keydown', functi
     }
 });
 
-// ---------- 功能图标：进入对应分类列表页 ----------
-var zhangFuncCats = { '天猫超市': 6, '红包签到': 7, '领淘金币': 5, '菜鸟驿站': 8, '全部频道': '' };
+// ---------- 功能图标：仅「全部频道」进入列表页，其余只提示不跳转 ----------
 document.querySelectorAll('.zhang_func-item').forEach(function (item) {
     item.addEventListener('click', function () {
         var name = item.getAttribute('data-name');
         showTip('进入频道：' + name);
-        var cat = zhangFuncCats[name];
+        if (name !== '全部频道') return;
         setTimeout(function () {
-            location.href = 'frontend/list.html' + (cat ? '?zxy_categoryId=' + cat : '');
+            location.href = 'frontend/list.html';
         }, 300);
     });
 });

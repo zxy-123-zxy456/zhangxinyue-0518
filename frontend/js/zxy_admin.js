@@ -6,6 +6,7 @@ var zxy_categoriesCache = [];
 var zxy_statsCache = null;
 var zxy_productState = { zxy_keyword: '', zxy_categoryId: '', zxy_page: 1, zxy_pageSize: 8, zxy_total: 0 };
 var zxy_userState = { zxy_keyword: '', zxy_page: 1, zxy_pageSize: 8, zxy_total: 0 };
+var zxy_categoryState = { zxy_keyword: '', zxy_page: 1, zxy_pageSize: 8, zxy_total: 0 };
 var zxy_orderState = { zxy_keyword: '', zxy_status: '', zxy_page: 1, zxy_pageSize: 8, zxy_total: 0 };
 
 /* ================= Canvas 图表工具 ================= */
@@ -431,6 +432,7 @@ async function zxy_loadUsers() {
             '<td>' + (zxy_on ? '<span class="zxy_badge zxy_badge_on">正常</span>' : '<span class="zxy_badge zxy_badge_off">禁用</span>') + '</td>' +
             '<td>' + String(zxy_u.zxy_created_at).replace('T', ' ').slice(0, 16) + '</td>' +
             '<td><div class="zxy_table_actions">' +
+            '<button class="zxy_btn zxy_btn_sm zxy_btn_ghost" type="button" data-zxy-edituser="' + zxy_u.zxy_id + '" data-zxy-username="' + zxy_escapeHtml(zxy_u.zxy_username) + '" data-zxy-nickname="' + zxy_escapeHtml(zxy_u.zxy_nickname || '') + '" data-zxy-phone="' + zxy_escapeHtml(zxy_u.zxy_phone || '') + '" data-zxy-role="' + zxy_u.zxy_role + '" data-zxy-status="' + zxy_u.zxy_status + '">编辑</button>' +
             '<button class="zxy_btn zxy_btn_sm zxy_btn_ghost" type="button" data-zxy-toggle="' + zxy_u.zxy_id + '" data-zxy-status="' + zxy_u.zxy_status + '" data-zxy-role="' + zxy_u.zxy_role + '">' + (zxy_on ? '禁用' : '启用') + '</button>' +
             '<button class="zxy_btn zxy_btn_sm zxy_btn_danger" type="button" data-zxy-deluser="' + zxy_u.zxy_id + '" data-zxy-name="' + zxy_escapeHtml(zxy_u.zxy_username) + '">删除</button>' +
             '</div></td></tr>'
@@ -444,7 +446,61 @@ async function zxy_loadUsers() {
   }
 }
 
+function zxy_openUserModal(zxy_user) {
+  document.getElementById('zxy_user_modal').classList.add('zxy_show');
+  document.getElementById('zxy_user_modal_title').textContent = zxy_user ? '编辑用户' : '新增用户';
+  document.getElementById('zxy_user_id').value = zxy_user ? zxy_user.zxy_id : '';
+  document.getElementById('zxy_user_username').value = zxy_user ? zxy_user.zxy_username : '';
+  document.getElementById('zxy_user_username').disabled = !!zxy_user;
+  document.getElementById('zxy_user_nickname').value = zxy_user ? zxy_user.zxy_nickname || '' : '';
+  document.getElementById('zxy_user_phone').value = zxy_user ? zxy_user.zxy_phone || '' : '';
+  document.getElementById('zxy_user_password').value = '';
+  document.getElementById('zxy_user_role').value = zxy_user ? zxy_user.zxy_role : 'user';
+  document.getElementById('zxy_user_status').value = zxy_user ? String(zxy_user.zxy_status) : '1';
+}
+
+function zxy_closeUserModal() {
+  document.getElementById('zxy_user_modal').classList.remove('zxy_show');
+}
+
+async function zxy_saveUser(zxy_event) {
+  zxy_event.preventDefault();
+  var zxy_id = document.getElementById('zxy_user_id').value;
+  var zxy_body = {
+    zxy_username: document.getElementById('zxy_user_username').value.trim(),
+    zxy_nickname: document.getElementById('zxy_user_nickname').value.trim(),
+    zxy_phone: document.getElementById('zxy_user_phone').value.trim(),
+    zxy_password: document.getElementById('zxy_user_password').value,
+    zxy_role: document.getElementById('zxy_user_role').value,
+    zxy_status: Number(document.getElementById('zxy_user_status').value)
+  };
+  if (!zxy_id && zxy_body.zxy_username.length < 3) return zxy_toast('用户名至少 3 位', 'error');
+  if (!zxy_id && zxy_body.zxy_password.length < 6) return zxy_toast('密码至少 6 位', 'error');
+  if (zxy_body.zxy_phone && !/^1\d{10}$/.test(zxy_body.zxy_phone)) return zxy_toast('手机号格式不正确', 'error');
+
+  try {
+    if (zxy_id) {
+      await zxy_request('/admin/users/' + zxy_id, { zxy_method: 'PUT', zxy_body: zxy_body });
+      zxy_toast('用户已更新', 'success');
+    } else {
+      await zxy_request('/admin/users', { zxy_method: 'POST', zxy_body: zxy_body });
+      zxy_toast('用户已新增', 'success');
+    }
+    zxy_closeUserModal();
+    zxy_loadUsers();
+  } catch (zxy_err) {
+    zxy_toast(zxy_err.message, 'error');
+  }
+}
+
 function zxy_bindUserEvents() {
+  document.getElementById('zxy_admin_user_add').addEventListener('click', function () {
+    zxy_openUserModal(null);
+  });
+  document.getElementById('zxy_user_cancel').addEventListener('click', zxy_closeUserModal);
+  document.getElementById('zxy_user_modal_close').addEventListener('click', zxy_closeUserModal);
+  document.getElementById('zxy_user_form').addEventListener('submit', zxy_saveUser);
+
   document.getElementById('zxy_admin_user_search').addEventListener('click', function () {
     zxy_userState.zxy_keyword = document.getElementById('zxy_admin_user_keyword').value.trim();
     zxy_userState.zxy_page = 1;
@@ -452,6 +508,18 @@ function zxy_bindUserEvents() {
   });
 
   document.getElementById('zxy_admin_user_rows').addEventListener('click', async function (zxy_e) {
+    var zxy_editBtn = zxy_e.target.closest('[data-zxy-edituser]');
+    if (zxy_editBtn) {
+      zxy_openUserModal({
+        zxy_id: zxy_editBtn.dataset.zxyEdituser,
+        zxy_username: zxy_editBtn.dataset.zxyUsername,
+        zxy_nickname: zxy_editBtn.dataset.zxyNickname,
+        zxy_phone: zxy_editBtn.dataset.zxyPhone,
+        zxy_role: zxy_editBtn.dataset.zxyRole,
+        zxy_status: Number(zxy_editBtn.dataset.zxyStatus)
+      });
+      return;
+    }
     var zxy_toggle = zxy_e.target.closest('[data-zxy-toggle]');
     if (zxy_toggle) {
       var zxy_next = Number(zxy_toggle.dataset.zxyStatus) === 1 ? 0 : 1;
@@ -566,16 +634,141 @@ function zxy_bindOrderEvents() {
   });
 }
 
+/* ================= 分类管理 ================= */
+async function zxy_refreshCategoryCache() {
+  try {
+    var zxy_data = await zxy_request('/categories');
+    zxy_categoriesCache = zxy_data.zxy_list || [];
+    zxy_fillCategorySelects();
+  } catch (zxy_err) {
+    console.error('[分类缓存刷新失败]', zxy_err);
+  }
+}
+
+async function zxy_loadCategories() {
+  var zxy_tbody = document.getElementById('zxy_admin_category_rows');
+  zxy_tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#98a2b3">加载中…</td></tr>';
+  try {
+    var zxy_data = await zxy_request(
+      '/admin/categories' +
+        zxy_query({
+          zxy_keyword: zxy_categoryState.zxy_keyword,
+          zxy_page: zxy_categoryState.zxy_page,
+          zxy_pageSize: zxy_categoryState.zxy_pageSize
+        })
+    );
+    zxy_categoryState.zxy_total = zxy_data.zxy_total;
+    zxy_tbody.innerHTML =
+      zxy_data.zxy_list
+        .map(function (zxy_c) {
+          return (
+            '<tr><td>' + zxy_c.zxy_id + '</td>' +
+            '<td><i class="zxy_icon ' + zxy_escapeHtml(zxy_c.zxy_icon || 'zxy_icon-tushu') + '"></i></td>' +
+            '<td class="zxy_table_name">' + zxy_escapeHtml(zxy_c.zxy_name) + '</td>' +
+            '<td>' + zxy_c.zxy_sort + '</td>' +
+            '<td>' + zxy_c.zxy_product_count + '</td>' +
+            '<td><div class="zxy_table_actions">' +
+            '<button class="zxy_btn zxy_btn_sm zxy_btn_ghost" type="button" data-zxy-editcat="' + zxy_c.zxy_id + '" data-zxy-name="' + zxy_escapeHtml(zxy_c.zxy_name) + '" data-zxy-icon="' + zxy_escapeHtml(zxy_c.zxy_icon || 'zxy_icon-tushu') + '" data-zxy-sort="' + zxy_c.zxy_sort + '">编辑</button>' +
+            '<button class="zxy_btn zxy_btn_sm zxy_btn_danger" type="button" data-zxy-delcat="' + zxy_c.zxy_id + '" data-zxy-name="' + zxy_escapeHtml(zxy_c.zxy_name) + '">删除</button>' +
+            '</div></td></tr>'
+          );
+        })
+        .join('') || '<tr><td colspan="6" style="text-align:center;color:#98a2b3">暂无分类</td></tr>';
+    zxy_renderPager('zxy_admin_category_pager', zxy_categoryState, zxy_loadCategories);
+  } catch (zxy_err) {
+    console.error('[分类管理加载失败]', zxy_err);
+    zxy_tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#d64545">' + zxy_escapeHtml(zxy_err.message) + '</td></tr>';
+  }
+}
+
+function zxy_openCategoryModal(zxy_category) {
+  document.getElementById('zxy_category_modal').classList.add('zxy_show');
+  document.getElementById('zxy_category_modal_title').textContent = zxy_category ? '编辑分类' : '新增分类';
+  document.getElementById('zxy_category_id').value = zxy_category ? zxy_category.zxy_id : '';
+  document.getElementById('zxy_category_name').value = zxy_category ? zxy_category.zxy_name : '';
+  document.getElementById('zxy_category_icon').value = zxy_category ? zxy_category.zxy_icon : 'zxy_icon-tushu';
+  document.getElementById('zxy_category_sort').value = zxy_category ? zxy_category.zxy_sort : '';
+}
+
+function zxy_closeCategoryModal() {
+  document.getElementById('zxy_category_modal').classList.remove('zxy_show');
+}
+
+async function zxy_saveCategory(zxy_event) {
+  zxy_event.preventDefault();
+  var zxy_id = document.getElementById('zxy_category_id').value;
+  var zxy_body = {
+    zxy_name: document.getElementById('zxy_category_name').value.trim(),
+    zxy_icon: document.getElementById('zxy_category_icon').value,
+    zxy_sort: Number(document.getElementById('zxy_category_sort').value) || 99
+  };
+  if (!zxy_body.zxy_name) return zxy_toast('请填写分类名称', 'error');
+  try {
+    if (zxy_id) {
+      await zxy_request('/admin/categories/' + zxy_id, { zxy_method: 'PUT', zxy_body: zxy_body });
+      zxy_toast('分类已更新', 'success');
+    } else {
+      await zxy_request('/admin/categories', { zxy_method: 'POST', zxy_body: zxy_body });
+      zxy_toast('分类已新增', 'success');
+    }
+    zxy_closeCategoryModal();
+    await zxy_refreshCategoryCache();
+    zxy_loadCategories();
+  } catch (zxy_err) {
+    zxy_toast(zxy_err.message, 'error');
+  }
+}
+
+function zxy_bindCategoryEvents() {
+  document.getElementById('zxy_admin_category_search').addEventListener('click', function () {
+    zxy_categoryState.zxy_keyword = document.getElementById('zxy_admin_category_keyword').value.trim();
+    zxy_categoryState.zxy_page = 1;
+    zxy_loadCategories();
+  });
+  document.getElementById('zxy_admin_category_add').addEventListener('click', function () {
+    zxy_openCategoryModal(null);
+  });
+  document.getElementById('zxy_category_cancel').addEventListener('click', zxy_closeCategoryModal);
+  document.getElementById('zxy_category_modal_close').addEventListener('click', zxy_closeCategoryModal);
+  document.getElementById('zxy_category_form').addEventListener('submit', zxy_saveCategory);
+
+  document.getElementById('zxy_admin_category_rows').addEventListener('click', async function (zxy_e) {
+    var zxy_editBtn = zxy_e.target.closest('[data-zxy-editcat]');
+    if (zxy_editBtn) {
+      zxy_openCategoryModal({
+        zxy_id: zxy_editBtn.dataset.zxyEditcat,
+        zxy_name: zxy_editBtn.dataset.zxyName,
+        zxy_icon: zxy_editBtn.dataset.zxyIcon,
+        zxy_sort: zxy_editBtn.dataset.zxySort
+      });
+      return;
+    }
+    var zxy_delBtn = zxy_e.target.closest('[data-zxy-delcat]');
+    if (zxy_delBtn) {
+      if (!confirm('确定删除分类「' + zxy_delBtn.dataset.zxyName + '」吗？')) return;
+      try {
+        await zxy_request('/admin/categories/' + zxy_delBtn.dataset.zxyDelcat, { zxy_method: 'DELETE' });
+        zxy_toast('分类已删除', 'success');
+        await zxy_refreshCategoryCache();
+        zxy_loadCategories();
+      } catch (zxy_err) {
+        zxy_toast(zxy_err.message, 'error');
+      }
+    }
+  });
+}
+
 /* ================= 面板切换 ================= */
 var zxy_panelTitles = {
   dashboard: '数据仪表盘',
   products: '商品管理',
+  categories: '分类管理',
   users: '用户管理',
   orders: '订单管理'
 };
 
 function zxy_switchPanel(zxy_name) {
-  ['dashboard', 'products', 'users', 'orders'].forEach(function (zxy_key) {
+  ['dashboard', 'products', 'categories', 'users', 'orders'].forEach(function (zxy_key) {
     document.getElementById('zxy_panel_' + zxy_key).style.display = zxy_key === zxy_name ? 'block' : 'none';
   });
   document.querySelectorAll('.zxy_admin_menu_item').forEach(function (zxy_btn) {
@@ -585,6 +778,7 @@ function zxy_switchPanel(zxy_name) {
 
   if (zxy_name === 'dashboard') zxy_loadDashboard();
   if (zxy_name === 'products') zxy_loadProducts();
+  if (zxy_name === 'categories') zxy_loadCategories();
   if (zxy_name === 'users') zxy_loadUsers();
   if (zxy_name === 'orders') zxy_loadOrders();
 }
@@ -635,6 +829,7 @@ document.addEventListener('DOMContentLoaded', async function () {
   });
 
   zxy_bindProductEvents();
+  zxy_bindCategoryEvents();
   zxy_bindUserEvents();
   zxy_bindOrderEvents();
 

@@ -157,7 +157,32 @@
     });
   }
 
+  /* ---------- 关键词搜索过滤 ---------- */
+  function zxy_initSearch() {
+    const zxy_input = document.getElementById('zxy_ls_search_input');
+    const zxy_btn = document.getElementById('zxy_ls_search_btn');
+    if (!zxy_input || !zxy_btn) return;
+
+    zxy_input.value = zxy_state.zxy_keyword;
+
+    function zxy_doSearch() {
+      zxy_state.zxy_keyword = zxy_input.value.trim();
+      zxy_state.zxy_page = 1;
+      console.log('[列表搜索] 关键词：' + (zxy_state.zxy_keyword || '（空，显示全部）'));
+      zxy_load();
+    }
+
+    zxy_input.addEventListener('keydown', function (zxy_event) {
+      if (zxy_event.key === 'Enter') {
+        zxy_event.preventDefault();
+        zxy_doSearch();
+      }
+    });
+    zxy_btn.addEventListener('click', zxy_doSearch);
+  }
+
   zxy_initChips();
+  zxy_initSearch();
   zxy_initCountdown();
   zxy_initMisc();
   zxy_load();

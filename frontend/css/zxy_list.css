@@ -18,6 +18,58 @@ body.zxy_ls_page {
   line-height: 1.4;
 }
 
+/* ================= 关键词搜索栏 ================= */
+.zxy_ls_searchbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 4px;
+  background: #fff;
+}
+
+.zxy_ls_searchbox {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 17px;
+  background: #f4f4f4;
+  color: #9a9a9a;
+}
+
+.zxy_ls_searchbox svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.zxy_ls_searchbox input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #222;
+  font-size: 13px;
+  outline: none;
+}
+
+.zxy_ls_searchbox input::placeholder { color: #a6a6a6; }
+
+.zxy_ls_searchbtn {
+  flex: none;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 17px;
+  background: #ff3b1f;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
 /* ================= 页头筛选条 ================= */
 .zxy_ls_head {
   position: sticky;
