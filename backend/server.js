@@ -20,12 +20,9 @@ const zxy_root = path.join(__dirname, '..');
 zxy_app.use(express.static(zxy_frontend));
 zxy_app.use('/frontend', express.static(zxy_frontend));
 
-// 首页使用项目根目录的 index.html，并托管其本地样式、图片与图标字体
+// 首页使用项目根目录的 index.html
 zxy_app.get('/', (req, res) => res.sendFile(path.join(zxy_root, 'index.html')));
 zxy_app.get('/index.html', (req, res) => res.sendFile(path.join(zxy_root, 'index.html')));
-zxy_app.get('/index.css', (req, res) => res.sendFile(path.join(zxy_root, 'index.css')));
-zxy_app.use('/image', express.static(path.join(zxy_root, 'image')));
-zxy_app.use('/font-2', express.static(path.join(zxy_root, 'font-2')));
 
 // 接口统一挂载在 /api 前缀下
 zxy_app.use('/api', require('./routes/zxy_index'));

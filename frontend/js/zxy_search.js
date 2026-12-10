@@ -29,7 +29,6 @@
   var ZXY_ADS = {
     25: {
       brand: '异能者 联想投资', corner: '', title: '专属APP 个性随心',
-      sub: '蓝牙5.0芯片 | 高清语音通话 | 澎湃沉浸式音质',
       bar: '游戏模式 · 个性调音 · 自定义触控', flag: '',
       tag: '双12', priceNote: '券后价', salesText: '100+人看过',
       shop: '音灵雅影音专营店', note: '月涨粉1万 深圳华强北',
@@ -37,7 +36,6 @@
     },
     26: {
       brand: '官方正品', corner: '2026顶配新款', title: '新降噪八代',
-      sub: 'ANC主动降噪 | 入耳式 | 高清通话',
       bar: '全功能还原 | 顺丰包邮', flag: '赠运费险',
       tag: '天猫', priceNote: '补贴价', salesText: '5万+人付款',
       shop: '数码严选专营店', note: '月涨粉2万 广东东莞',
@@ -45,7 +43,6 @@
     },
     27: {
       brand: '品牌自营', corner: '双12大促', title: '千元降噪Air4代',
-      sub: '125dB顶配主动降噪 | 90天免费试用',
       bar: '2026新款全功能 | 顺丰送货上门', flag: '全国补贴',
       tag: '双12', priceNote: '券后价', salesText: '10万+人付款',
       shop: '千元音频旗舰店', note: '月涨粉2千 华强北正品',
@@ -53,7 +50,6 @@
     },
     28: {
       brand: '国货严选', corner: '2026新款', title: '一年只充1次',
-      sub: '舒适零压 | 沉浸音质 | 蓝牙5.4',
       bar: '舒适半入耳 | 超长续航', flag: '',
       tag: '天猫', priceNote: '券后价', salesText: '全网30万+人付款',
       shop: '国货数码旗舰店', note: '月涨粉50万 国货严选',
@@ -61,7 +57,6 @@
     },
     29: {
       brand: 'Lenovo 联想', corner: '国货严选', title: '小贵!但特好听',
-      sub: '高清音质 | 舒适佩戴 | 58h续航',
       bar: '千元音质 · 主动降噪 · 超长续航', flag: '',
       tag: '天猫', priceNote: '券后价', salesText: '全网10万+人付款',
       shop: '联想音频专营店', note: '月涨粉50万 国货严选',
@@ -69,7 +64,6 @@
     },
     30: {
       brand: 'Lenovo thinkplus', corner: '国货严选', title: '联想官方正品',
-      sub: '360环绕音效 | LED智能电量 | 24H续航',
       bar: '澎湃音质 · 主动降噪 · 超长续航', flag: '国家补贴',
       tag: '双12', priceNote: '券后价', salesText: '5万+人付款',
       shop: 'ThinkPlus官方旗舰店', note: '月涨粉50万 国货严选',
@@ -77,7 +71,6 @@
     },
     9: {
       brand: '旗舰降噪', corner: '', title: '智能降噪耳机',
-      sub: '自适应降噪 | 通透模式 | 长续航',
       bar: '限时直降 | 顺丰包邮', flag: '',
       tag: '天猫', priceNote: '券后价', salesText: '2000+人付款',
       shop: '智能音频旗舰店', note: '月涨粉8千 深圳南山',
@@ -87,7 +80,6 @@
 
   var ZXY_AD_DEFAULT = {
     brand: '热卖好物', corner: '', title: '蓝牙耳机',
-    sub: '高音质 | 低延迟 | 长续航',
     bar: '顺丰包邮 | 限时直降', flag: '',
     tag: '天猫', priceNote: '券后价', salesText: '',
     shop: '淘宝优选店', note: '月涨粉1万 品质好店',
@@ -141,7 +133,6 @@
             (zxy_ad.brand ? '<span class="zxy_srch_adbrand">' + zxy_escapeHtml(zxy_ad.brand) + '</span>' : '') +
             (zxy_ad.corner ? '<span class="zxy_srch_adcorner">' + zxy_escapeHtml(zxy_ad.corner) + '</span>' : '') +
             '<span class="zxy_srch_adtit">' + zxy_escapeHtml(zxy_ad.title) + '</span>' +
-            '<span class="zxy_srch_adsub">' + zxy_escapeHtml(zxy_ad.sub) + '</span>' +
             (zxy_ad.flag ? '<span class="zxy_srch_adflag">' + zxy_escapeHtml(zxy_ad.flag) + '</span>' : '') +
             '<span class="zxy_srch_adbar">' + zxy_escapeHtml(zxy_ad.bar) + '</span>' +
           '</div>' +
