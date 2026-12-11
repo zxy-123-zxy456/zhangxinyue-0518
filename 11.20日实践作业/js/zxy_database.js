@@ -15,7 +15,7 @@
   var zxy_resultTitle = document.getElementById('zxy_result_title');
   var zxy_resultDetail = document.getElementById('zxy_result_detail');
 
-  var zxy_apiBase = /^https?:$/.test(window.location.protocol) ? window.location.origin : 'http://localhost:8518';
+  var zxy_apiBase = 'http://localhost:8518';
   var zxy_apiUrl = zxy_apiBase + '/api/db-test';
 
   function zxy_showResult(zxy_isSuccess, zxy_title, zxy_detail) {

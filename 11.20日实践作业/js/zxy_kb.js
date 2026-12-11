@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var zxy_apiBase = /^https?:$/.test(window.location.protocol) ? window.location.origin : 'http://localhost:8518';
+  var zxy_apiBase = 'http://localhost:8518';
 
   var zxy_kbSelect = document.getElementById('zxy_kb_select');
   var zxy_createForm = document.getElementById('zxy_create_form');
