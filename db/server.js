@@ -90,16 +90,9 @@ const zxy_server = http.createServer((req, res) => {
   let zxy_path = decodeURIComponent(req.url.split('?')[0]);
   if (zxy_path === '/') zxy_path = '/poems-0518-zxy.html'; // 默认页
 
-  // zxy_ 兄弟目录「网页代码」白名单映射：该目录在项目根之外，单独指定基准目录
-  let zxy_base = zxy_ROOT;
-  if (zxy_path.indexOf('/网页代码/') === 0) {
-    zxy_base = path.resolve(zxy_ROOT, '..', '网页代码');
-    zxy_path = zxy_path.slice('/网页代码'.length);
-  }
-
   // zxy_ 防止路径穿越
-  const zxy_file = path.normalize(path.join(zxy_base, zxy_path));
-  if (!zxy_file.startsWith(zxy_base)) {
+  const zxy_file = path.normalize(path.join(zxy_ROOT, zxy_path));
+  if (!zxy_file.startsWith(zxy_ROOT)) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('403 Forbidden');
     return;
