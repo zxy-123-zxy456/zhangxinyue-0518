@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+ 姓名：【张欣悦】 | 学号：【24002120518】 |
+ 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+ 页面：数据库连接测试
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据库连接测试 | 星屿作品集</title>
+  <link rel="stylesheet" href="css/zxy_database.css" />
+</head>
+<body class="zxy_body">
+  <div class="zxy_glow zxy_glow--cyan"></div>
+  <div class="zxy_glow zxy_glow--violet"></div>
+
+  <main class="zxy_page">
+    <a class="zxy_back" href="index.html">← 返回首页</a>
+
+    <header class="zxy_header">
+      <span class="zxy_logo">DB</span>
+      <div class="zxy_header_text">
+        <h1 class="zxy_title">数据库连接测试</h1>
+        <p class="zxy_subtitle">输入 MySQL 账号密码，验证后端 /api/db-test 接口连通性</p>
+      </div>
+    </header>
+
+    <section class="zxy_panel">
+      <form class="zxy_form" id="zxy_db_form" autocomplete="off">
+        <div class="zxy_field">
+          <label class="zxy_label" for="zxy_username">用户名</label>
+          <input class="zxy_input" type="text" id="zxy_username" name="username" value="root" placeholder="请输入 MySQL 用户名" />
+        </div>
+
+        <div class="zxy_field">
+          <label class="zxy_label" for="zxy_password">密码</label>
+          <input class="zxy_input" type="password" id="zxy_password" name="password" value="root" placeholder="请输入 MySQL 密码" />
+        </div>
+
+        <button class="zxy_button" type="submit" id="zxy_submit">测试连接</button>
+      </form>
+
+      <div class="zxy_result" id="zxy_result" hidden>
+        <p class="zxy_result_title" id="zxy_result_title"></p>
+        <p class="zxy_result_detail" id="zxy_result_detail"></p>
+      </div>
+
+      <p class="zxy_note">连接地址与数据库名由后端 backend/.env 读取，账号密码不会被保存。</p>
+    </section>
+
+    <footer class="zxy_footer">
+      <span>张欣悦 · 24002120518</span>
+      <span class="zxy_footer_dot">·</span>
+      <span>原生 HTML / CSS / JavaScript</span>
+    </footer>
+  </main>
+
+  <script src="js/zxy_database.js"></script>
+</body>
+</html>

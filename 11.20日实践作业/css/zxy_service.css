@@ -1,0 +1,119 @@
+/*
+ * 姓名：【张欣悦】 | 学号：【24002120518】 |
+ * 时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+ * 页面：在线客服样式（在 zxy_ai_chat.css 基础上覆盖）
+ */
+
+.zxy_logo--service {
+  font-size: 10px;
+  letter-spacing: 0.2px;
+  background: linear-gradient(135deg, #7ef2c3, #56e1e9);
+  box-shadow: 0 12px 28px rgba(126, 242, 195, 0.22);
+}
+
+/* 在线状态 */
+.zxy_status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  flex: none;
+  padding: 6px 13px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #9df5cf;
+  border: 1px solid rgba(126, 242, 195, 0.34);
+  border-radius: 999px;
+  background: rgba(126, 242, 195, 0.08);
+}
+
+.zxy_status_dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #55e6a5;
+  box-shadow: 0 0 0 0 rgba(85, 230, 165, 0.6);
+  animation: zxy_pulse 2s ease-out infinite;
+}
+
+/* 服务公告 */
+.zxy_notice {
+  padding: 10px 14px;
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.5px;
+  color: #b9e9d7;
+  border: 1px dashed rgba(126, 242, 195, 0.28);
+  border-radius: 12px;
+  background: rgba(85, 230, 165, 0.06);
+}
+
+.zxy_notice + .zxy_messages {
+  margin-top: 14px;
+}
+
+/* 快捷问题 */
+.zxy_quick {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.zxy_quick_btn {
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 12.5px;
+  letter-spacing: 0.4px;
+  color: #cfe2ff;
+  border: 1px solid rgba(140, 168, 255, 0.26);
+  border-radius: 999px;
+  cursor: pointer;
+  background: rgba(20, 29, 52, 0.7);
+  transition: color 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.zxy_quick_btn:hover:not(:disabled) {
+  color: #071018;
+  border-color: transparent;
+  background: linear-gradient(135deg, #7ef2c3, #56e1e9);
+}
+
+.zxy_quick_btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@keyframes zxy_pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(85, 230, 165, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(85, 230, 165, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(85, 230, 165, 0);
+  }
+}
+
+@media (max-width: 560px) {
+  .zxy_header {
+    flex-wrap: wrap;
+  }
+
+  .zxy_status {
+    margin-left: 0;
+    order: 3;
+  }
+
+  .zxy_quick_btn {
+    flex: 1 1 100%;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zxy_status_dot {
+    animation: none;
+  }
+}

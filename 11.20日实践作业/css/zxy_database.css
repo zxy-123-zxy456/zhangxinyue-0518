@@ -1,0 +1,310 @@
+/*
+ * 姓名：【张欣悦】 | 学号：【24002120518】 |
+ * 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+ * 页面：数据库连接测试样式
+ */
+
+:root {
+  --zxy_bg: #060910;
+  --zxy_bg_soft: #0b1120;
+  --zxy_line: rgba(140, 168, 255, 0.16);
+  --zxy_line_strong: rgba(150, 180, 255, 0.34);
+  --zxy_text: #e9efff;
+  --zxy_text_soft: #97a5c4;
+  --zxy_cyan: #56e1e9;
+  --zxy_violet: #8b7bf7;
+  --zxy_panel: rgba(17, 25, 45, 0.66);
+  --zxy_success: #55e6a5;
+  --zxy_error: #ff7b8a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.zxy_body {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 560px at 12% -8%, rgba(86, 225, 233, 0.12), transparent 60%),
+    radial-gradient(960px 600px at 92% 8%, rgba(139, 123, 247, 0.16), transparent 62%),
+    linear-gradient(180deg, var(--zxy_bg) 0%, var(--zxy_bg_soft) 58%, #05080f 100%);
+  color: var(--zxy_text);
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.zxy_glow {
+  position: fixed;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.zxy_glow--cyan {
+  width: 400px;
+  height: 400px;
+  top: -130px;
+  left: -110px;
+  background: radial-gradient(circle, rgba(86, 225, 233, 0.36), transparent 70%);
+}
+
+.zxy_glow--violet {
+  width: 480px;
+  height: 480px;
+  right: -170px;
+  bottom: -200px;
+  background: radial-gradient(circle, rgba(139, 123, 247, 0.38), transparent 70%);
+}
+
+.zxy_page {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 46px 24px 44px;
+}
+
+.zxy_back {
+  display: inline-block;
+  margin-bottom: 30px;
+  font-size: 13.5px;
+  letter-spacing: 1px;
+  color: var(--zxy_text_soft);
+  text-decoration: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.zxy_back:hover {
+  color: var(--zxy_cyan);
+  transform: translateX(-3px);
+}
+
+.zxy_header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  animation: zxy_rise 0.6s ease both;
+}
+
+.zxy_logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #071018;
+  background: linear-gradient(135deg, var(--zxy_cyan), var(--zxy_violet));
+  box-shadow: 0 12px 28px rgba(86, 225, 233, 0.26);
+}
+
+.zxy_title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.zxy_subtitle {
+  margin-top: 8px;
+  font-size: 13px;
+  letter-spacing: 0.8px;
+  color: var(--zxy_text_soft);
+}
+
+.zxy_panel {
+  margin-top: 32px;
+  padding: 28px;
+  border: 1px solid var(--zxy_line);
+  border-radius: 20px;
+  background: var(--zxy_panel);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 46px rgba(3, 7, 16, 0.5);
+  animation: zxy_rise 0.6s ease 0.1s both;
+}
+
+.zxy_form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.zxy_field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.zxy_label {
+  font-size: 13px;
+  letter-spacing: 1.2px;
+  color: var(--zxy_text_soft);
+}
+
+.zxy_input {
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  color: var(--zxy_text);
+  background: rgba(9, 14, 26, 0.72);
+  border: 1px solid var(--zxy_line);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.zxy_input::placeholder {
+  color: rgba(151, 165, 196, 0.6);
+}
+
+.zxy_input:focus {
+  border-color: rgba(86, 225, 233, 0.55);
+  background: rgba(11, 18, 32, 0.9);
+  box-shadow: 0 0 0 3px rgba(86, 225, 233, 0.14);
+}
+
+.zxy_button {
+  margin-top: 4px;
+  padding: 14px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #04141c;
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--zxy_cyan), var(--zxy_violet));
+  box-shadow: 0 14px 30px rgba(86, 225, 233, 0.24);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease;
+}
+
+.zxy_button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(86, 225, 233, 0.32);
+}
+
+.zxy_button:active {
+  transform: translateY(0);
+}
+
+.zxy_button:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+  transform: none;
+  box-shadow: none;
+}
+
+.zxy_result {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--zxy_line);
+  background: rgba(9, 14, 26, 0.6);
+  animation: zxy_rise 0.35s ease both;
+}
+
+.zxy_result--success {
+  border-color: rgba(85, 230, 165, 0.42);
+  background: rgba(85, 230, 165, 0.08);
+}
+
+.zxy_result--error {
+  border-color: rgba(255, 123, 138, 0.42);
+  background: rgba(255, 123, 138, 0.08);
+}
+
+.zxy_result_title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+}
+
+.zxy_result--success .zxy_result_title {
+  color: var(--zxy_success);
+}
+
+.zxy_result--error .zxy_result_title {
+  color: var(--zxy_error);
+}
+
+.zxy_result_detail {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.7;
+  letter-spacing: 0.5px;
+  color: var(--zxy_text_soft);
+  word-break: break-all;
+}
+
+.zxy_note {
+  margin-top: 22px;
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.5px;
+  color: rgba(151, 165, 196, 0.7);
+}
+
+.zxy_footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 44px;
+  padding-top: 20px;
+  font-size: 12.5px;
+  letter-spacing: 1px;
+  color: rgba(151, 165, 196, 0.75);
+  border-top: 1px solid rgba(140, 168, 255, 0.1);
+}
+
+.zxy_footer_dot {
+  color: rgba(86, 225, 233, 0.6);
+}
+
+@keyframes zxy_rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 560px) {
+  .zxy_page {
+    padding: 34px 18px 34px;
+  }
+
+  .zxy_title {
+    font-size: 22px;
+  }
+
+  .zxy_panel {
+    padding: 22px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zxy_header,
+  .zxy_panel,
+  .zxy_result {
+    animation: none;
+  }
+
+  .zxy_back:hover,
+  .zxy_button:hover {
+    transform: none;
+  }
+}

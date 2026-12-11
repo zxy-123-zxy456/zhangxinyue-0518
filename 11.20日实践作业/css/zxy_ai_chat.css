@@ -1,0 +1,418 @@
+/*
+ * 姓名：【张欣悦】 | 学号：【24002120518】 |
+ * 时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+ * 页面：AI 聊天样式
+ */
+
+:root {
+  --zxy_bg: #060910;
+  --zxy_bg_soft: #0b1120;
+  --zxy_line: rgba(140, 168, 255, 0.16);
+  --zxy_line_strong: rgba(150, 180, 255, 0.34);
+  --zxy_text: #e9efff;
+  --zxy_text_soft: #97a5c4;
+  --zxy_cyan: #56e1e9;
+  --zxy_violet: #8b7bf7;
+  --zxy_card: rgba(17, 25, 45, 0.62);
+  --zxy_error: #ff7b8a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.zxy_body {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 560px at 12% -8%, rgba(86, 225, 233, 0.12), transparent 60%),
+    radial-gradient(960px 600px at 92% 8%, rgba(139, 123, 247, 0.16), transparent 62%),
+    linear-gradient(180deg, var(--zxy_bg) 0%, var(--zxy_bg_soft) 58%, #05080f 100%);
+  color: var(--zxy_text);
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.zxy_glow {
+  position: fixed;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.zxy_glow--cyan {
+  width: 400px;
+  height: 400px;
+  top: -130px;
+  left: -110px;
+  background: radial-gradient(circle, rgba(86, 225, 233, 0.34), transparent 70%);
+}
+
+.zxy_glow--violet {
+  width: 500px;
+  height: 500px;
+  right: -180px;
+  bottom: -220px;
+  background: radial-gradient(circle, rgba(139, 123, 247, 0.36), transparent 70%);
+}
+
+.zxy_page {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 46px 24px 30px;
+}
+
+.zxy_back {
+  display: inline-block;
+  margin-bottom: 30px;
+  font-size: 13.5px;
+  letter-spacing: 1px;
+  color: var(--zxy_text_soft);
+  text-decoration: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.zxy_back:hover {
+  color: var(--zxy_cyan);
+  transform: translateX(-3px);
+}
+
+.zxy_header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  animation: zxy_rise 0.6s ease both;
+}
+
+.zxy_logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #071018;
+  background: linear-gradient(135deg, var(--zxy_cyan), var(--zxy_violet));
+  box-shadow: 0 12px 28px rgba(86, 225, 233, 0.26);
+}
+
+.zxy_title {
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.zxy_subtitle {
+  margin-top: 8px;
+  font-size: 13px;
+  letter-spacing: 0.6px;
+  color: var(--zxy_text_soft);
+}
+
+/* 接口信息 */
+.zxy_api {
+  margin-top: 26px;
+  padding: 16px 22px;
+  border: 1px solid var(--zxy_line);
+  border-radius: 16px;
+  background: rgba(13, 20, 36, 0.66);
+  backdrop-filter: blur(10px);
+  animation: zxy_rise 0.6s ease 0.08s both;
+}
+
+.zxy_api_row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.zxy_method {
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #04201a;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #55e6a5, #56e1e9);
+}
+
+.zxy_method--post {
+  color: #1b1030;
+  background: linear-gradient(135deg, #b79dff, #8b7bf7);
+}
+
+.zxy_api_link {
+  font-family: "Consolas", "Cascadia Code", "Courier New", monospace;
+  font-size: 14.5px;
+  letter-spacing: 0.3px;
+  color: var(--zxy_cyan);
+  word-break: break-all;
+}
+
+.zxy_api_desc {
+  margin-top: 10px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  letter-spacing: 0.4px;
+  color: rgba(151, 165, 196, 0.8);
+}
+
+/* 聊天窗口 */
+.zxy_chat_wrap {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid var(--zxy_line);
+  border-radius: 20px;
+  background: var(--zxy_card);
+  backdrop-filter: blur(12px);
+  animation: zxy_rise 0.6s ease 0.14s both;
+}
+
+.zxy_messages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: clamp(280px, 46vh, 460px);
+  overflow-y: auto;
+  padding: 6px 6px 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(140, 168, 255, 0.3) transparent;
+}
+
+.zxy_messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.zxy_messages::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(140, 168, 255, 0.28);
+}
+
+.zxy_msg {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 82%;
+  animation: zxy_msg_in 0.3s ease both;
+}
+
+.zxy_msg--user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.zxy_msg--ai,
+.zxy_msg--error {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.zxy_msg_name {
+  font-size: 11.5px;
+  letter-spacing: 1px;
+  color: rgba(151, 165, 196, 0.85);
+}
+
+.zxy_bubble {
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.8;
+  letter-spacing: 0.3px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border: 1px solid var(--zxy_line);
+  border-radius: 14px;
+  background: rgba(20, 29, 52, 0.85);
+}
+
+.zxy_msg--user .zxy_bubble {
+  color: #05121b;
+  border-color: transparent;
+  border-bottom-right-radius: 4px;
+  background: linear-gradient(135deg, #56e1e9, #8b7bf7);
+}
+
+.zxy_msg--ai .zxy_bubble {
+  border-bottom-left-radius: 4px;
+}
+
+.zxy_msg--error .zxy_bubble {
+  color: var(--zxy_error);
+  border-color: rgba(255, 123, 138, 0.42);
+  background: rgba(255, 123, 138, 0.08);
+}
+
+.zxy_bubble--typing {
+  color: var(--zxy_text_soft);
+  letter-spacing: 2px;
+}
+
+/* 输入区 */
+.zxy_composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(140, 168, 255, 0.12);
+}
+
+.zxy_input {
+  flex: 1;
+  min-height: 58px;
+  max-height: 150px;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--zxy_text);
+  border: 1px solid var(--zxy_line);
+  border-radius: 12px;
+  outline: none;
+  resize: vertical;
+  background: rgba(9, 14, 26, 0.85);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.zxy_input::placeholder {
+  color: rgba(151, 165, 196, 0.6);
+}
+
+.zxy_input:focus {
+  border-color: rgba(86, 225, 233, 0.5);
+  box-shadow: 0 0 0 3px rgba(86, 225, 233, 0.12);
+}
+
+.zxy_send {
+  flex: none;
+  min-width: 88px;
+  padding: 14px 20px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #05121b;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--zxy_cyan), var(--zxy_violet));
+  box-shadow: 0 10px 24px rgba(86, 225, 233, 0.22);
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zxy_send:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(86, 225, 233, 0.3);
+}
+
+.zxy_send:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.zxy_tip {
+  margin-top: 10px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  color: rgba(151, 165, 196, 0.7);
+}
+
+.zxy_footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+  padding-top: 18px;
+  font-size: 12.5px;
+  letter-spacing: 1px;
+  color: rgba(151, 165, 196, 0.75);
+  border-top: 1px solid rgba(140, 168, 255, 0.1);
+}
+
+.zxy_footer_dot {
+  color: rgba(86, 225, 233, 0.6);
+}
+
+@keyframes zxy_rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zxy_msg_in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 560px) {
+  .zxy_page {
+    padding: 30px 14px 24px;
+  }
+
+  .zxy_title {
+    font-size: 22px;
+  }
+
+  .zxy_logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    font-size: 10.5px;
+  }
+
+  .zxy_chat_wrap {
+    padding: 14px;
+  }
+
+  .zxy_msg {
+    max-width: 92%;
+  }
+
+  .zxy_composer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .zxy_send {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zxy_header,
+  .zxy_api,
+  .zxy_chat_wrap,
+  .zxy_msg {
+    animation: none;
+  }
+
+  .zxy_back:hover,
+  .zxy_send:hover:not(:disabled) {
+    transform: none;
+  }
+}

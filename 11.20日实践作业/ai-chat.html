@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+ 姓名：【张欣悦】 | 学号：【24002120518】 |
+ 时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+ 页面：AI 聊天（后端代理调用硅基流动大模型接口）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 聊天 | 星屿作品集</title>
+  <link rel="stylesheet" href="css/zxy_ai_chat.css" />
+</head>
+<body class="zxy_body">
+  <div class="zxy_glow zxy_glow--cyan"></div>
+  <div class="zxy_glow zxy_glow--violet"></div>
+
+  <main class="zxy_page">
+    <a class="zxy_back" href="index.html">← 返回首页</a>
+
+    <header class="zxy_header">
+      <span class="zxy_logo">CHAT</span>
+      <div class="zxy_header_text">
+        <h1 class="zxy_title">AI 聊天</h1>
+        <p class="zxy_subtitle">基于硅基流动 API · 模型 Qwen2.5-7B-Instruct</p>
+      </div>
+    </header>
+
+    <section class="zxy_api" aria-label="后端接口信息">
+      <div class="zxy_api_row">
+        <span class="zxy_method zxy_method--post">POST</span>
+        <span class="zxy_api_link" id="zxy_api_link">/api/chat</span>
+      </div>
+      <p class="zxy_api_desc">前端把对话消息发给本地后端，由后端携带密钥调用硅基流动接口（密钥只保存在 backend/.env）</p>
+    </section>
+
+    <section class="zxy_chat_wrap" aria-label="聊天窗口">
+      <div class="zxy_messages" id="zxy_messages">
+        <div class="zxy_msg zxy_msg--ai">
+          <span class="zxy_msg_name">星屿 AI</span>
+          <div class="zxy_bubble">你好，我是星屿 AI 助手。可以问我技术、学习或生活相关的问题，试试在下方输入内容吧。</div>
+        </div>
+      </div>
+
+      <form class="zxy_composer" id="zxy_form">
+        <textarea
+          class="zxy_input"
+          id="zxy_input"
+          rows="2"
+          maxlength="2000"
+          placeholder="输入你的问题，Enter 发送，Shift + Enter 换行"
+          aria-label="输入消息"
+        ></textarea>
+        <button class="zxy_send" id="zxy_send" type="submit">发送</button>
+      </form>
+      <p class="zxy_tip">多轮对话会在本次页面会话中保持上下文；刷新页面后重新开始</p>
+    </section>
+
+    <footer class="zxy_footer">
+      <span>张欣悦 · 24002120518</span>
+      <span class="zxy_footer_dot">·</span>
+      <span>原生 HTML / CSS / JavaScript</span>
+    </footer>
+  </main>
+
+  <script src="js/zxy_ai_chat.js"></script>
+</body>
+</html>

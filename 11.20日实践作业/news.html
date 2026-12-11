@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+ 姓名：【张欣悦】 | 学号：【24002120518】 |
+ 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+ 页面：科技新闻列表（数据来自数据库 zxy_news 表）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>科技新闻 | 星屿作品集</title>
+  <link rel="stylesheet" href="css/zxy_news.css" />
+</head>
+<body class="zxy_body">
+  <div class="zxy_glow zxy_glow--cyan"></div>
+  <div class="zxy_glow zxy_glow--violet"></div>
+
+  <main class="zxy_page">
+    <a class="zxy_back" href="index.html">← 返回首页</a>
+
+    <header class="zxy_header">
+      <span class="zxy_logo">NEWS</span>
+      <div class="zxy_header_text">
+        <h1 class="zxy_title">科技新闻</h1>
+        <p class="zxy_subtitle">数据来源：MySQL 数据表 zxy_news · 由后端接口实时读取</p>
+      </div>
+    </header>
+
+    <section class="zxy_api" aria-label="后端接口信息">
+      <div class="zxy_api_row">
+        <span class="zxy_method">GET</span>
+        <a class="zxy_api_link" id="zxy_api_link" href="/api/news" target="_blank" rel="noopener">/api/news</a>
+      </div>
+      <p class="zxy_api_desc">后端接口地址，点击可在新窗口查看接口返回的原始 JSON 数据</p>
+    </section>
+
+    <section class="zxy_list_wrap" aria-labelledby="zxy_list_title">
+      <div class="zxy_list_head">
+        <h2 class="zxy_list_title" id="zxy_list_title">最新资讯</h2>
+        <span class="zxy_count" id="zxy_count">加载中...</span>
+      </div>
+
+      <p class="zxy_state" id="zxy_state">正在请求接口数据...</p>
+      <ul class="zxy_list" id="zxy_list"></ul>
+    </section>
+
+    <footer class="zxy_footer">
+      <span>张欣悦 · 24002120518</span>
+      <span class="zxy_footer_dot">·</span>
+      <span>原生 HTML / CSS / JavaScript</span>
+    </footer>
+  </main>
+
+  <script src="js/zxy_news.js"></script>
+</body>
+</html>

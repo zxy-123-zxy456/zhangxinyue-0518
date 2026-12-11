@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!--
+ 姓名：【张欣悦】 | 学号：【24002120518】 |
+ 时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+ 页面：在线客服（后端代理调用硅基流动大模型接口）
+ 样式复用：css/zxy_ai_chat.css 提供聊天基础样式，本页在 zxy_service.css 中覆盖
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>在线客服 | 星屿作品集</title>
+  <link rel="stylesheet" href="css/zxy_ai_chat.css" />
+  <link rel="stylesheet" href="css/zxy_service.css" />
+</head>
+<body class="zxy_body">
+  <div class="zxy_glow zxy_glow--cyan"></div>
+  <div class="zxy_glow zxy_glow--violet"></div>
+
+  <main class="zxy_page">
+    <a class="zxy_back" href="index.html">← 返回首页</a>
+
+    <header class="zxy_header">
+      <span class="zxy_logo zxy_logo--service">SERVICE</span>
+      <div class="zxy_header_text">
+        <h1 class="zxy_title">在线客服</h1>
+        <p class="zxy_subtitle">硅基流动 API · Qwen2.5-7B-Instruct · 后端代理调用，密钥不暴露给前端</p>
+      </div>
+      <span class="zxy_status"><i class="zxy_status_dot"></i>客服在线</span>
+    </header>
+
+    <section class="zxy_api" aria-label="后端接口信息">
+      <div class="zxy_api_row">
+        <span class="zxy_method zxy_method--post">POST</span>
+        <span class="zxy_api_link" id="zxy_api_link">/api/service</span>
+      </div>
+      <p class="zxy_api_desc">页面把咨询内容发给本地后端，由后端携带密钥调用硅基流动接口</p>
+    </section>
+
+    <section class="zxy_chat_wrap" aria-label="客服对话窗口">
+      <div class="zxy_notice">服务时间 9:00 - 21:00 · 当前由 AI 客服「小屿」为您服务</div>
+
+      <div class="zxy_messages" id="zxy_messages">
+        <div class="zxy_msg zxy_msg--ai">
+          <span class="zxy_msg_name">客服 小屿</span>
+          <div class="zxy_bubble">您好，我是星屿科技在线客服「小屿」，很高兴为您服务。请问有什么可以帮您？</div>
+        </div>
+      </div>
+
+      <div class="zxy_quick" id="zxy_quick">
+        <button class="zxy_quick_btn" type="button">如何查询订单物流？</button>
+        <button class="zxy_quick_btn" type="button">支持七天无理由退货吗？</button>
+        <button class="zxy_quick_btn" type="button">怎么转接人工客服？</button>
+      </div>
+
+      <form class="zxy_composer" id="zxy_form">
+        <textarea
+          class="zxy_input"
+          id="zxy_input"
+          rows="2"
+          maxlength="1000"
+          placeholder="请描述您遇到的问题，Enter 发送，Shift + Enter 换行"
+          aria-label="输入咨询内容"
+        ></textarea>
+        <button class="zxy_send" id="zxy_send" type="submit">发送</button>
+      </form>
+      <p class="zxy_tip">AI 客服答复仅供参考，复杂问题请联系人工客服</p>
+    </section>
+
+    <footer class="zxy_footer">
+      <span>张欣悦 · 24002120518</span>
+      <span class="zxy_footer_dot">·</span>
+      <span>原生 HTML / CSS / JavaScript</span>
+    </footer>
+  </main>
+
+  <script src="js/zxy_service.js"></script>
+</body>
+</html>

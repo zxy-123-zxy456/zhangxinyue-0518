@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!--
+ 姓名：【张欣悦】 | 学号：【24002120518】 |
+ 时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+ 页面：语音识别（上传音频，输出文字）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>语音识别 | 星屿作品集</title>
+  <link rel="stylesheet" href="css/zxy_asr.css" />
+</head>
+<body class="zxy_body">
+  <div class="zxy_glow zxy_glow--cyan"></div>
+  <div class="zxy_glow zxy_glow--violet"></div>
+
+  <main class="zxy_page">
+    <a class="zxy_back" href="index.html">← 返回首页</a>
+
+    <header class="zxy_header">
+      <span class="zxy_logo">ASR</span>
+      <div class="zxy_header_text">
+        <h1 class="zxy_title">语音识别</h1>
+        <p class="zxy_subtitle">七牛云 Qwen-Audio-3.0-ASR-Flash · 上传语音，自动转写为文字</p>
+      </div>
+    </header>
+
+    <section class="zxy_api" aria-label="后端接口信息">
+      <div class="zxy_api_row">
+        <span class="zxy_method zxy_method--post">POST</span>
+        <span class="zxy_api_link" id="zxy_api_link">/api/asr</span>
+      </div>
+      <p class="zxy_api_desc">页面把音频以 form-data（字段名 audio）发给本地后端，由后端携带七牛密钥调用语音转写接口</p>
+    </section>
+
+    <section class="zxy_panel">
+      <h2 class="zxy_panel_title">01 · 选择语音</h2>
+      <div class="zxy_pick_row">
+        <label class="zxy_pick_btn" for="zxy_audio">选择音频</label>
+        <input class="zxy_hidden_input" id="zxy_audio" type="file" accept="audio/*,.wav,.mp3,.m4a,.mp4,.webm,.ogg,.aac" />
+        <button class="zxy_primary_btn" id="zxy_recognize_btn" type="button" disabled>开始识别</button>
+      </div>
+      <p class="zxy_hint">支持 WAV / MP3 / M4A / MP4 / WEBM / OGG / AAC，单个文件不超过 10MB</p>
+
+      <div class="zxy_preview" id="zxy_preview_box" hidden>
+        <audio class="zxy_audio_player" id="zxy_audio_player" controls></audio>
+        <p class="zxy_preview_meta" id="zxy_preview_meta"></p>
+      </div>
+
+      <p class="zxy_state" id="zxy_state" hidden></p>
+    </section>
+
+    <section class="zxy_panel" id="zxy_result_panel" hidden>
+      <h2 class="zxy_panel_title">02 · 识别文字</h2>
+      <p class="zxy_result_meta" id="zxy_result_meta"></p>
+      <div class="zxy_result_body" id="zxy_result_body"></div>
+      <button class="zxy_mini_btn" id="zxy_copy_btn" type="button">复制文字</button>
+    </section>
+
+    <footer class="zxy_footer">
+      <span>张欣悦 · 24002120518</span>
+      <span class="zxy_footer_dot">·</span>
+      <span>原生 HTML / CSS / JavaScript</span>
+    </footer>
+  </main>
+
+  <script src="js/zxy_asr.js"></script>
+</body>
+</html>

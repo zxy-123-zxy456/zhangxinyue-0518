@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<!--
+ 姓名：【张欣悦】 | 学号：【24002120518】 |
+ 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+ 页面：项目首页（Canvas 粒子背景 + 页面导航）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星屿作品集 | 张欣悦 24002120518</title>
+  <link rel="stylesheet" href="css/zxy_index.css" />
+</head>
+<body class="zxy_body">
+  <canvas id="zxy_canvas" class="zxy_canvas"></canvas>
+  <div class="zxy_glow zxy_glow--cyan"></div>
+  <div class="zxy_glow zxy_glow--violet"></div>
+
+  <main class="zxy_page">
+    <header class="zxy_header">
+      <div class="zxy_brand">
+        <span class="zxy_logo">ZXY</span>
+        <div class="zxy_brand_text">
+          <h1 class="zxy_title">星屿作品集</h1>
+          <p class="zxy_subtitle">Web 前端作品站 · 拾光而行</p>
+        </div>
+      </div>
+      <span class="zxy_badge">《高级网页设计》课程作业</span>
+    </header>
+
+    <section class="zxy_meta" aria-label="学生与项目信息">
+      <div class="zxy_meta_item">
+        <span class="zxy_meta_label">姓名</span>
+        <strong class="zxy_meta_value">张欣悦</strong>
+      </div>
+      <div class="zxy_meta_item">
+        <span class="zxy_meta_label">学号</span>
+        <strong class="zxy_meta_value">24002120518</strong>
+      </div>
+      <div class="zxy_meta_item">
+        <span class="zxy_meta_label">项目名称</span>
+        <strong class="zxy_meta_value">星屿作品集</strong>
+      </div>
+      <div class="zxy_meta_item">
+        <span class="zxy_meta_label">项目类别</span>
+        <span class="zxy_tag_group">
+          <span class="zxy_tag">自选</span>
+          <span class="zxy_tag zxy_tag--soft">模仿</span>
+        </span>
+      </div>
+    </section>
+
+    <section class="zxy_nav" aria-labelledby="zxy_nav_title">
+      <div class="zxy_nav_head">
+        <h2 class="zxy_nav_title" id="zxy_nav_title">页面导航</h2>
+        <p class="zxy_nav_tip">已完成 10 个页面，点击卡片进入</p>
+      </div>
+
+      <div class="zxy_nav_list">
+        <a class="zxy_card" href="index.html">
+          <span class="zxy_card_index">01</span>
+          <span class="zxy_card_body">
+            <span class="zxy_card_head">
+              <span class="zxy_card_title">首页</span>
+              <span class="zxy_card_state">已完成</span>
+            </span>
+            <span class="zxy_card_desc">项目入口 · Canvas 粒子背景 · 全站页面导航</span>
+          </span>
+          <span class="zxy_card_arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="zxy_card" href="database.html">
+          <span class="zxy_card_index">02</span>
+          <span class="zxy_card_body">
+            <span class="zxy_card_head">
+              <span class="zxy_card_title">数据库连接测试</span>
+              <span class="zxy_card_state">已完成</span>
+            </span>
+            <span class="zxy_card_desc">填写 MySQL 账号密码 · 调用 /api/db-test 验证连通性</span>
+          </span>
+          <span class="zxy_card_arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="zxy_card" href="news.html">
+          <span class="zxy_card_index">03</span>
+          <span class="zxy_card_body">
+            <span class="zxy_card_head">
+              <span class="zxy_card_title">科技新闻</span>
+              <span class="zxy_card_state">已完成</span>
+            </span>
+            <span class="zxy_card_desc">数据库新闻列表 · 展示接口地址与数据内容</span>
+          </span>
+          <span class="zxy_card_arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="zxy_card" href="gallery.html">
+          <span class="zxy_card_index">04</span>
+          <span class="zxy_card_body">
+            <span class="zxy_card_head">
+              <span class="zxy_card_title">科技图文</span>
+              <span class="zxy_card_state">已完成</span>
+            </span>
+            <span class="zxy_card_desc">图文卡片列表 · 展示接口地址、配图与文字内容</span>
+          </span>
+          <span class="zxy_card_arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="zxy_card" href="ai-chat.html">
+          <span class="zxy_card_index">05</span>
+          <span class="zxy_card_body">
+            <span class="zxy_card_head">
+              <span class="zxy_card_title">AI 聊天</span>
+              <span class="zxy_card_state">已完成</span>
+            </span>
+            <span class="zxy_card_desc">硅基流动大模型对话 · 后端代理调用 · 支持多轮上下文</span>
+          </span>
+          <span class="zxy_card_arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="zxy_card" href="service.html">
+          <span class="zxy_card_index">06</span>
+          <span class="zxy_card_body">
+            <span class="zxy_card_head">
+              <span class="zxy_card_title">在线客服</span>
+              <span class="zxy_card_state">已完成</span>
+            </span>
+            <span class="zxy_card_desc">硅基流动大模型客服 · 快捷问题 · 多轮对话</span>
+          </span>
+          <span class="zxy_card_arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="zxy_card" href="kb.html">
+          <span class="zxy_card_index">07</span>
+          <span class="zxy_card_body">
+            <span class="zxy_card_head">
+              <span class="zxy_card_title">知识库问答</span>
+              <span class="zxy_card_state">已完成</span>
+            </span>
+            <span class="zxy_card_desc">RAG · 文档上传解析切片 · 检索增强问答 · 知识库管理</span>
+          </span>
+          <span class="zxy_card_arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="zxy_card" href="vision.html">
+          <span class="zxy_card_index">08</span>
+          <span class="zxy_card_body">
+            <span class="zxy_card_head">
+              <span class="zxy_card_title">图像识别</span>
+              <span class="zxy_card_state">已完成</span>
+            </span>
+            <span class="zxy_card_desc">上传图片生成 AI 描述 · Qwen3-VL 视觉模型</span>
+          </span>
+          <span class="zxy_card_arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="zxy_card" href="asr.html">
+          <span class="zxy_card_index">09</span>
+          <span class="zxy_card_body">
+            <span class="zxy_card_head">
+              <span class="zxy_card_title">语音识别</span>
+              <span class="zxy_card_state">已完成</span>
+            </span>
+            <span class="zxy_card_desc">上传语音转文字 · Qwen-Audio-3.0-ASR-Flash</span>
+          </span>
+          <span class="zxy_card_arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="zxy_card" href="acceptance.html">
+          <span class="zxy_card_index">10</span>
+          <span class="zxy_card_body">
+            <span class="zxy_card_head">
+              <span class="zxy_card_title">作业验收</span>
+              <span class="zxy_card_state">已完成</span>
+            </span>
+            <span class="zxy_card_desc">课堂实践成果展示 · 页面截图 · 验收自查</span>
+          </span>
+          <span class="zxy_card_arrow" aria-hidden="true">→</span>
+        </a>
+
+        <div class="zxy_card zxy_card--ghost">
+          <span class="zxy_card_index">11</span>
+          <span class="zxy_card_body">
+            <span class="zxy_card_head">
+              <span class="zxy_card_title">更多页面</span>
+              <span class="zxy_card_state zxy_card_state--wait">待接入</span>
+            </span>
+            <span class="zxy_card_desc">新页面完成后会自动在此处追加超链接入口</span>
+          </span>
+          <span class="zxy_card_arrow" aria-hidden="true">＋</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="zxy_footer">
+      <span>张欣悦 · 24002120518</span>
+      <span class="zxy_footer_dot">·</span>
+      <span>原生 HTML / CSS / JavaScript</span>
+    </footer>
+  </main>
+
+  <script src="js/zxy_index.js"></script>
+</body>
+</html>

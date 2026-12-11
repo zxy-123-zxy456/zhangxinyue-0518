@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!--
+ 姓名：【张欣悦】 | 学号：【24002120518】 |
+ 时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+ 页面：知识库管理 + 基于知识库的问答（RAG）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>知识库问答 | 星屿作品集</title>
+  <link rel="stylesheet" href="css/zxy_kb.css" />
+</head>
+<body class="zxy_body">
+  <div class="zxy_glow zxy_glow--cyan"></div>
+  <div class="zxy_glow zxy_glow--violet"></div>
+
+  <main class="zxy_page">
+    <a class="zxy_back" href="index.html">← 返回首页</a>
+
+    <header class="zxy_header">
+      <span class="zxy_logo">RAG</span>
+      <div class="zxy_header_text">
+        <h1 class="zxy_title">知识库问答</h1>
+        <p class="zxy_subtitle">上传 PDF / TXT / DOC / DOCX / PPT / PPTX · 自动解析切片 · 检索增强生成</p>
+      </div>
+    </header>
+
+    <section class="zxy_api" aria-label="后端接口信息">
+      <div class="zxy_api_row">
+        <span class="zxy_method">GET</span>
+        <span class="zxy_api_link" id="zxy_api_list">/api/kb</span>
+        <span class="zxy_api_note">知识库列表</span>
+      </div>
+      <div class="zxy_api_row">
+        <span class="zxy_method zxy_method--post">POST</span>
+        <span class="zxy_api_link" id="zxy_api_upload">/api/kb/:zxy_kb_id/upload</span>
+        <span class="zxy_api_note">上传文档（form-data: file）</span>
+      </div>
+      <div class="zxy_api_row">
+        <span class="zxy_method zxy_method--post">POST</span>
+        <span class="zxy_api_link" id="zxy_api_ask">/api/kb/ask</span>
+        <span class="zxy_api_note">知识库问答（JSON: question / kb_id）</span>
+      </div>
+    </section>
+
+    <!-- 知识库管理 -->
+    <section class="zxy_panel">
+      <h2 class="zxy_panel_title">01 · 知识库管理</h2>
+      <div class="zxy_kb_bar">
+        <label class="zxy_label" for="zxy_kb_select">当前知识库</label>
+        <select class="zxy_select" id="zxy_kb_select"></select>
+        <button class="zxy_mini_btn" id="zxy_refresh_kb" type="button">刷新</button>
+        <button class="zxy_mini_btn zxy_mini_btn--danger" id="zxy_delete_kb" type="button">删除当前知识库</button>
+      </div>
+
+      <form class="zxy_create_form" id="zxy_create_form">
+        <input class="zxy_text_input" id="zxy_kb_name" type="text" maxlength="60" placeholder="新知识库名称，例如：售后 FAQ 知识库" />
+        <input class="zxy_text_input" id="zxy_kb_desc" type="text" maxlength="200" placeholder="描述（选填）" />
+        <button class="zxy_primary_btn" type="submit">新建知识库</button>
+      </form>
+    </section>
+
+    <!-- 文档上传 -->
+    <section class="zxy_panel">
+      <h2 class="zxy_panel_title">02 · 知识库文件上传</h2>
+      <p class="zxy_hint">支持 txt / md / pdf / doc / docx / ppt / pptx，单个文件不超过 15MB；上传后自动解析、切片并入库</p>
+      <div class="zxy_upload_bar">
+        <input class="zxy_file" id="zxy_file" type="file" accept=".txt,.md,.pdf,.doc,.docx,.ppt,.pptx" />
+        <button class="zxy_primary_btn" id="zxy_upload_btn" type="button">上传并解析</button>
+      </div>
+      <p class="zxy_state" id="zxy_upload_state" hidden></p>
+    </section>
+
+    <!-- 文档列表 -->
+    <section class="zxy_panel">
+      <h2 class="zxy_panel_title">03 · 已上传文档</h2>
+      <div class="zxy_doc_list" id="zxy_doc_list"></div>
+      <p class="zxy_empty" id="zxy_doc_empty">加载中...</p>
+    </section>
+
+    <!-- 知识库问答 -->
+    <section class="zxy_panel">
+      <h2 class="zxy_panel_title">04 · 知识库问答</h2>
+      <div class="zxy_ask_box">
+        <textarea class="zxy_textarea" id="zxy_question" rows="3" maxlength="300" placeholder="例如：专业版云笔记多少钱一个月？七天无理由退货怎么申请？"></textarea>
+        <button class="zxy_primary_btn zxy_ask_btn" id="zxy_ask_btn" type="button">提问</button>
+      </div>
+      <div class="zxy_answer" id="zxy_answer" hidden>
+        <div class="zxy_answer_head">
+          <span class="zxy_answer_title">AI 回答</span>
+          <span class="zxy_answer_meta" id="zxy_answer_meta"></span>
+        </div>
+        <div class="zxy_answer_body" id="zxy_answer_body"></div>
+        <div class="zxy_sources" id="zxy_sources"></div>
+      </div>
+      <p class="zxy_state" id="zxy_ask_state" hidden></p>
+    </section>
+
+    <footer class="zxy_footer">
+      <span>张欣悦 · 24002120518</span>
+      <span class="zxy_footer_dot">·</span>
+      <span>关键词检索（二元组 + IDF）· 硅基流动 Qwen2.5</span>
+    </footer>
+  </main>
+
+  <script src="js/zxy_kb.js"></script>
+</body>
+</html>

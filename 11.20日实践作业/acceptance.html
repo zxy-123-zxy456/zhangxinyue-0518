@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<!--
+ 姓名：【张欣悦】 | 学号：【24002120518】 |
+ 时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+ 页面：课堂实践作业验收（单页展示，无跳转）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>课堂实践作业验收 | 星屿作品集</title>
+  <link rel="stylesheet" href="css/zxy_acceptance.css" />
+</head>
+<body class="zxy_body">
+  <div class="zxy_glow zxy_glow--cyan"></div>
+  <div class="zxy_glow zxy_glow--violet"></div>
+
+  <main class="zxy_page">
+    <header class="zxy_header">
+      <span class="zxy_logo">验收</span>
+      <div class="zxy_header_text">
+        <h1 class="zxy_title">课堂实践作业验收</h1>
+        <p class="zxy_subtitle">张欣悦 · 24002120518 · 星屿作品集（自选 + 模仿）</p>
+      </div>
+    </header>
+
+    <section class="zxy_summary" aria-label="验收概览">
+      <div class="zxy_summary_item">
+        <span class="zxy_summary_num">10</span>
+        <span class="zxy_summary_label">功能页面</span>
+      </div>
+      <div class="zxy_summary_item">
+        <span class="zxy_summary_num">9</span>
+        <span class="zxy_summary_label">后端接口组</span>
+      </div>
+      <div class="zxy_summary_item">
+        <span class="zxy_summary_num">5</span>
+        <span class="zxy_summary_label">数据表</span>
+      </div>
+      <div class="zxy_summary_item">
+        <span class="zxy_summary_num">4</span>
+        <span class="zxy_summary_label">AI 能力</span>
+      </div>
+    </section>
+
+    <section class="zxy_panel">
+      <h2 class="zxy_panel_title">实践项目成果</h2>
+      <p class="zxy_hint">以下内容在本页完整展示；点击截图可放大查看，Esc 或点击任意位置关闭</p>
+
+      <article class="zxy_item">
+        <div class="zxy_item_head">
+          <h3 class="zxy_item_title">01 · 在线客服</h3>
+          <span class="zxy_item_tag">POST /api/service</span>
+        </div>
+        <p class="zxy_item_desc">
+          基于硅基流动 Qwen2.5-7B 的多轮客服对话页面：提供快捷问题、客服人设、正在输入提示与限流自动重试，错误以红色气泡反馈。
+        </p>
+        <ul class="zxy_points">
+          <li>多轮上下文：前端维护 messages 数组，后端附加客服人设系统提示</li>
+          <li>交互：Enter 发送、Shift+Enter 换行，快捷问题一键提问</li>
+          <li>控制台：请求参数与接口返回数据完整输出，便于排查</li>
+        </ul>
+        <div class="zxy_shots">
+          <figure class="zxy_shot">
+            <img class="zxy_shot_img" src="images/在线客服.png" alt="在线客服页面截图" loading="lazy" />
+            <figcaption class="zxy_shot_cap">客服对话与快捷问题</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="zxy_item">
+        <div class="zxy_item_head">
+          <h3 class="zxy_item_title">02 · 知识库问答（RAG）</h3>
+          <span class="zxy_item_tag">/api/kb</span>
+        </div>
+        <p class="zxy_item_desc">
+          支持上传 PDF / TXT / DOC / DOCX / PPT / PPTX，自动解析、切片入库；提问时按关键词检索相关片段，再交由大模型依据资料作答，并返回引用来源。
+        </p>
+        <ul class="zxy_points">
+          <li>知识库管理：新建、切换、删除知识库；文档列表展示类型、大小、字符数与切片数</li>
+          <li>解析与切片：officeparser（docx / pptx / pdf）、word-extractor（doc）、纯文本直读（txt / md）</li>
+          <li>检索：中文二元组分词 + IDF 加权，取前 4 个切片拼接上下文</li>
+          <li>已构建 2 个知识库文件：产品手册.docx、售后服务政策.pptx</li>
+        </ul>
+        <div class="zxy_shots">
+          <figure class="zxy_shot">
+            <img class="zxy_shot_img" src="images/知识库问答1.png" alt="知识库管理截图" loading="lazy" />
+            <figcaption class="zxy_shot_cap">知识库与文档管理</figcaption>
+          </figure>
+          <figure class="zxy_shot">
+            <img class="zxy_shot_img" src="images/知识库问答2.png" alt="知识库问答结果截图" loading="lazy" />
+            <figcaption class="zxy_shot_cap">问答结果与引用来源</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="zxy_item">
+        <div class="zxy_item_head">
+          <h3 class="zxy_item_title">03 · 图像识别</h3>
+          <span class="zxy_item_tag">POST /api/vision</span>
+        </div>
+        <p class="zxy_item_desc">
+          上传图片后由硅基流动 Qwen3-VL-8B 生成中文描述，包含主体、场景、颜色、细节与图中文字，并返回模型消耗的 tokens。
+        </p>
+        <ul class="zxy_points">
+          <li>上传限制：JPG / PNG / WEBP / BMP / GIF，单张 ≤ 8MB，带缩略图预览</li>
+          <li>服务端把图片转 Base64 DataURL，按 OpenAI 兼容格式调用视觉模型</li>
+          <li>失败时页面红色提示，控制台输出接口返回与错误原因</li>
+        </ul>
+        <div class="zxy_shots">
+          <figure class="zxy_shot">
+            <img class="zxy_shot_img" src="images/图片识别1.png" alt="图像识别上传与结果截图" loading="lazy" />
+            <figcaption class="zxy_shot_cap">图片上传与识别结果</figcaption>
+          </figure>
+          <figure class="zxy_shot">
+            <img class="zxy_shot_img" src="images/图片识别2.png" alt="图像识别描述截图" loading="lazy" />
+            <figcaption class="zxy_shot_cap">模型生成的中文描述</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="zxy_item">
+        <div class="zxy_item_head">
+          <h3 class="zxy_item_title">04 · 语音识别</h3>
+          <span class="zxy_item_tag">POST /api/asr</span>
+        </div>
+        <p class="zxy_item_desc">
+          上传语音文件，调用七牛云 Qwen-Audio-3.0-ASR-Flash 转写为文字，页面支持在线试听、字数统计与一键复制。
+        </p>
+        <ul class="zxy_points">
+          <li>格式支持：WAV / MP3 / M4A / MP4 / WEBM / OGG / AAC，单个 ≤ 10MB</li>
+          <li>识别结果展示文字、模型名称与音频时长（usage.seconds）</li>
+          <li>服务端打印发送给大模型与接收自大模型的原始数据</li>
+        </ul>
+        <div class="zxy_shots">
+          <figure class="zxy_shot">
+            <img class="zxy_shot_img" src="images/语音识别.png" alt="语音识别页面截图" loading="lazy" />
+            <figcaption class="zxy_shot_cap">语音上传与转写结果</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <section class="zxy_panel">
+      <h2 class="zxy_panel_title">数据与接口</h2>
+      <ul class="zxy_api_list">
+        <li><span class="zxy_api_tag">GET</span><code>/api/news</code>科技新闻列表（zxy_news 表）</li>
+        <li><span class="zxy_api_tag">GET</span><code>/api/gallery</code>科技图文列表（zxy_gallery 表）</li>
+        <li><span class="zxy_api_tag">POST</span><code>/api/db-test</code>数据库连接测试</li>
+        <li><span class="zxy_api_tag">POST</span><code>/api/chat</code>AI 聊天</li>
+        <li><span class="zxy_api_tag">POST</span><code>/api/service</code>在线客服</li>
+        <li><span class="zxy_api_tag">GET</span><code>/api/kb</code>知识库管理（新建 / 删除 / 文档 / 上传）</li>
+        <li><span class="zxy_api_tag">POST</span><code>/api/kb/ask</code>知识库问答（检索 + 大模型）</li>
+        <li><span class="zxy_api_tag">POST</span><code>/api/vision</code>图像识别</li>
+        <li><span class="zxy_api_tag">POST</span><code>/api/asr</code>语音识别</li>
+      </ul>
+      <p class="zxy_hint">统一响应格式：<code>{ code: 0, msg: "提示信息", data: {...} }</code>，code=0 表示成功</p>
+    </section>
+
+    <section class="zxy_panel">
+      <h2 class="zxy_panel_title">验收自查</h2>
+      <ul class="zxy_check_list">
+        <li class="zxy_check_item"><span class="zxy_check_dot"></span>前后端分离：Express 托管静态资源，接口统一 <code>/api/</code> 前缀与统一 JSON 格式</li>
+        <li class="zxy_check_item"><span class="zxy_check_dot"></span>MySQL 建表并写入测试数据，建表 SQL 与接口文档可持续重建</li>
+        <li class="zxy_check_item"><span class="zxy_check_dot"></span>AI 功能覆盖对话、客服、知识库问答、图像识别、语音识别</li>
+        <li class="zxy_check_item"><span class="zxy_check_dot"></span>密钥统一存放于 <code>backend/.env</code>，前端不暴露；请求与响应输出浏览器控制台</li>
+        <li class="zxy_check_item"><span class="zxy_check_dot"></span>原生 HTML / CSS / JavaScript，无第三方库与 CDN，全部页面适配手机宽度</li>
+      </ul>
+    </section>
+
+    <section class="zxy_panel">
+      <h2 class="zxy_panel_title">答辩三问</h2>
+      <ol class="zxy_qa_list">
+        <li class="zxy_qa_item">
+          <p class="zxy_qa_q">① 为什么 Key 不能放前端？</p>
+          <p class="zxy_qa_a">
+            前端代码与网络请求对用户完全可见，Key 写在前端等于公开，会被盗用、刷额度并产生费用。本项目把 Key 放在
+            backend/.env，只由后端读取并随请求发往模型平台；前端调用的是本站 /api 接口，拿不到密钥。同时 .env
+            已加入 .gitignore，不进版本库，密钥可随时更换而不需要改页面。
+          </p>
+        </li>
+        <li class="zxy_qa_item">
+          <p class="zxy_qa_q">② 多轮对话为什么要把历史消息一起发？</p>
+          <p class="zxy_qa_a">
+            大模型接口是无状态的，每次请求相互独立，服务端不会记住上一轮内容。若不携带历史，模型就不知道前面问过什么，
+            无法连续追问、也容易答非所问。因此前端维护 messages 数组，每次把系统提示、全部历史消息和新问题一起发送。
+            代价是 token 随轮数增长，实际项目需要限制轮数或对早期对话做摘要压缩。
+          </p>
+        </li>
+        <li class="zxy_qa_item">
+          <p class="zxy_qa_q">③ 换个平台你改哪几个值？为什么只改这几个？</p>
+          <p class="zxy_qa_a">
+            因为主流平台都遵循 OpenAI 兼容协议（对话为 /chat/completions，语音转写为 /audio/transcriptions），
+            请求参数与返回结构一致，差异只有三项：接口地址、API Key、模型名。本项目把地址、密钥、模型名都抽到
+            backend/.env（如 SILICONFLOW_BASE_URL、SILICONFLOW_API_KEY、SILICONFLOW_MODEL），换平台只改这三个值
+            并重启后端即可，前端页面、接口路由与数据库代码都不需要改动。
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <footer class="zxy_footer">
+      <span>张欣悦 · 24002120518</span>
+      <span class="zxy_footer_dot">·</span>
+      <span>课堂实践作业验收 · 2026-11-25</span>
+    </footer>
+  </main>
+
+  <div class="zxy_lightbox" id="zxy_lightbox" hidden>
+    <img class="zxy_lightbox_img" id="zxy_lightbox_img" alt="放大查看的截图" />
+    <p class="zxy_lightbox_tip">点击任意位置关闭</p>
+  </div>
+
+  <script src="js/zxy_acceptance.js"></script>
+</body>
+</html>
