@@ -1,0 +1,934 @@
+/*
+  姓名：【张欣悦】 | 学号：【24002120518】 | 时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+  搜索结果页样式：顶部搜索栏、AI 总结卡、排序 tabs、筛选 chips、消费券条、双列商品瀑布流、悬浮按钮、底部导航
+*/
+
+:root {
+  --zxy_srch_head-h: 68px;
+  --zxy_srch-orange: #ff5000;
+  --zxy_srch-red: #ff2a1a;
+  --zxy_srch-line: #f0f0f0;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body.zxy_srch_page {
+  margin: 0 auto;
+  max-width: 420px;
+  min-height: 100vh;
+  background: #f5f5f5;
+  color: #222;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-x: hidden;
+  padding-bottom: 78px;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ================= 页头 ================= */
+.zxy_srch_head {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #fff;
+  box-shadow: 0 1px 0 #ededed;
+}
+
+.zxy_srch_statusbar {
+  height: 16px;
+}
+
+.zxy_srch_nav {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+}
+
+.zxy_srch_back {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #0e0e0f;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zxy_srch_back svg {
+  width: 18px;
+  height: 18px;
+}
+
+.zxy_srch_title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zxy_srch_tools {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.zxy_srch_iconbtn {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #1a1a1a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zxy_srch_iconbtn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.zxy_srch_badge {
+  position: absolute;
+  top: -3px;
+  right: -5px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 9px;
+  border: 1px solid #fff;
+  background: #ff2a1a;
+  color: #fff;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 14px;
+  text-align: center;
+}
+
+/* ================= 主体 ================= */
+.zxy_srch_main {
+  padding: 0 8px;
+}
+
+/* ---------- AI 总结卡 ---------- */
+.zxy_srch_ai {
+  margin-top: 8px;
+  padding: 10px 8px 8px;
+  border-radius: 12px;
+  background: #0e1420;
+  color: #f2f4f8;
+}
+
+.zxy_srch_ai_head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 2px 9px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.zxy_srch_spark {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  color: #ffcf6b;
+}
+
+.zxy_srch_ai_head b {
+  color: #ffcf6b;
+  font-weight: 700;
+}
+
+.zxy_srch_ai_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.zxy_srch_ai_item {
+  min-width: 0;
+  padding: 7px 4px 6px;
+  border-radius: 8px;
+  background: #171f2e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+}
+
+.zxy_srch_ai_brand {
+  max-width: 100%;
+  font-size: 9px;
+  color: #dfe5f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zxy_srch_ai_item img {
+  width: 100%;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.zxy_srch_ai_ratio {
+  font-size: 9px;
+  color: #ffbd57;
+  white-space: nowrap;
+}
+
+.zxy_srch_ai_item strong {
+  max-width: 100%;
+  font-size: 10px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zxy_srch_ai_price {
+  font-size: 10px;
+  font-weight: 600;
+  color: #ffb04d;
+  white-space: nowrap;
+}
+
+.zxy_srch_ai_more {
+  width: 100%;
+  margin-top: 7px;
+  padding: 2px 0 0;
+  border: 0;
+  background: none;
+  color: #c2cbdd;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.zxy_srch_ai_more .zxy_srch_caret {
+  border-top-color: #c2cbdd;
+}
+
+/* ---------- 排序 tabs（吸顶） ---------- */
+.zxy_srch_sticky {
+  position: sticky;
+  top: var(--zxy_srch_head-h);
+  z-index: 80;
+  margin: 0 -8px;
+  padding: 0 8px;
+  background: #fff;
+  border-bottom: 1px solid var(--zxy_srch-line);
+}
+
+.zxy_srch_tabs {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 44px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.zxy_srch_tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.zxy_srch_tab {
+  flex: 0 0 auto;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #222;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.zxy_srch_tab.zxy_active {
+  color: var(--zxy_srch-orange);
+  font-weight: 700;
+}
+
+.zxy_srch_caret {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
+  border-top: 4px solid #9a9a9a;
+}
+
+.zxy_srch_tab.zxy_active .zxy_srch_caret {
+  border-top-color: var(--zxy_srch-orange);
+}
+
+.zxy_srch_gridbtn {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #222;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zxy_srch_gridbtn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- 筛选 chips ---------- */
+.zxy_srch_chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.zxy_srch_chips::-webkit-scrollbar {
+  display: none;
+}
+
+.zxy_srch_chip {
+  flex: 0 0 auto;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid #2c2c2c;
+  border-radius: 6px;
+  background: #fff;
+  color: #222;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.zxy_srch_chip .zxy_srch_caret {
+  border-top-color: #444;
+}
+
+.zxy_srch_chip_red {
+  border-color: #ff2a1a;
+  color: #ff2a1a;
+  font-weight: 600;
+}
+
+.zxy_srch_chip_green {
+  border-color: #149a4b;
+  color: #149a4b;
+  font-weight: 600;
+}
+
+.zxy_srch_chip.zxy_active {
+  background: #f2f2f2;
+  border-color: #111;
+}
+
+.zxy_srch_chip_red.zxy_active {
+  background: #fff0ee;
+  border-color: #ff2a1a;
+}
+
+.zxy_srch_chip_green.zxy_active {
+  background: #edf9f1;
+  border-color: #149a4b;
+}
+
+.zxy_srch_chipicon {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #4a4a4a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zxy_srch_chipicon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- 消费券条 ---------- */
+.zxy_srch_coupon {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 2px 0 8px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.zxy_srch_coupon_icon {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff8a00, #ff3b00);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+.zxy_srch_coupon_text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--zxy_srch-orange);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zxy_srch_coupon_text b {
+  font-weight: 700;
+}
+
+.zxy_srch_coupon_btn {
+  flex: 0 0 auto;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid #ff7a33;
+  border-radius: 13px;
+  background: #fff;
+  color: var(--zxy_srch-orange);
+  font-size: 11px;
+}
+
+/* ---------- 商品瀑布流 ---------- */
+.zxy_srch_goods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: start;
+}
+
+.zxy_srch_card {
+  display: block;
+  padding-bottom: 8px;
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+  color: #222;
+}
+
+.zxy_srch_pic {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #fafafa;
+  overflow: hidden;
+}
+
+.zxy_srch_pic > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zxy_srch_ad {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.2) 40%, rgba(255, 255, 255, 0) 58%);
+}
+
+.zxy_srch_adbrand {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  max-width: 62%;
+  padding: 2px 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #1b1b1b;
+  font-size: 8px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zxy_srch_adcorner {
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding: 3px 5px;
+  border-bottom-left-radius: 6px;
+  background: #191919;
+  color: #ffe0a3;
+  font-size: 8px;
+  letter-spacing: 0.2px;
+}
+
+.zxy_srch_adtit {
+  position: absolute;
+  left: 7px;
+  right: 5px;
+  top: 17%;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.4px;
+  color: #16181d;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);
+}
+
+.zxy_srch_adflag {
+  position: absolute;
+  left: 6px;
+  bottom: 30px;
+  padding: 2px 5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ff6a00, #ff2f00);
+  color: #fff;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.zxy_srch_adbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26px;
+  padding: 0 4px;
+  background: linear-gradient(90deg, #ff8a00, #ff3b00);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.zxy_srch_name {
+  margin: 6px 8px 0;
+  min-height: 34px;
+  font-size: 13px;
+  line-height: 1.32;
+  color: #1d1d1d;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.zxy_srch_tag {
+  display: inline-block;
+  margin-right: 3px;
+  padding: 0 3px;
+  border-radius: 2px;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 13px;
+  vertical-align: 1px;
+}
+
+.zxy_srch_tag_tm {
+  border: 1px solid var(--zxy_srch-red);
+  background: #fff;
+  color: var(--zxy_srch-red);
+}
+
+.zxy_srch_tag_12 {
+  background: var(--zxy_srch-red);
+  color: #fff;
+}
+
+.zxy_srch_price {
+  margin: 5px 8px 0;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.zxy_srch_unit {
+  color: var(--zxy_srch-orange);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.zxy_srch_price b {
+  color: var(--zxy_srch-orange);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.zxy_srch_after {
+  color: #999;
+  font-size: 9px;
+}
+
+.zxy_srch_sales {
+  margin-left: auto;
+  padding-left: 2px;
+  color: #999;
+  font-size: 9px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zxy_srch_labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 5px 8px 0;
+}
+
+.zxy_srch_labels span {
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: #f4f4f4;
+  color: #666;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.zxy_srch_perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 5px 8px 0;
+}
+
+.zxy_srch_perk {
+  padding: 0 3px;
+  border: 1px solid;
+  border-radius: 2px;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.zxy_srch_perk_orange {
+  border-color: #ffd4bd;
+  background: #fff3ea;
+  color: var(--zxy_srch-orange);
+}
+
+.zxy_srch_perk_red {
+  border-color: #ffc6c1;
+  background: #fff0ee;
+  color: var(--zxy_srch-red);
+}
+
+.zxy_srch_perk_green {
+  border-color: #bfe8cf;
+  background: #eefaf2;
+  color: #128c45;
+}
+
+.zxy_srch_shop {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 6px 8px 0;
+  color: #777;
+  font-size: 10px;
+}
+
+.zxy_srch_shoplogo {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--zxy_srch-orange);
+  color: #fff;
+  font-size: 8px;
+  line-height: 14px;
+  text-align: center;
+}
+
+.zxy_srch_shopname {
+  max-width: 56%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zxy_srch_shop i {
+  margin-left: auto;
+  color: #999;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.zxy_srch_note {
+  margin: 3px 8px 0;
+  color: #bbbbbb;
+  font-size: 9px;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zxy_srch_sk {
+  height: 330px;
+  border-radius: 10px;
+  background: linear-gradient(100deg, #ededed 30%, #f8f8f8 50%, #ededed 70%);
+  background-size: 300% 100%;
+  animation: zxy_srch_loading 1.2s infinite;
+}
+
+@keyframes zxy_srch_loading {
+  0% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
+
+.zxy_srch_meta {
+  margin: 12px 0 0;
+  text-align: center;
+  color: #aaaaaa;
+  font-size: 10px;
+}
+
+/* ================= 页脚 ================= */
+.zxy_srch_footer {
+  margin-top: 14px;
+  padding: 16px 16px 20px;
+  border-top: 1px solid #ececec;
+  text-align: center;
+  color: #a5a5a5;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.zxy_srch_footer p {
+  margin: 2px 0;
+}
+
+.zxy_srch_footer_links {
+  margin-bottom: 4px;
+}
+
+.zxy_srch_footer_links a {
+  margin: 0 8px;
+  color: #7c7c7c;
+}
+
+/* ================= 悬浮按钮 ================= */
+.zxy_srch_float {
+  position: fixed;
+  right: calc(50% - 215px + 10px);
+  bottom: 168px;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zxy_srch_fbtn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(32, 32, 34, 0.88);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zxy_srch_fbtn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.zxy_srch_topbtn {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.zxy_srch_topbtn.zxy_show {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+@media (max-width: 420px) {
+  .zxy_srch_float {
+    right: 10px;
+  }
+}
+
+/* ================= 底部导航 ================= */
+.zxy_srch_tabbar {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 420px;
+  height: 56px;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #fff;
+  border-top: 1px solid #efefef;
+  display: flex;
+  align-items: center;
+  z-index: 100;
+}
+
+.zxy_srch_tabb {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: #8a8a8a;
+  font-size: 10px;
+}
+
+.zxy_srch_tabb i {
+  font-size: 21px;
+  line-height: 1;
+  color: inherit;
+}
+
+.zxy_srch_tabb span {
+  line-height: 1;
+  margin-top: 3px;
+}
+
+.zxy_srch_tabb.zxy_active {
+  color: var(--zxy_srch-orange);
+  font-weight: 600;
+}
+
+.zxy_srch_tabavatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--zxy_srch-orange);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
+}
+
+.zxy_srch_tabavatar i {
+  font-size: 14px;
+}
+
+.zxy_srch_tabbadge {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  margin-left: 4px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #ff2a1a;
+  color: #fff;
+  font-size: 9px;
+  font-style: normal;
+  line-height: 15px;
+  text-align: center;
+}
+
+.zxy_srch_tabbadge[data-zxy-empty="1"],
+.zxy_srch_tabbadge:empty {
+  display: none;
+}
+
+/* ================= Toast ================= */
+.zxy_toast {
+  position: fixed;
+  left: 50%;
+  bottom: 120px;
+  transform: translate(-50%, 10px);
+  max-width: 300px;
+  padding: 9px 14px;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-size: 12px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 300;
+}
+
+.zxy_toast.zxy_show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.zxy_toast.zxy_toast_error {
+  background: rgba(200, 40, 40, 0.9);
+}

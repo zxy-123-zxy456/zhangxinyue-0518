@@ -1,0 +1,809 @@
+/*
+  姓名：【张欣悦】 | 学号：【24002120518】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+  公共样式：变量、基础布局、头部、底部导航、按钮、表单、商品卡片、提示条、响应式
+*/
+
+:root {
+  --zxy-primary: #ff5000;
+  --zxy-primary-dark: #e64600;
+  --zxy-secondary: #ff9000;
+  --zxy-bg: #f4f4f4;
+  --zxy-card: #ffffff;
+  --zxy-text: #333333;
+  --zxy-muted: #999999;
+  --zxy-line: #eeeeee;
+  --zxy-radius: 12px;
+  --zxy-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --zxy-header-h: 64px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  background: var(--zxy-bg);
+  color: var(--zxy-text);
+  font-size: 14px;
+  line-height: 1.6;
+  padding-bottom: 20px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  outline: none;
+}
+
+.zxy_container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ============ 头部 ============ */
+.zxy_header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(90deg, #ff5000 0%, #ff7a00 55%, #ff9000 100%);
+  box-shadow: 0 2px 10px rgba(255, 80, 0, 0.25);
+}
+
+.zxy_header_inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: var(--zxy-header-h);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.zxy_logo {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.zxy_logo span {
+  font-size: 16px;
+  font-weight: 500;
+  margin-left: 4px;
+  opacity: 0.9;
+}
+
+.zxy_nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.zxy_nav_link {
+  color: #fff;
+  font-size: 15px;
+  opacity: 0.9;
+  position: relative;
+  padding: 4px 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.zxy_nav_link:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.zxy_nav_link.zxy_active {
+  opacity: 1;
+  font-weight: 700;
+}
+
+.zxy_nav_link.zxy_active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 3px;
+  border-radius: 3px;
+  background: #fff;
+}
+
+.zxy_nav_link em {
+  font-style: normal;
+  display: inline-block;
+  min-width: 18px;
+  height: 18px;
+  line-height: 18px;
+  padding: 0 4px;
+  margin-left: 2px;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--zxy-primary);
+  font-size: 11px;
+  text-align: center;
+  vertical-align: 2px;
+}
+
+.zxy_header_search {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 999px;
+  overflow: hidden;
+  height: 38px;
+  width: 280px;
+  padding: 0 4px 0 14px;
+}
+
+.zxy_header_search input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  height: 100%;
+  min-width: 0;
+}
+
+.zxy_header_search button {
+  border: none;
+  width: 52px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--zxy-primary);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.zxy_header_search button:hover {
+  background: var(--zxy-primary-dark);
+}
+
+.zxy_header_search .zxy_icon {
+  font-size: 15px;
+}
+
+/* ============ 页面区块 ============ */
+.zxy_section {
+  margin-top: 20px;
+}
+
+.zxy_section_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.zxy_section_title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zxy_section_title::before {
+  content: "";
+  width: 5px;
+  height: 20px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--zxy-primary), var(--zxy-secondary));
+}
+
+.zxy_section_more {
+  color: var(--zxy-muted);
+  font-size: 13px;
+  transition: color 0.2s ease;
+}
+
+.zxy_section_more:hover {
+  color: var(--zxy-primary);
+}
+
+.zxy_banner {
+  margin-top: 20px;
+  border-radius: 16px;
+  padding: 32px;
+  color: #fff;
+  background: linear-gradient(120deg, #ff5000 0%, #ff7a00 50%, #ffb400 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+  position: relative;
+}
+
+.zxy_banner::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  animation: zxy_float 6s ease-in-out infinite;
+}
+
+@keyframes zxy_float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(12px) scale(1.06);
+  }
+}
+
+.zxy_banner_title {
+  font-size: 30px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.zxy_banner_desc {
+  margin: 0;
+  opacity: 0.92;
+}
+
+.zxy_banner_btn {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--zxy-primary);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zxy_banner_btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* ============ 分类 ============ */
+.zxy_category_grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 12px;
+}
+
+.zxy_category_item {
+  background: var(--zxy-card);
+  border-radius: var(--zxy-radius);
+  padding: 18px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zxy_category_item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--zxy-shadow);
+}
+
+.zxy_category_item .zxy_icon {
+  font-size: 26px;
+  color: var(--zxy-primary);
+}
+
+.zxy_category_name {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.zxy_category_count {
+  display: block;
+  color: var(--zxy-muted);
+  font-size: 12px;
+}
+
+/* ============ 商品卡片 ============ */
+.zxy_product_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.zxy_product_card {
+  background: var(--zxy-card);
+  border-radius: var(--zxy-radius);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.zxy_product_card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(255, 80, 0, 0.14);
+}
+
+.zxy_product_thumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #fafafa;
+}
+
+.zxy_product_thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.zxy_product_card:hover .zxy_product_thumb img {
+  transform: scale(1.08);
+}
+
+.zxy_product_badge {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--zxy-primary);
+  color: #fff;
+  font-size: 11px;
+}
+
+.zxy_product_body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.zxy_product_name {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0;
+  height: 40px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.zxy_product_price_row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.zxy_price {
+  color: var(--zxy-primary);
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.zxy_price::before {
+  content: "¥";
+  font-size: 12px;
+  margin-right: 1px;
+}
+
+.zxy_origin_price {
+  color: var(--zxy-muted);
+  text-decoration: line-through;
+  font-size: 12px;
+}
+
+.zxy_product_meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--zxy-muted);
+  font-size: 12px;
+}
+
+.zxy_product_actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* ============ 按钮 ============ */
+.zxy_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  background: #f1f1f1;
+  color: var(--zxy-text);
+}
+
+.zxy_btn:hover {
+  transform: translateY(-1px);
+}
+
+.zxy_btn:active {
+  transform: translateY(0);
+}
+
+.zxy_btn_primary {
+  background: linear-gradient(90deg, var(--zxy-primary), var(--zxy-secondary));
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(255, 80, 0, 0.3);
+}
+
+.zxy_btn_primary:hover {
+  box-shadow: 0 8px 22px rgba(255, 80, 0, 0.4);
+}
+
+.zxy_btn_ghost {
+  background: #fff;
+  color: var(--zxy-primary);
+  border: 1px solid var(--zxy-primary);
+}
+
+.zxy_btn_danger {
+  background: #fff0f0;
+  color: #e63946;
+}
+
+.zxy_btn_sm {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.zxy_btn_block {
+  width: 100%;
+}
+
+.zxy_btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ============ 表单 ============ */
+.zxy_form_item {
+  margin-bottom: 16px;
+}
+
+.zxy_label {
+  display: block;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.zxy_input,
+.zxy_select,
+.zxy_textarea {
+  width: 100%;
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zxy_input:focus,
+.zxy_select:focus,
+.zxy_textarea:focus {
+  border-color: var(--zxy-primary);
+  box-shadow: 0 0 0 3px rgba(255, 80, 0, 0.12);
+}
+
+.zxy_textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.zxy_form_tip {
+  color: var(--zxy-muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* ============ 提示条 ============ */
+.zxy_toast {
+  position: fixed;
+  left: 50%;
+  top: 84px;
+  transform: translate(-50%, -16px);
+  background: rgba(30, 30, 30, 0.9);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 13px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 999;
+  max-width: 80vw;
+}
+
+.zxy_toast.zxy_show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.zxy_toast.zxy_toast_error {
+  background: rgba(214, 48, 49, 0.94);
+}
+
+.zxy_toast.zxy_toast_success {
+  background: rgba(34, 160, 90, 0.94);
+}
+
+/* ============ 空状态 / 加载 ============ */
+.zxy_empty {
+  padding: 48px 16px;
+  text-align: center;
+  color: var(--zxy-muted);
+  background: var(--zxy-card);
+  border-radius: var(--zxy-radius);
+}
+
+.zxy_empty .zxy_icon {
+  font-size: 42px;
+  color: #ddd;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.zxy_loading {
+  padding: 40px;
+  text-align: center;
+  color: var(--zxy-muted);
+}
+
+.zxy_skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #f8f8f8 37%, #f0f0f0 63%);
+  background-size: 400% 100%;
+  animation: zxy_shimmer 1.3s ease infinite;
+  border-radius: 8px;
+}
+
+@keyframes zxy_shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+/* ============ 分页 ============ */
+.zxy_pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+
+.zxy_pager button {
+  border: 1px solid #e3e3e3;
+  background: #fff;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.zxy_pager button:hover:not(:disabled) {
+  border-color: var(--zxy-primary);
+  color: var(--zxy-primary);
+}
+
+.zxy_pager button.zxy_active {
+  background: var(--zxy-primary);
+  border-color: var(--zxy-primary);
+  color: #fff;
+}
+
+.zxy_pager button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.zxy_pager_info {
+  color: var(--zxy-muted);
+  font-size: 13px;
+  margin-left: 6px;
+}
+
+/* ============ 底部 ============ */
+.zxy_footer {
+  margin-top: 40px;
+  padding: 26px 16px 34px;
+  text-align: center;
+  color: var(--zxy-muted);
+  font-size: 13px;
+  border-top: 1px solid #e9e9e9;
+}
+
+.zxy_footer p {
+  margin: 4px 0;
+}
+
+.zxy_footer_links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.zxy_footer_links a {
+  color: #777;
+  transition: color 0.2s ease;
+}
+
+.zxy_footer_links a:hover {
+  color: var(--zxy-primary);
+}
+
+/* ============ 移动端底部导航 ============ */
+.zxy_tabbar {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 120;
+  background: #fff;
+  border-top: 1px solid #eee;
+  padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.zxy_tabbar a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: #999;
+  font-size: 11px;
+  transition: color 0.2s ease;
+}
+
+.zxy_tabbar a .zxy_icon,
+.zxy_tabbar a .zxy_navicon {
+  font-size: 22px;
+}
+
+.zxy_tabbar a.zxy_active {
+  color: var(--zxy-primary);
+}
+
+/* ============ 响应式（390px 移动端） ============ */
+@media (max-width: 900px) {
+  .zxy_category_grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .zxy_nav {
+    gap: 14px;
+  }
+
+  .zxy_header_search {
+    width: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 78px;
+  }
+
+  .zxy_header_inner {
+    height: 56px;
+    gap: 12px;
+    padding: 0 12px;
+  }
+
+  .zxy_logo {
+    font-size: 20px;
+  }
+
+  .zxy_logo span {
+    display: none;
+  }
+
+  .zxy_nav {
+    display: none;
+  }
+
+  .zxy_header_search {
+    flex: 1;
+    width: auto;
+    height: 34px;
+  }
+
+  .zxy_tabbar {
+    display: flex;
+  }
+
+  .zxy_banner {
+    padding: 22px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .zxy_banner_title {
+    font-size: 22px;
+  }
+
+  .zxy_product_grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .zxy_product_name {
+    font-size: 13px;
+    height: 36px;
+  }
+
+  .zxy_price {
+    font-size: 16px;
+  }
+
+  .zxy_category_item {
+    padding: 12px 4px;
+  }
+
+  .zxy_category_item .zxy_icon {
+    font-size: 22px;
+  }
+
+  .zxy_section_title {
+    font-size: 17px;
+  }
+
+  .zxy_container {
+    padding: 0 10px;
+  }
+
+  .zxy_footer {
+    display: none;
+  }
+}
